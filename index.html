@@ -490,7 +490,10 @@
               <span class="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-muted-team">4 modos completados · 12 retos privados</span>
               <h3 class="font-masthead text-2xl sm:text-3xl font-bold mt-0.5">Clasificación Final de la Sala</h3>
             </div>
-            <button id="btn-mp-back-menu" type="button" class="px-3.5 py-2 text-xs font-display font-bold uppercase btn-primary-team">Volver a Multijugador</button>
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-mp-return-room" type="button" class="px-3.5 py-2 text-xs font-display font-bold uppercase btn-primary-team">Volver a la sala</button>
+              <button id="btn-mp-back-menu" type="button" class="px-3.5 py-2 text-xs font-display font-bold uppercase album-inset">Salir al menú</button>
+            </div>
           </div>
 
           <div id="mp-standings-list" class="space-y-2.5"></div>
@@ -897,7 +900,6 @@
       const STORAGE_AUTH_KEY = 'futeca_album_google_user_v1';
       const STORAGE_HISTORY_KEY = 'futeca_album_daily_history_v1';
       const STORAGE_ONLINE_CROWD_KEY = 'futeca_album_online_crowd_v1';
-      const STORAGE_USED_Q_KEY = 'futeca_album_used_questions_v2';
 
       let selectedTeam = (() => {
         try { const id = localStorage.getItem(STORAGE_TEAM_KEY); return LALIGA_26_27_TEAMS.find(t => t.id === id) || DEFAULT_THEME_TEAM; }
@@ -1025,80 +1027,333 @@
         0:   { phrase: 'Sin puntos',                cls: 'tier-0',   resCls: 'res-border-0',   pickCls: '' }
       };
 
-      const MODE_QUESTION_BANKS = {
+      // Banco combinado: preguntas originales + banco del PDF (con deduplicación automática)
+      const RAW_MODE_QUESTION_BANKS = {
         cielo: [
-          { id: 'asc_01', kicker: 'ASC-01 · Final 2005', prompt: '¿Qué jugador marcó un gol en la final de la Champions League de 2005?', answers: buildClosedAnswers([
-            { c: 'Steven Gerrard', a: ['gerrard'], pts: 100 }, { c: 'Paolo Maldini', a: ['maldini'], pts: 80 },
-            { c: 'Hernán Crespo', a: ['crespo'], pts: 60 }, { c: 'Xabi Alonso', a: ['alonso'], pts: 30 },
-            { c: 'Vladimír Šmicer', a: ['smicer'], pts: 10 }
+          { id: 'asc_pdf_01', kicker: 'ASC-01 · Mundial masculino', prompt: '¿Qué selección ha ganado el Mundial masculino?', answers: buildClosedAnswers([
+            { c: 'Brasil', pts: 100 }, { c: 'Alemania', pts: 100 }, { c: 'Argentina', pts: 80 }, { c: 'Italia', pts: 80 },
+            { c: 'Francia', pts: 60 }, { c: 'España', pts: 30 }, { c: 'Inglaterra', pts: 30 }, { c: 'Uruguay', pts: 10 }
           ]) },
-          { id: 'asc_02', kicker: 'ASC-02 · Final 2014', prompt: '¿Qué jugador marcó un gol en la final de la Champions League de 2014?', answers: buildClosedAnswers([
+          { id: 'asc_pdf_02', kicker: 'ASC-02 · Eurocopa', prompt: '¿Qué selección ha ganado la Eurocopa?', answers: buildClosedAnswers([
+            { c: 'España', pts: 100 }, { c: 'Alemania', pts: 100 }, { c: 'Italia', pts: 80 }, { c: 'Francia', pts: 80 },
+            { c: 'Portugal', pts: 60 }, { c: 'Países Bajos', pts: 60 }, { c: 'Dinamarca', pts: 30 }, { c: 'Grecia', pts: 30 },
+            { c: 'Checoslovaquia', pts: 10 }, { c: 'Unión Soviética', pts: 10 }
+          ]) },
+          { id: 'asc_pdf_03', kicker: 'ASC-03 · Copa América', prompt: '¿Qué selección ha ganado la Copa América?', answers: buildClosedAnswers([
+            { c: 'Argentina', pts: 100 }, { c: 'Brasil', pts: 100 }, { c: 'Uruguay', pts: 80 }, { c: 'Chile', pts: 80 },
+            { c: 'Colombia', pts: 60 }, { c: 'Perú', pts: 30 }, { c: 'Paraguay', pts: 30 }, { c: 'Bolivia', pts: 10 }
+          ]) },
+          { id: 'asc_pdf_04', kicker: 'ASC-04 · Premier League', prompt: '¿Qué club ha ganado la Premier League?', answers: buildClosedAnswers([
+            { c: 'Manchester United', a: ['man united', 'united'], pts: 100 }, { c: 'Manchester City', a: ['man city', 'city'], pts: 100 },
+            { c: 'Chelsea', pts: 80 }, { c: 'Liverpool', pts: 60 }, { c: 'Arsenal', pts: 60 },
+            { c: 'Leicester City', a: ['leicester'], pts: 30 }, { c: 'Blackburn Rovers', a: ['blackburn'], pts: 10 }
+          ]) },
+          { id: 'asc_pdf_05', kicker: 'ASC-05 · Bundesliga', prompt: '¿Qué club ha ganado la Bundesliga?', answers: buildClosedAnswers([
+            { c: 'Bayern Múnich', a: ['bayern'], pts: 100 }, { c: 'Borussia Dortmund', a: ['dortmund', 'bvb'], pts: 100 },
+            { c: 'Werder Bremen', a: ['bremen'], pts: 100 }, { c: 'Hamburgo', pts: 80 }, { c: 'Stuttgart', pts: 80 },
+            { c: 'Borussia Mönchengladbach', a: ['gladbach', 'monchengladbach'], pts: 80 }, { c: 'Bayer Leverkusen', a: ['leverkusen'], pts: 60 },
+            { c: 'Wolfsburgo', pts: 60 }, { c: 'Colonia', pts: 30 }, { c: 'Kaiserslautern', pts: 30 },
+            { c: 'Núremberg', pts: 30 }, { c: '1860 Múnich', pts: 10 }, { c: 'Eintracht Braunschweig', pts: 10 }
+          ]) },
+          { id: 'asc_pdf_06', kicker: 'ASC-06 · Champions desde 2010', prompt: '¿Qué club ha ganado la Champions League desde 2010?', answers: buildClosedAnswers([
+            { c: 'Real Madrid', pts: 100 }, { c: 'Barcelona', a: ['barca', 'fc barcelona'], pts: 100 },
+            { c: 'Bayern Múnich', a: ['bayern'], pts: 80 }, { c: 'Liverpool', pts: 60 },
+            { c: 'Manchester City', a: ['city'], pts: 60 }, { c: 'Chelsea', pts: 30 }, { c: 'Inter de Milán', a: ['inter'], pts: 10 }
+          ]) },
+          { id: 'asc_pdf_07', kicker: 'ASC-07 · Europa League desde 2015', prompt: '¿Qué club ha ganado la Europa League desde 2015?', answers: buildClosedAnswers([
+            { c: 'Sevilla', pts: 100 }, { c: 'Manchester United', a: ['united'], pts: 100 }, { c: 'Chelsea', pts: 80 },
+            { c: 'Atlético de Madrid', a: ['atletico', 'atleti'], pts: 80 }, { c: 'Villarreal', pts: 60 },
+            { c: 'Tottenham', pts: 30 }, { c: 'Atalanta', pts: 30 }, { c: 'Eintracht Frankfurt', a: ['eintracht'], pts: 10 }
+          ]) },
+          { id: 'asc_pdf_08', kicker: 'ASC-08 · Balón de Oro desde 2015', prompt: '¿Qué jugador ha ganado el Balón de Oro desde 2015?', answers: buildClosedAnswers([
+            { c: 'Lionel Messi', a: ['messi'], pts: 100 }, { c: 'Cristiano Ronaldo', a: ['cristiano', 'cr7'], pts: 80 },
+            { c: 'Luka Modrić', a: ['modric'], pts: 60 }, { c: 'Karim Benzema', a: ['benzema'], pts: 30 }, { c: 'Rodri', pts: 10 }
+          ]) },
+          { id: 'asc_pdf_09', kicker: 'ASC-09 · Mundial femenino', prompt: '¿Qué selección ha ganado el Mundial femenino?', answers: buildClosedAnswers([
+            { c: 'Estados Unidos', a: ['eeuu', 'usa'], pts: 100 }, { c: 'Alemania', pts: 80 },
+            { c: 'Noruega', pts: 60 }, { c: 'Japón', pts: 30 }, { c: 'España', pts: 10 }
+          ]) },
+          { id: 'asc_pdf_10', kicker: 'ASC-10 · Entrenadores Champions', prompt: '¿Qué entrenador ha ganado la Champions League desde 2010?', answers: buildClosedAnswers([
+            { c: 'Pep Guardiola', a: ['guardiola'], pts: 100 }, { c: 'Zinedine Zidane', a: ['zidane'], pts: 100 },
+            { c: 'Carlo Ancelotti', a: ['ancelotti'], pts: 80 }, { c: 'Jürgen Klopp', a: ['klopp'], pts: 80 },
+            { c: 'José Mourinho', a: ['mourinho'], pts: 60 }, { c: 'Luis Enrique', pts: 60 },
+            { c: 'Hansi Flick', a: ['flick'], pts: 30 }, { c: 'Thomas Tuchel', a: ['tuchel'], pts: 30 },
+            { c: 'Jupp Heynckes', a: ['heynckes'], pts: 10 }, { c: 'Roberto Di Matteo', a: ['di matteo'], pts: 10 }
+          ]) },
+          { id: 'asc_01', kicker: 'ASC-EX1 · Final 2005', prompt: '¿Qué jugador marcó un gol en la final de la Champions League de 2005?', answers: buildClosedAnswers([
+            { c: 'Steven Gerrard', a: ['gerrard'], pts: 100 }, { c: 'Paolo Maldini', a: ['maldini'], pts: 80 },
+            { c: 'Hernán Crespo', a: ['crespo'], pts: 60 }, { c: 'Xabi Alonso', a: ['alonso'], pts: 30 }, { c: 'Vladimír Šmicer', a: ['smicer'], pts: 10 }
+          ]) },
+          { id: 'asc_02', kicker: 'ASC-EX2 · Final 2014', prompt: '¿Qué jugador marcó un gol en la final de la Champions League de 2014?', answers: buildClosedAnswers([
             { c: 'Cristiano Ronaldo', a: ['cristiano', 'cr7'], pts: 100 }, { c: 'Sergio Ramos', a: ['ramos'], pts: 80 },
             { c: 'Gareth Bale', a: ['bale'], pts: 60 }, { c: 'Marcelo', a: ['marcelo'], pts: 30 }, { c: 'Diego Godín', a: ['godin'], pts: 10 }
           ]) },
-          { id: 'asc_03', kicker: 'ASC-03 · Final 1999', prompt: '¿Qué jugador marcó un gol en la final de la Champions League de 1999?', answers: buildClosedAnswers([
+          { id: 'asc_03', kicker: 'ASC-EX3 · Final 1999', prompt: '¿Qué jugador marcó un gol en la final de la Champions League de 1999?', answers: buildClosedAnswers([
             { c: 'Ole Gunnar Solskjær', a: ['solskjaer'], pts: 100 }, { c: 'Teddy Sheringham', a: ['sheringham'], pts: 80 }, { c: 'Mario Basler', a: ['basler'], pts: 60 }
           ]) },
-          { id: 'asc_04', kicker: 'ASC-04 · Final 2022', prompt: '¿Qué jugador marcó un gol en la final del Mundial de 2022?', answers: buildClosedAnswers([
+          { id: 'asc_04', kicker: 'ASC-EX4 · Final 2022', prompt: '¿Qué jugador marcó un gol en la final del Mundial de 2022?', answers: buildClosedAnswers([
             { c: 'Lionel Messi', a: ['messi'], pts: 100 }, { c: 'Kylian Mbappé', a: ['mbappe'], pts: 80 }, { c: 'Ángel Di María', a: ['di maria'], pts: 60 }
           ]) }
         ],
         abismo: [
-          { id: 'des_01', kicker: 'DES-01 · Final 1994', prompt: '¿Qué jugador marcó un gol en la final de la Champions League de 1994?', answers: buildClosedAnswers([
+          { id: 'des_pdf_01', kicker: 'DES-01 · Clubes andaluces', prompt: 'Nombra un club de fútbol andaluz que haya jugado en categoría profesional.', answers: buildClosedAnswers([
+            { c: 'Écija Balompié', a: ['ecija'], pts: 100 }, { c: 'Polideportivo Ejido', a: ['poli ejido', 'ejido'], pts: 100 },
+            { c: 'Antequera', pts: 100 }, { c: 'Real Jaén', a: ['jaen'], pts: 100 }, { c: 'Linares Deportivo', a: ['linares'], pts: 80 },
+            { c: 'Balompédica Linense', a: ['linense', 'balona'], pts: 80 }, { c: 'Atlético Sanluqueño', a: ['sanluqueno'], pts: 80 },
+            { c: 'Algeciras', pts: 80 }, { c: 'Marbella', pts: 60 }, { c: 'Xerez', pts: 60 },
+            { c: 'Recreativo de Huelva', a: ['recreativo', 'recre'], pts: 60 }, { c: 'Córdoba', pts: 30 }, { c: 'Granada', pts: 30 },
+            { c: 'Almería', pts: 30 }, { c: 'Cádiz', pts: 30 }, { c: 'Málaga', pts: 10 }, { c: 'Real Betis', a: ['betis'], pts: 10 }, { c: 'Sevilla', pts: 10 }
+          ]) },
+          { id: 'des_pdf_02', kicker: 'DES-02 · Balón de Oro Mundial', prompt: '¿Qué jugador ha ganado el Balón de Oro del Mundial?', answers: buildClosedAnswers([
+            { c: 'Salvatore Schillaci', a: ['schillaci'], pts: 100 }, { c: 'Diego Forlán', a: ['forlan'], pts: 100 },
+            { c: 'Paolo Rossi', a: ['rossi'], pts: 80 }, { c: 'Oliver Kahn', a: ['kahn'], pts: 80 }, { c: 'Romário', pts: 60 },
+            { c: 'Ronaldo Nazário', a: ['ronaldo'], pts: 60 }, { c: 'Zinedine Zidane', a: ['zidane'], pts: 30 },
+            { c: 'Luka Modrić', a: ['modric'], pts: 30 }, { c: 'Diego Maradona', a: ['maradona'], pts: 10 }, { c: 'Lionel Messi', a: ['messi'], pts: 10 }
+          ]) },
+          { id: 'des_pdf_03', kicker: 'DES-03 · Mundial + Confederaciones', prompt: '¿Qué selección ha ganado el Mundial y la Copa Confederaciones?', answers: buildClosedAnswers([
+            { c: 'Argentina', pts: 100 }, { c: 'Alemania', pts: 80 }, { c: 'Francia', pts: 60 }, { c: 'Brasil', pts: 30 }
+          ]) },
+          { id: 'des_pdf_04', kicker: 'DES-04 · Champions con 2 clubes', prompt: '¿Qué entrenador ha ganado la Champions League con dos clubes distintos?', answers: buildClosedAnswers([
+            { c: 'Ernst Happel', a: ['happel'], pts: 100 }, { c: 'Ottmar Hitzfeld', a: ['hitzfeld'], pts: 100 },
+            { c: 'Jupp Heynckes', a: ['heynckes'], pts: 80 }, { c: 'Pep Guardiola', a: ['guardiola'], pts: 60 },
+            { c: 'José Mourinho', a: ['mourinho'], pts: 30 }, { c: 'Carlo Ancelotti', a: ['ancelotti'], pts: 10 }
+          ]) },
+          { id: 'des_pdf_05', kicker: 'DES-05 · Balón de Oro en Inglaterra', prompt: '¿Qué jugador ha ganado el Balón de Oro jugando en un club inglés?', answers: buildClosedAnswers([
+            { c: 'Stanley Matthews', a: ['matthews'], pts: 100 }, { c: 'Denis Law', pts: 80 },
+            { c: 'George Best', a: ['best'], pts: 60 }, { c: 'Bobby Charlton', a: ['charlton'], pts: 30 },
+            { c: 'Cristiano Ronaldo', a: ['cristiano', 'cr7'], pts: 10 }
+          ]) },
+          { id: 'des_pdf_06', kicker: 'DES-06 · Jugador y seleccionador', prompt: '¿Qué persona ha ganado el Mundial como jugador y como seleccionador?', answers: buildClosedAnswers([
+            { c: 'Mário Zagallo', a: ['zagallo'], pts: 100 }, { c: 'Franz Beckenbauer', a: ['beckenbauer'], pts: 80 },
+            { c: 'Didier Deschamps', a: ['deschamps'], pts: 60 }
+          ]) },
+          { id: 'des_pdf_07', kicker: 'DES-07 · Libertadores (Brasil)', prompt: '¿Qué club brasileño ha ganado la Copa Libertadores?', answers: buildClosedAnswers([
+            { c: 'Botafogo', pts: 100 }, { c: 'Fluminense', pts: 100 }, { c: 'Atlético Mineiro', pts: 100 },
+            { c: 'Internacional', pts: 80 }, { c: 'Corinthians', pts: 80 }, { c: 'Vasco da Gama', pts: 60 },
+            { c: 'Cruzeiro', pts: 60 }, { c: 'Grêmio', pts: 60 }, { c: 'Flamengo', pts: 30 }, { c: 'Palmeiras', pts: 30 },
+            { c: 'Santos', pts: 10 }, { c: 'São Paulo', pts: 10 }
+          ]) },
+          { id: 'des_pdf_08', kicker: 'DES-08 · Libertadores (Argentina)', prompt: '¿Qué club argentino ha ganado la Copa Libertadores?', answers: buildClosedAnswers([
+            { c: 'Argentinos Juniors', pts: 100 }, { c: 'San Lorenzo', pts: 100 }, { c: 'Vélez Sarsfield', a: ['velez'], pts: 80 },
+            { c: 'Racing', pts: 80 }, { c: 'Estudiantes', pts: 60 }, { c: 'River Plate', a: ['river'], pts: 30 },
+            { c: 'Boca Juniors', a: ['boca'], pts: 30 }, { c: 'Independiente', pts: 10 }
+          ]) },
+          { id: 'des_pdf_09', kicker: 'DES-09 · Champions + Europa League', prompt: '¿Qué club ha ganado la Champions League y también la Europa League?', answers: buildClosedAnswers([
+            { c: 'Feyenoord', pts: 100 }, { c: 'PSV Eindhoven', a: ['psv'], pts: 100 }, { c: 'Porto', a: ['oporto'], pts: 100 },
+            { c: 'Inter de Milán', a: ['inter'], pts: 80 }, { c: 'Juventus', pts: 80 }, { c: 'Ajax', pts: 60 },
+            { c: 'Chelsea', pts: 60 }, { c: 'Manchester United', a: ['united'], pts: 30 }, { c: 'Bayern Múnich', a: ['bayern'], pts: 30 },
+            { c: 'Liverpool', pts: 10 }, { c: 'Real Madrid', pts: 10 }
+          ]) },
+          { id: 'des_pdf_10', kicker: 'DES-10 · Balón de Oro en Italia', prompt: '¿Qué jugador ha ganado el Balón de Oro jugando en un club italiano?', answers: buildClosedAnswers([
+            { c: 'Omar Sívori', a: ['sivori'], pts: 100 }, { c: 'Gianni Rivera', a: ['rivera'], pts: 100 },
+            { c: 'Paolo Rossi', a: ['rossi'], pts: 100 }, { c: 'Lothar Matthäus', a: ['matthaus'], pts: 80 },
+            { c: 'Roberto Baggio', a: ['baggio'], pts: 80 }, { c: 'Pavel Nedvěd', a: ['nedved'], pts: 80 },
+            { c: 'George Weah', a: ['weah'], pts: 60 }, { c: 'Ruud Gullit', a: ['gullit'], pts: 60 },
+            { c: 'Zinedine Zidane', a: ['zidane'], pts: 60 }, { c: 'Ronaldo Nazário', a: ['ronaldo'], pts: 30 },
+            { c: 'Andriy Shevchenko', a: ['shevchenko'], pts: 30 }, { c: 'Fabio Cannavaro', a: ['cannavaro'], pts: 30 },
+            { c: 'Kaká', pts: 10 }, { c: 'Michel Platini', a: ['platini'], pts: 10 }, { c: 'Marco van Basten', a: ['van basten'], pts: 10 }
+          ]) },
+          { id: 'des_01', kicker: 'DES-EX1 · Final 1994', prompt: '¿Qué jugador marcó un gol en la final de la Champions League de 1994?', answers: buildClosedAnswers([
             { c: 'Daniele Massaro', a: ['massaro'], pts: 100 }, { c: 'Roberto Donadoni', a: ['donadoni'], pts: 80 }, { c: 'Marcel Desailly', a: ['desailly'], pts: 60 }
           ]) },
-          { id: 'des_02', kicker: 'DES-02 · Final 1997', prompt: '¿Qué jugador marcó un gol en la final de la Champions League de 1997?', answers: buildClosedAnswers([
+          { id: 'des_02', kicker: 'DES-EX2 · Final 1997', prompt: '¿Qué jugador marcó un gol en la final de la Champions League de 1997?', answers: buildClosedAnswers([
             { c: 'Lars Ricken', a: ['ricken'], pts: 100 }, { c: 'Karl-Heinz Riedle', a: ['riedle'], pts: 80 }, { c: 'Alessandro Del Piero', a: ['del piero'], pts: 60 }
-          ]) },
-          { id: 'des_03', kicker: 'DES-03 · Mundial + Confederaciones', prompt: '¿Qué selección ha ganado el Mundial y la Copa Confederaciones?', answers: buildClosedAnswers([
-            { c: 'Argentina', pts: 100 }, { c: 'Alemania', pts: 80 }, { c: 'Francia', pts: 60 }, { c: 'Brasil', pts: 30 }
           ]) }
         ],
         pasado: [
-          { id: 'ley_01', kicker: 'LEY-01 · DT campeón Mundial', prompt: '¿Qué seleccionador ha ganado un Mundial masculino?', answers: buildClosedAnswers([
-            { c: 'Alberto Suppici', year: 1930, pts: 100 }, { c: 'Vittorio Pozzo', year: 1934, pts: 100 }, { c: 'Vicente del Bosque', year: 2010, pts: 10 }, { c: 'Lionel Scaloni', year: 2022, pts: 10 }
+          { id: 'ley_pdf_01', kicker: 'LEY-01 · Premier League', prompt: '¿Qué club ha ganado la Premier League?', answers: buildClosedAnswers([
+            { c: 'Manchester United', a: ['united'], year: 1993, pts: 100 }, { c: 'Blackburn Rovers', a: ['blackburn'], year: 1995, pts: 100 },
+            { c: 'Arsenal', year: 1998, pts: 80 }, { c: 'Chelsea', year: 2005, pts: 60 },
+            { c: 'Manchester City', a: ['city'], year: 2012, pts: 60 }, { c: 'Leicester City', a: ['leicester'], year: 2016, pts: 30 },
+            { c: 'Liverpool', year: 2020, pts: 10 }
           ]) },
-          { id: 'ley_02', kicker: 'LEY-02 · Campeones de Liga', prompt: '¿Qué club ha ganado La Liga española?', answers: buildClosedAnswers([
-            { c: 'Barcelona', year: 1929, pts: 100 }, { c: 'Athletic Club', year: 1930, pts: 100 }, { c: 'Real Madrid', year: 1932, pts: 80 }, { c: 'Atlético de Madrid', year: 1940, pts: 60 }
+          { id: 'ley_pdf_02', kicker: 'LEY-02 · Bundesliga', prompt: '¿Qué club ha ganado la Bundesliga?', answers: buildClosedAnswers([
+            { c: 'Colonia', year: 1964, pts: 100 }, { c: 'Werder Bremen', year: 1965, pts: 100 },
+            { c: '1860 Múnich', year: 1966, pts: 100 }, { c: 'Eintracht Braunschweig', year: 1967, pts: 80 },
+            { c: 'Núremberg', year: 1968, pts: 80 }, { c: 'Bayern Múnich', a: ['bayern'], year: 1969, pts: 80 },
+            { c: 'Borussia Mönchengladbach', a: ['gladbach'], year: 1970, pts: 60 }, { c: 'Hamburgo', year: 1979, pts: 60 },
+            { c: 'Stuttgart', year: 1984, pts: 30 }, { c: 'Kaiserslautern', year: 1991, pts: 30 },
+            { c: 'Borussia Dortmund', a: ['dortmund'], year: 1995, pts: 30 }, { c: 'Wolfsburgo', year: 2009, pts: 10 },
+            { c: 'Bayer Leverkusen', a: ['leverkusen'], year: 2024, pts: 10 }
           ]) },
-          { id: 'ley_03', kicker: 'LEY-03 · Mundial femenino', prompt: '¿Qué selección ha ganado el Mundial femenino?', answers: buildClosedAnswers([
-            { c: 'Estados Unidos', year: 1991, pts: 100 }, { c: 'Alemania', year: 2003, pts: 60 }, { c: 'España', year: 2023, pts: 10 }
+          { id: 'ley_pdf_03', kicker: 'LEY-03 · Serie A desde 2000', prompt: '¿Qué club ha ganado la Serie A desde 2000?', answers: buildClosedAnswers([
+            { c: 'Lazio', year: 2000, pts: 100 }, { c: 'Roma', year: 2001, pts: 100 }, { c: 'Juventus', year: 2002, pts: 80 },
+            { c: 'Milan', year: 2004, pts: 60 }, { c: 'Inter de Milán', a: ['inter'], year: 2006, pts: 30 }, { c: 'Napoli', a: ['napoles'], year: 2023, pts: 10 }
+          ]) },
+          { id: 'ley_pdf_04', kicker: 'LEY-04 · Champions desde 2000', prompt: '¿Qué club ha ganado la Champions League desde 2000?', answers: buildClosedAnswers([
+            { c: 'Real Madrid', year: 2000, pts: 100 }, { c: 'Bayern Múnich', a: ['bayern'], year: 2001, pts: 100 },
+            { c: 'Milan', year: 2003, pts: 100 }, { c: 'Porto', a: ['oporto'], year: 2004, pts: 80 },
+            { c: 'Liverpool', year: 2005, pts: 80 }, { c: 'Barcelona', a: ['barca'], year: 2006, pts: 60 },
+            { c: 'Manchester United', a: ['united'], year: 2008, pts: 60 }, { c: 'Inter de Milán', a: ['inter'], year: 2010, pts: 30 },
+            { c: 'Chelsea', year: 2012, pts: 30 }, { c: 'Manchester City', a: ['city'], year: 2023, pts: 10 }, { c: 'PSG', year: 2025, pts: 10 }
+          ]) },
+          { id: 'ley_pdf_05', kicker: 'LEY-05 · Mundial desde 1990', prompt: '¿Qué selección ha ganado el Mundial desde 1990?', answers: buildClosedAnswers([
+            { c: 'Alemania', year: 1990, pts: 100 }, { c: 'Brasil', year: 1994, pts: 100 }, { c: 'Francia', year: 1998, pts: 80 },
+            { c: 'Italia', year: 2006, pts: 60 }, { c: 'España', year: 2010, pts: 30 }, { c: 'Argentina', year: 2022, pts: 10 }
+          ]) },
+          { id: 'ley_pdf_06', kicker: 'LEY-06 · Eurocopa desde 1990', prompt: '¿Qué selección ha ganado la Eurocopa desde 1990?', answers: buildClosedAnswers([
+            { c: 'Dinamarca', year: 1992, pts: 100 }, { c: 'Alemania', year: 1996, pts: 100 }, { c: 'Francia', year: 2000, pts: 80 },
+            { c: 'Grecia', year: 2004, pts: 60 }, { c: 'España', year: 2008, pts: 60 }, { c: 'Portugal', year: 2016, pts: 30 }, { c: 'Italia', year: 2020, pts: 10 }
+          ]) },
+          { id: 'ley_pdf_07', kicker: 'LEY-07 · Balón de Oro desde 2000', prompt: '¿Qué jugador ha ganado el Balón de Oro desde 2000?', answers: buildClosedAnswers([
+            { c: 'Luís Figo', a: ['figo'], year: 2000, pts: 100 }, { c: 'Michael Owen', a: ['owen'], year: 2001, pts: 100 },
+            { c: 'Ronaldo Nazário', a: ['ronaldo'], year: 2002, pts: 100 }, { c: 'Pavel Nedvěd', a: ['nedved'], year: 2003, pts: 80 },
+            { c: 'Andriy Shevchenko', a: ['shevchenko'], year: 2004, pts: 80 }, { c: 'Ronaldinho', year: 2005, pts: 80 },
+            { c: 'Fabio Cannavaro', a: ['cannavaro'], year: 2006, pts: 60 }, { c: 'Kaká', year: 2007, pts: 60 },
+            { c: 'Cristiano Ronaldo', a: ['cristiano', 'cr7'], year: 2008, pts: 30 }, { c: 'Lionel Messi', a: ['messi'], year: 2009, pts: 30 },
+            { c: 'Luka Modrić', a: ['modric'], year: 2018, pts: 30 }, { c: 'Karim Benzema', a: ['benzema'], year: 2022, pts: 10 }, { c: 'Rodri', year: 2024, pts: 10 }
+          ]) },
+          { id: 'ley_pdf_08', kicker: 'LEY-08 · Copa América desde 2000', prompt: '¿Qué selección ha ganado la Copa América desde 2000?', answers: buildClosedAnswers([
+            { c: 'Colombia', year: 2001, pts: 100 }, { c: 'Brasil', year: 2004, pts: 80 },
+            { c: 'Uruguay', year: 2011, pts: 60 }, { c: 'Chile', year: 2015, pts: 30 }, { c: 'Argentina', year: 2021, pts: 10 }
+          ]) },
+          { id: 'ley_pdf_09', kicker: 'LEY-09 · Copa de Europa / Champions', prompt: '¿Qué club ha ganado la Copa de Europa o la Champions League?', answers: buildClosedAnswers([
+            { c: 'Real Madrid', year: 1956, pts: 100 }, { c: 'Benfica', year: 1961, pts: 100 }, { c: 'Milan', year: 1963, pts: 100 },
+            { c: 'Inter de Milán', a: ['inter'], year: 1964, pts: 100 }, { c: 'Celtic', year: 1967, pts: 100 },
+            { c: 'Manchester United', a: ['united'], year: 1968, pts: 80 }, { c: 'Feyenoord', year: 1970, pts: 80 },
+            { c: 'Ajax', year: 1971, pts: 80 }, { c: 'Bayern Múnich', a: ['bayern'], year: 1974, pts: 80 },
+            { c: 'Liverpool', year: 1977, pts: 80 }, { c: 'Nottingham Forest', year: 1979, pts: 60 },
+            { c: 'Aston Villa', year: 1982, pts: 60 }, { c: 'Hamburgo', year: 1983, pts: 60 }, { c: 'Juventus', year: 1985, pts: 60 },
+            { c: 'Steaua Bucarest', year: 1986, pts: 30 }, { c: 'Porto', a: ['oporto'], year: 1987, pts: 30 },
+            { c: 'PSV Eindhoven', a: ['psv'], year: 1988, pts: 30 }, { c: 'Barcelona', a: ['barca'], year: 1992, pts: 30 },
+            { c: 'Olympique de Marsella', a: ['marsella'], year: 1993, pts: 30 }, { c: 'Borussia Dortmund', a: ['dortmund'], year: 1997, pts: 10 },
+            { c: 'Chelsea', year: 2012, pts: 10 }, { c: 'Manchester City', a: ['city'], year: 2023, pts: 10 }, { c: 'PSG', year: 2025, pts: 10 }
+          ]) },
+          { id: 'ley_pdf_10', kicker: 'LEY-10 · Bota de Oro desde 2010', prompt: '¿Qué jugador ha ganado la Bota de Oro europea desde 2010?', answers: buildClosedAnswers([
+            { c: 'Lionel Messi', a: ['messi'], year: 2010, pts: 100 }, { c: 'Cristiano Ronaldo', a: ['cristiano', 'cr7'], year: 2011, pts: 100 },
+            { c: 'Luis Suárez', a: ['suarez'], year: 2014, pts: 80 }, { c: 'Ciro Immobile', a: ['immobile'], year: 2020, pts: 60 },
+            { c: 'Robert Lewandowski', a: ['lewandowski'], year: 2021, pts: 60 }, { c: 'Erling Haaland', a: ['haaland'], year: 2023, pts: 30 },
+            { c: 'Harry Kane', a: ['kane'], year: 2024, pts: 10 }
+          ]) },
+          { id: 'ley_01', kicker: 'LEY-EX1 · DT campeón Mundial', prompt: '¿Qué seleccionador ha ganado un Mundial masculino?', answers: buildClosedAnswers([
+            { c: 'Alberto Suppici', year: 1930, pts: 100 }, { c: 'Vittorio Pozzo', year: 1934, pts: 100 },
+            { c: 'Vicente del Bosque', year: 2010, pts: 10 }, { c: 'Lionel Scaloni', year: 2022, pts: 10 }
+          ]) },
+          { id: 'ley_02', kicker: 'LEY-EX2 · Campeones de Liga', prompt: '¿Qué club ha ganado La Liga española?', answers: buildClosedAnswers([
+            { c: 'Barcelona', a: ['barca'], year: 1929, pts: 100 }, { c: 'Athletic Club', year: 1930, pts: 100 },
+            { c: 'Real Madrid', year: 1932, pts: 80 }, { c: 'Atlético de Madrid', a: ['atletico'], year: 1940, pts: 60 }
+          ]) },
+          { id: 'ley_03', kicker: 'LEY-EX3 · Mundial femenino', prompt: '¿Qué selección ha ganado el Mundial femenino?', answers: buildClosedAnswers([
+            { c: 'Estados Unidos', a: ['eeuu', 'usa'], year: 1991, pts: 100 }, { c: 'Alemania', year: 2003, pts: 60 }, { c: 'España', year: 2023, pts: 10 }
           ]) }
         ],
         futuro: [
-          { id: 'pro_01', kicker: 'PRO-01 · Champions 2000s', prompt: '¿Qué club ha ganado la Champions League en los años 2000?', answers: buildClosedAnswers([
-            { c: 'Manchester United', year: 2008, pts: 100 }, { c: 'Barcelona', year: 2006, pts: 100 }, { c: 'Liverpool', year: 2005, pts: 80 }, { c: 'Real Madrid', year: 2000, pts: 10 }
+          { id: 'pro_pdf_01', kicker: 'PRO-01 · Champions desde 2015', prompt: '¿Qué club ha ganado la Champions League desde 2015?', answers: buildClosedAnswers([
+            { c: 'PSG', year: 2025, pts: 100 }, { c: 'Manchester City', a: ['city'], year: 2023, pts: 100 },
+            { c: 'Chelsea', year: 2021, pts: 80 }, { c: 'Bayern Múnich', a: ['bayern'], year: 2020, pts: 60 },
+            { c: 'Liverpool', year: 2019, pts: 60 }, { c: 'Real Madrid', year: 2016, pts: 30 }, { c: 'Barcelona', a: ['barca'], year: 2015, pts: 10 }
           ]) },
-          { id: 'pro_02', kicker: 'PRO-02 · Champions 2010s', prompt: '¿Qué club ha ganado la Champions League en los años 2010?', answers: buildClosedAnswers([
-            { c: 'Liverpool', year: 2019, pts: 100 }, { c: 'Real Madrid', year: 2014, pts: 100 }, { c: 'Bayern Múnich', year: 2013, pts: 80 }, { c: 'Inter de Milán', year: 2010, pts: 10 }
+          { id: 'pro_pdf_02', kicker: 'PRO-02 · Europa League desde 2015', prompt: '¿Qué club ha ganado la Europa League desde 2015?', answers: buildClosedAnswers([
+            { c: 'Tottenham', year: 2025, pts: 100 }, { c: 'Atalanta', year: 2024, pts: 100 },
+            { c: 'Eintracht Frankfurt', a: ['eintracht'], year: 2022, pts: 80 }, { c: 'Villarreal', year: 2021, pts: 80 },
+            { c: 'Chelsea', year: 2019, pts: 60 }, { c: 'Atlético de Madrid', a: ['atletico'], year: 2018, pts: 30 },
+            { c: 'Manchester United', a: ['united'], year: 2017, pts: 30 }, { c: 'Sevilla', year: 2015, pts: 10 }
           ]) },
-          { id: 'pro_03', kicker: 'PRO-03 · Mundial siglo XXI', prompt: '¿Qué selección ha ganado el Mundial en el siglo XXI?', answers: buildClosedAnswers([
+          { id: 'pro_pdf_03', kicker: 'PRO-03 · Premier League desde 2015', prompt: '¿Qué club ha ganado la Premier League desde 2015?', answers: buildClosedAnswers([
+            { c: 'Liverpool', year: 2020, pts: 100 }, { c: 'Manchester City', a: ['city'], year: 2018, pts: 80 },
+            { c: 'Leicester City', a: ['leicester'], year: 2016, pts: 60 }, { c: 'Chelsea', year: 2015, pts: 30 }
+          ]) },
+          { id: 'pro_pdf_04', kicker: 'PRO-04 · La Liga desde 2015', prompt: '¿Qué club ha ganado La Liga desde 2015?', answers: buildClosedAnswers([
+            { c: 'Atlético de Madrid', a: ['atletico'], year: 2021, pts: 100 }, { c: 'Real Madrid', year: 2017, pts: 80 }, { c: 'Barcelona', a: ['barca'], year: 2015, pts: 60 }
+          ]) },
+          { id: 'pro_pdf_05', kicker: 'PRO-05 · Serie A desde 2015', prompt: '¿Qué club ha ganado la Serie A desde 2015?', answers: buildClosedAnswers([
+            { c: 'Napoli', a: ['napoles'], year: 2023, pts: 100 }, { c: 'Milan', year: 2022, pts: 80 },
+            { c: 'Inter de Milán', a: ['inter'], year: 2021, pts: 60 }, { c: 'Juventus', year: 2015, pts: 30 }
+          ]) },
+          { id: 'pro_pdf_06', kicker: 'PRO-06 · Copa del Rey desde 2015', prompt: '¿Qué club ha ganado la Copa del Rey desde 2015?', answers: buildClosedAnswers([
+            { c: 'Athletic Club', year: 2024, pts: 100 }, { c: 'Real Madrid', year: 2023, pts: 100 },
+            { c: 'Real Betis', a: ['betis'], year: 2022, pts: 80 }, { c: 'Real Sociedad', year: 2020, pts: 60 },
+            { c: 'Valencia', year: 2019, pts: 30 }, { c: 'Barcelona', a: ['barca'], year: 2015, pts: 10 }
+          ]) },
+          { id: 'pro_pdf_07', kicker: 'PRO-07 · Entrenador Champions 2015+', prompt: '¿Qué entrenador ha ganado la Champions League desde 2015?', answers: buildClosedAnswers([
+            { c: 'Pep Guardiola', a: ['guardiola'], year: 2023, pts: 100 }, { c: 'Carlo Ancelotti', a: ['ancelotti'], year: 2022, pts: 100 },
+            { c: 'Thomas Tuchel', a: ['tuchel'], year: 2021, pts: 80 }, { c: 'Hansi Flick', a: ['flick'], year: 2020, pts: 60 },
+            { c: 'Jürgen Klopp', a: ['klopp'], year: 2019, pts: 60 }, { c: 'Zinedine Zidane', a: ['zidane'], year: 2016, pts: 30 },
+            { c: 'Luis Enrique', year: 2015, pts: 10 }
+          ]) },
+          { id: 'pro_pdf_08', kicker: 'PRO-08 · Eurocopa desde 2015', prompt: '¿Qué selección ha ganado la Eurocopa desde 2015?', answers: buildClosedAnswers([
+            { c: 'España', year: 2024, pts: 100 }, { c: 'Italia', year: 2020, pts: 80 }, { c: 'Portugal', year: 2016, pts: 60 }
+          ]) },
+          { id: 'pro_pdf_09', kicker: 'PRO-09 · Copa América desde 2015', prompt: '¿Qué selección ha ganado la Copa América desde 2015?', answers: buildClosedAnswers([
+            { c: 'Argentina', year: 2021, pts: 100 }, { c: 'Brasil', year: 2019, pts: 80 }, { c: 'Chile', year: 2015, pts: 60 }
+          ]) },
+          { id: 'pro_pdf_10', kicker: 'PRO-10 · Premio Puskás desde 2015', prompt: '¿Qué jugador ha ganado el Premio Puskás desde 2015?', answers: buildClosedAnswers([
+            { c: 'Alejandro Garnacho', a: ['garnacho'], year: 2024, pts: 100 }, { c: 'Guilherme Madruga', a: ['madruga'], year: 2023, pts: 100 },
+            { c: 'Marcin Oleksy', a: ['oleksy'], year: 2022, pts: 80 }, { c: 'Erik Lamela', a: ['lamela'], year: 2021, pts: 80 },
+            { c: 'Son Heung-min', a: ['son'], year: 2020, pts: 60 }, { c: 'Dániel Zsóri', a: ['zsori'], year: 2019, pts: 60 },
+            { c: 'Mohamed Salah', a: ['salah'], year: 2018, pts: 30 }, { c: 'Olivier Giroud', a: ['giroud'], year: 2017, pts: 30 },
+            { c: 'Mohd Faiz Subri', a: ['subri'], year: 2016, pts: 10 }, { c: 'Wendell Lira', a: ['lira'], year: 2015, pts: 10 }
+          ]) },
+          { id: 'pro_01', kicker: 'PRO-EX1 · Champions 2000s', prompt: '¿Qué club ha ganado la Champions League en los años 2000?', answers: buildClosedAnswers([
+            { c: 'Manchester United', a: ['united'], year: 2008, pts: 100 }, { c: 'Barcelona', a: ['barca'], year: 2006, pts: 100 },
+            { c: 'Liverpool', year: 2005, pts: 80 }, { c: 'Real Madrid', year: 2000, pts: 10 }
+          ]) },
+          { id: 'pro_02', kicker: 'PRO-EX2 · Champions 2010s', prompt: '¿Qué club ha ganado la Champions League en los años 2010?', answers: buildClosedAnswers([
+            { c: 'Liverpool', year: 2019, pts: 100 }, { c: 'Real Madrid', year: 2014, pts: 100 },
+            { c: 'Bayern Múnich', a: ['bayern'], year: 2013, pts: 80 }, { c: 'Inter de Milán', a: ['inter'], year: 2010, pts: 10 }
+          ]) },
+          { id: 'pro_03', kicker: 'PRO-EX3 · Mundial siglo XXI', prompt: '¿Qué selección ha ganado el Mundial en el siglo XXI?', answers: buildClosedAnswers([
             { c: 'Argentina', year: 2022, pts: 100 }, { c: 'Francia', year: 2018, pts: 100 }, { c: 'España', year: 2010, pts: 60 }, { c: 'Brasil', year: 2002, pts: 10 }
           ]) }
         ]
       };
 
+      const normalize = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+
+      // Deduplicación estricta por modo + enunciado + respuestas
+      function deduplicateBank(bankObj) {
+        const clean = {};
+        Object.keys(bankObj).forEach(modeId => {
+          const seen = new Set();
+          clean[modeId] = (bankObj[modeId] || []).filter(item => {
+            const sig = `${normalize(item.prompt)}|${item.answers.map(a => normalize(a.canonical)).sort().join(',')}`;
+            if (seen.has(sig)) return false;
+            seen.add(sig);
+            return true;
+          });
+        });
+        return clean;
+      }
+
+      const MODE_QUESTION_BANKS = deduplicateBank(RAW_MODE_QUESTION_BANKS);
+
+      // PRNG determinista con semilla única por sala (Fisher-Yates) para que todos los móviles de la sala reciban el mismo orden aleatorio
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0; a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      function shuffleWithSeed(list, seed) {
+        const copy = [...list];
+        const rand = mulberry32(seed);
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
       let activeCycleKey = getCycleKey();
-      let usedQuestionsByCycle = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_USED_Q_KEY) || '{}'); } catch (e) { return {}; } })();
       function dayHashSeed(str) { let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h; }
 
       function getQuestionsForCycle(modeId, cycleKey) {
         const bank = MODE_QUESTION_BANKS[modeId] || MODE_QUESTION_BANKS.cielo;
-        const seed = dayHashSeed(cycleKey + '::' + modeId);
-        const sorted = [...bank].sort((a, b) => ((dayHashSeed(a.id) + seed) % 997) - ((dayHashSeed(b.id) + seed) % 997));
-        const out = [];
-        for (let i = 0; i < 3; i++) out.push(sorted[i % sorted.length]);
-        return out;
+        const shuffled = shuffleWithSeed(bank, dayHashSeed(cycleKey + '::' + modeId));
+        return shuffled.slice(0, 3);
       }
 
-      function getRoomQuestionsDistinctFromDay(cycleKey, roomCode) {
+      function getRoomQuestionsDistinctFromDay(cycleKey, roomCode, roomSeed) {
         const modeOrder = ['cielo', 'abismo', 'pasado', 'futuro'];
+        const seedBase = typeof roomSeed === 'number' ? roomSeed : Math.floor(Math.random() * 1e9);
         const bundle = [];
-        modeOrder.forEach(modeId => {
+        modeOrder.forEach((modeId, idx) => {
           const bank = MODE_QUESTION_BANKS[modeId] || [];
-          const seed = dayHashSeed(roomCode + '::' + cycleKey + '::' + modeId);
-          const sorted = [...bank].sort((a, b) => ((dayHashSeed(a.id) + seed) % 997) - ((dayHashSeed(b.id) + seed) % 997));
-          for (let i = 0; i < 3; i++) bundle.push({ ...sorted[i % sorted.length], modeId });
+          const shuffled = shuffleWithSeed(bank, (seedBase + idx * 7919 + dayHashSeed(roomCode + '::' + modeId)) >>> 0);
+          shuffled.slice(0, 3).forEach(q => bundle.push({ ...q, modeId }));
         });
         return bundle;
       }
@@ -1154,7 +1409,6 @@
         document.getElementById('modal-username').classList.remove('hidden');
       }
 
-      const normalize = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
       function findMatch(input, answers) {
         const clean = normalize(input);
         if (!clean || clean === 'real') return { exact: null };
@@ -1186,7 +1440,12 @@
         unsubscribeActiveRoom = mpSync.subscribe(code, (updatedRoom) => {
           if (!updatedRoom || !updatedRoom.code) return;
           roomsStore[updatedRoom.code] = updatedRoom;
-          if (activeRoomCode === updatedRoom.code && !document.getElementById('page-multijugador').classList.contains('hidden')) renderMpLobby();
+          if (activeRoomCode === updatedRoom.code && !document.getElementById('page-multijugador').classList.contains('hidden')) {
+            if (!document.getElementById('mp-goal-panel').classList.contains('hidden') || !document.getElementById('mp-final-panel').classList.contains('hidden')) {
+              return;
+            }
+            renderMpLobby();
+          }
         });
       }
       function encodeRoomPayload(room) {
@@ -1259,6 +1518,8 @@
           if (left <= 0) {
             clearInterval(mpCountdownRef);
             cur.status = 'started';
+            cur.roomSeed = Math.floor(Math.random() * 1e9);
+            cur.questions = getRoomQuestionsDistinctFromDay(activeCycleKey, cur.code, cur.roomSeed);
             saveRooms(true, cur.code);
             startMultiplayerMatch(cur.code);
           }
@@ -1316,11 +1577,21 @@
         else { clearInterval(mpCountdownRef); document.getElementById('mp-countdown-banner').classList.add('hidden'); }
       }
 
+      function getRankMedal(idx) {
+        if (idx === 0) return ' 🥇';
+        if (idx === 1) return ' 🥈';
+        if (idx === 2) return ' 🥉';
+        return ''; // 4º y 5º sin medalla
+      }
+
       function renderMpStandings(roomCode) {
+        clearTimeout(goalTimeoutRef);
         const room = roomsStore[roomCode];
         if (!room) return;
+        hideAllViews();
+        document.getElementById('page-multijugador').classList.remove('hidden');
         showMpPanel('mp-final-panel');
-        const sorted = [...room.players].sort((a, b) => (b.score || 0) - (a.score || 0));
+        const sorted = [...room.players].slice(0, MAX_MP_PLAYERS).sort((a, b) => (b.score || 0) - (a.score || 0));
         document.getElementById('mp-standings-list').innerHTML = sorted.map((p, idx) => {
           const t = ALL_TEAMS_FOR_PICK.find(x => x.id === p.teamId) || DEFAULT_THEME_TEAM;
           const ink = bestContrastInk(t.primary);
@@ -1328,7 +1599,7 @@
             <div class="p-4 border-2 flex items-center justify-between gap-3 font-display"
                  style="background: linear-gradient(90deg, ${t.primary} 0%, ${t.primary} 68%, ${t.secondary} 100%); color:${ink}; border-color:#26221B;">
               <div class="flex items-center gap-3 min-w-0">
-                <span class="text-xl sm:text-2xl font-black shrink-0">${idx + 1}.º</span>
+                <span class="text-xl sm:text-2xl font-black shrink-0">${idx + 1}${getRankMedal(idx)}</span>
                 <span class="text-sm sm:text-lg font-bold truncate">${p.name}</span>
               </div>
               <div class="flex items-center gap-3 shrink-0">
@@ -1356,15 +1627,39 @@
         document.getElementById('mp-goal-scorer-name').textContent = `${winner.name} · ${team.name}`;
         document.getElementById('mp-goal-title').textContent = `¡GOLAZO DE ${winner.name.toUpperCase()} POR LA ESCUADRA!`;
 
-        ['mp-goal-striker', 'mp-goal-ball', 'mp-goal-net'].forEach(id => {
+        // Reinicio limpio de la animación para que siempre se reproduzca entera
+        const animDefs = [
+          { id: 'mp-goal-striker', cls: 'anim-striker' },
+          { id: 'mp-goal-ball', cls: 'anim-ball' },
+          { id: 'mp-goal-net', cls: 'anim-net' }
+        ];
+        animDefs.forEach(({ id, cls }) => {
           const el = document.getElementById(id);
-          el.style.animation = 'none';
+          if (!el) return;
+          el.classList.remove(cls);
           void el.offsetWidth;
-          el.style.animation = '';
+          el.classList.add(cls);
         });
 
         clearTimeout(goalTimeoutRef);
-        goalTimeoutRef = setTimeout(() => renderMpStandings(roomCode), 3200);
+        goalTimeoutRef = setTimeout(() => renderMpStandings(roomCode), 4200);
+      }
+
+      function returnToRoomLobby() {
+        const room = activeRoomCode ? roomsStore[activeRoomCode] : null;
+        if (!room) {
+          activeRoomCode = null;
+          showMpPanel('mp-menu');
+          return;
+        }
+        isMultiplayerMatch = false;
+        room.status = 'lobby';
+        room.countdownStartedAt = null;
+        room.roomSeed = Math.floor(Math.random() * 1e9);
+        room.questions = getRoomQuestionsDistinctFromDay(activeCycleKey, room.code, room.roomSeed);
+        room.players.forEach(p => { p.ready = false; p.score = 0; });
+        saveRooms(true, room.code);
+        renderMpLobby();
       }
 
       function hideAllViews() {
@@ -1477,7 +1772,11 @@
       function startMultiplayerMatch(roomCode) {
         const room = roomsStore[roomCode]; if (!room) return;
         isMultiplayerMatch = true; activeRoomCode = roomCode;
-        if (!room.questions || !room.questions.length) { room.questions = getRoomQuestionsDistinctFromDay(activeCycleKey, roomCode); saveRooms(true, roomCode); }
+        if (!room.questions || !room.questions.length) {
+          room.roomSeed = room.roomSeed || Math.floor(Math.random() * 1e9);
+          room.questions = getRoomQuestionsDistinctFromDay(activeCycleKey, roomCode, room.roomSeed);
+          saveRooms(true, roomCode);
+        }
         currentQuestions = room.questions; qIndex = 0; turnResults = []; lastShownCurtainMode = null;
         footballAudio.setDucking(true); footballAudio.playRefWhistle();
         showMpModeCurtainThenQuestion();
@@ -1622,6 +1921,7 @@
       document.getElementById('btn-curtain-start').addEventListener('click', startSoloMatch);
       document.getElementById('btn-summary-home').addEventListener('click', () => switchAlbumTab('portada'));
       document.getElementById('btn-mp-skip-goal').addEventListener('click', () => renderMpStandings(activeRoomCode));
+      document.getElementById('btn-mp-return-room').addEventListener('click', returnToRoomLobby);
 
       document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchAlbumTab(btn.dataset.tab)));
       document.getElementById('btn-reset-default-theme').addEventListener('click', () => { applyTeamTheme(DEFAULT_THEME_TEAM); renderTeamsGrid(); });
@@ -1637,7 +1937,13 @@
         const name = (document.getElementById('mp-room-name').value || '').trim() || `Sala de ${getCurrentPlayerName()}`;
         const password = document.getElementById('mp-room-pass').value || '', teamId = document.getElementById('mp-room-team').value || selectedTeam.id;
         let code = ''; do { code = String(Math.floor(10000 + Math.random() * 90000)); } while (roomsStore[code]);
-        const room = { code, name, password, hostId: CLIENT_ID, createdAt: Date.now(), expiresAt: Date.now() + 5 * 60 * 1000, status: 'lobby', countdownStartedAt: null, questions: getRoomQuestionsDistinctFromDay(activeCycleKey, code), players: [{ clientId: CLIENT_ID, name: getCurrentPlayerName(), teamId, ready: false, score: 0 }] };
+        const roomSeed = Math.floor(Math.random() * 1e9);
+        const room = {
+          code, name, password, hostId: CLIENT_ID, createdAt: Date.now(), expiresAt: Date.now() + 5 * 60 * 1000,
+          status: 'lobby', countdownStartedAt: null, roomSeed,
+          questions: getRoomQuestionsDistinctFromDay(activeCycleKey, code, roomSeed),
+          players: [{ clientId: CLIENT_ID, name: getCurrentPlayerName(), teamId, ready: false, score: 0 }]
+        };
         roomsStore[code] = room; activeRoomCode = code; saveRooms(true, code); renderMpLobby();
       });
 
@@ -1746,7 +2052,14 @@
 
       (function initInviteFromUrl() {
         const params = new URLSearchParams(window.location.search), roomCode = params.get('room'), roomData = params.get('roomData');
-        if (roomData) { const decoded = decodeRoomPayload(roomData); if (decoded && decoded.code && !roomsStore[decoded.code]) { roomsStore[decoded.code] = { ...decoded, status: 'lobby', countdownStartedAt: null, questions: getRoomQuestionsDistinctFromDay(activeCycleKey, decoded.code) }; saveRooms(false, decoded.code); } }
+        if (roomData) {
+          const decoded = decodeRoomPayload(roomData);
+          if (decoded && decoded.code && !roomsStore[decoded.code]) {
+            const seed = Math.floor(Math.random() * 1e9);
+            roomsStore[decoded.code] = { ...decoded, status: 'lobby', countdownStartedAt: null, roomSeed: seed, questions: getRoomQuestionsDistinctFromDay(activeCycleKey, decoded.code, seed) };
+            saveRooms(false, decoded.code);
+          }
+        }
         if (roomCode && roomsStore[roomCode]) { activeRoomCode = roomCode; switchAlbumTab('multijugador'); document.getElementById('mp-join-code').value = roomCode; showMpPanel('mp-join-panel'); }
       })();
 
