@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUTECA — Álbum de Cromos y Trivia Futbolera</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            masthead: ['"Playfair Display"', 'Georgia', 'serif'],
+            display: ['Oswald', 'system-ui', 'sans-serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --team-primary: #163A2B;
+      --team-secondary: #C8921A;
+      --team-bg: #EDE2CC;
+      --team-page: #FAF4E6;
+      --team-page-alt: #F2E8D2;
+      --team-ink: #171614;
+      --team-muted: #4F483C;
+      --team-border: #26221B;
+      --team-accent-ink: #FFFFFF;
+      --team-secondary-ink: #171614;
+    }
+
+    body {
+      background-color: var(--team-bg);
+      background-image:
+        radial-gradient(var(--team-border) 0.65px, transparent 0.65px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.08) 100%);
+      background-size: 22px 22px, 100% 100%;
+      color: var(--team-ink);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.45s ease, color 0.3s ease;
+    }
+
+    .album-sheet {
+      position: relative;
+      background-color: var(--team-page);
+      color: var(--team-ink);
+      border: 2px solid var(--team-border);
+      box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+      transition: background-color 0.4s ease, color 0.3s ease, border-color 0.35s ease;
+    }
+
+    .cromo-card {
+      position: relative;
+      background-color: var(--team-page);
+      color: var(--team-ink);
+      border: 2px solid var(--team-border);
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.16);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .cromo-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 18px 18px 0;
+      border-color: transparent rgba(0,0,0,0.16) transparent transparent;
+      pointer-events: none;
+    }
+    .cromo-card:hover {
+      transform: translateY(-3px) rotate(-0.45deg);
+      box-shadow: 6px 7px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    .tape-strip {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.8deg);
+      width: 78px;
+      height: 18px;
+      background: rgba(255, 248, 214, 0.72);
+      border: 1px solid rgba(180, 165, 110, 0.55);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .album-stamp {
+      display: inline-block;
+      padding: 2px 7px;
+      border: 1.5px dashed currentColor;
+      font-family: Oswald, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.78;
+      transform: rotate(-3deg);
+    }
+
+    .album-inset {
+      background-color: var(--team-page-alt);
+      color: var(--team-ink);
+      border: 1.5px solid var(--team-border);
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+
+    .btn-primary-team {
+      background-color: var(--team-primary);
+      color: var(--team-accent-ink);
+      border: 2px solid var(--team-border);
+      box-shadow: 3px 3px 0 var(--team-border);
+      transition: transform 0.15s ease, filter 0.2s ease, background-color 0.35s ease;
+    }
+    .btn-primary-team:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-primary-team:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+
+    .btn-secondary-team {
+      background-color: var(--team-secondary);
+      color: var(--team-secondary-ink);
+      border: 2px solid var(--team-border);
+      box-shadow: 2px 2px 0 var(--team-border);
+    }
+
+    .album-tab {
+      position: relative;
+      background-color: var(--team-page-alt);
+      color: var(--team-ink);
+      border: 2px solid var(--team-border);
+      transition: transform 0.18s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+    .album-tab.is-active {
+      background-color: var(--team-primary);
+      color: var(--team-accent-ink);
+      transform: translateY(-2px);
+      box-shadow: 0 3px 0 var(--team-border);
+    }
+
+    .pitch-turf {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #1E6B3B 0px,
+          #1E6B3B 46px,
+          #257C46 46px,
+          #257C46 92px
+        );
+      border: 2.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35);
+    }
+    .pitch-marker {
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease;
+    }
+
+    @keyframes strikerSprint {
+      0%   { left: 8%;  bottom: 18%; transform: scale(1) rotate(0deg); }
+      55%  { left: 66%; bottom: 24%; transform: scale(1.06) rotate(-4deg); }
+      100% { left: 72%; bottom: 26%; transform: scale(1.02) rotate(0deg); }
+    }
+    @keyframes ballTopCorner {
+      0%   { left: 74%; bottom: 22%; transform: scale(1); }
+      65%  { left: 91%; bottom: 68%; transform: scale(0.82); }
+      100% { left: 92%; bottom: 68%; transform: scale(0.75); }
+    }
+    @keyframes netRipple {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05) translateX(2px); }
+    }
+    .anim-striker { animation: strikerSprint 1.25s cubic-bezier(0.2, 0.8, 0.25, 1) forwards; }
+    .anim-ball    { animation: ballTopCorner 0.72s cubic-bezier(0.16, 0.9, 0.3, 1) 1.05s forwards; }
+    .anim-net     { animation: netRipple 0.32s ease-in-out 1.72s 3; }
+
+    @keyframes albumPageTurn {
+      0% { opacity: 0; transform: perspective(1200px) rotateY(-14deg) translateX(22px) scale(0.985); transform-origin: left center; }
+      55% { opacity: 1; transform: perspective(1200px) rotateY(-2deg) translateX(3px) scale(0.998); transform-origin: left center; }
+      100% { opacity: 1; transform: perspective(1200px) rotateY(0deg) translateX(0) scale(1); transform-origin: left center; }
+    }
+    .animate-album-page { animation: albumPageTurn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .no-page-anim .animate-album-page { animation: none; }
+
+    @keyframes epicGoldPop {
+      0% { transform: scale(0.75) rotate(-1.5deg); opacity: 0; filter: brightness(1.5); }
+      55% { transform: scale(1.05) rotate(0.6deg); opacity: 1; filter: brightness(1.25); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; filter: brightness(1); }
+    }
+    .tier-100 { background: linear-gradient(135deg, #FFF7B2 0%, #FFD700 35%, #FFAE00 70%, #FFE66D 100%); color: #2B1A00 !important; border: 3px solid #FFF29A !important; box-shadow: 0 0 28px rgba(255, 215, 0, 0.9), 0 0 55px rgba(255, 174, 0, 0.55); animation: epicGoldPop 0.55s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards; }
+    .tier-80  { background: linear-gradient(135deg, #A855F7 0%, #7E22CE 55%, #C084FC 100%); color: #FFFFFF !important; border: 3px solid #E9D5FF !important; box-shadow: 0 0 20px rgba(168, 85, 247, 0.75); }
+    .tier-60  { background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 60%, #60A5FA 100%); color: #FFFFFF !important; border: 2px solid #BFDBFE !important; box-shadow: 0 0 14px rgba(59, 130, 246, 0.55); }
+    .tier-30  { background: linear-gradient(135deg, #16A34A 0%, #15803D 65%, #4ADE80 100%); color: #FFFFFF !important; border: 2px solid #BBF7D0 !important; box-shadow: 0 0 12px rgba(34, 197, 94, 0.45); }
+    .tier-10  { background: linear-gradient(135deg, #DC2626 0%, #991B1B 70%, #F87171 100%); color: #FFFFFF !important; border: 2px solid #FECACA !important; box-shadow: 0 0 14px rgba(220, 38, 38, 0.55); }
+    .tier-0   { background-color: #374151; color: #FFFFFF !important; border: 2px solid #6B7280 !important; }
+
+    .res-border-100 { border: 2.5px solid #EAB308 !important; border-left: 8px solid #FFD700 !important; box-shadow: 0 0 12px rgba(255, 215, 0, 0.25); }
+    .res-border-80  { border: 2.5px solid #9333EA !important; border-left: 8px solid #A855F7 !important; box-shadow: 0 0 10px rgba(168, 85, 247, 0.22); }
+    .res-border-60  { border: 2.5px solid #2563EB !important; border-left: 8px solid #3B82F6 !important; box-shadow: 0 0 10px rgba(59, 130, 246, 0.2); }
+    .res-border-30  { border: 2.5px solid #16A34A !important; border-left: 8px solid #22C55E !important; box-shadow: 0 0 10px rgba(34, 197, 94, 0.2); }
+    .res-border-10  { border: 2.5px solid #DC2626 !important; border-left: 8px solid #EF4444 !important; box-shadow: 0 0 10px rgba(239, 68, 68, 0.2); }
+    .res-border-0   { border: 2px solid #6B7280 !important; border-left: 8px solid #6B7280 !important; }
+
+    .user-pick-100 { background: linear-gradient(90deg, #FEF08A, #FDE047) !important; color: #2B1A00 !important; border: 2px solid #CA8A04 !important; }
+    .user-pick-80  { background: linear-gradient(90deg, #F3E8FF, #D8B4FE) !important; color: #3B0764 !important; border: 2px solid #9333EA !important; }
+    .user-pick-60  { background: linear-gradient(90deg, #DBEAFE, #93C5FD) !important; color: #1E3A8A !important; border: 2px solid #2563EB !important; }
+    .user-pick-30  { background: linear-gradient(90deg, #DCFCE7, #86EFAC) !important; color: #14532D !important; border: 2px solid #16A34A !important; }
+    .user-pick-10  { background: linear-gradient(90deg, #FEE2E2, #FCA5A5) !important; color: #7F1D1D !important; border: 2px solid #DC2626 !important; }
+
+    #timer-bar, #mp-curtain-bar { transition: width 0.25s linear, background-color 0.25s ease; }
+    .text-muted-team { color: var(--team-muted); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden relative">
+
+  <div class="relative z-10 w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 flex-1 flex flex-col space-y-5">
+
+    <header class="album-sheet p-4 sm:p-6 space-y-4">
+      <div class="tape-strip"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-current/20">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 font-display text-[11px] font-bold uppercase tracking-widest btn-primary-team">
+            Álbum Oficial · Ed. 26/27
+          </span>
+          <span id="header-date" class="font-display text-xs font-semibold uppercase tracking-wider text-muted-team">
+            Edición del día
+          </span>
+          <span class="album-stamp hidden sm:inline-block">N.º 001 · Portada</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="google-auth-area" class="flex items-center gap-2">
+            <button id="btn-google-signin" type="button"
+              class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-display font-bold uppercase tracking-wider bg-white text-[#1F1F1F] border-2 border-[#26221B] hover:bg-gray-100 shadow-[2px_2px_0_#26221B]">
+              <span>G</span><span>Iniciar sesión (Gmail)</span>
+            </button>
+            <div id="google-user-badge" class="hidden items-center gap-2 px-2.5 py-1 album-inset text-xs font-display font-bold">
+              <span id="google-user-avatar" class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] btn-primary-team">G</span>
+              <span id="google-user-name" class="truncate max-w-[140px]">Jugador</span>
+              <button id="btn-google-signout" type="button" class="text-[10px] underline ml-1 text-muted-team">Salir</button>
+            </div>
+          </div>
+          <button id="btn-music-quick" type="button" class="px-2.5 py-1.5 text-xs font-display font-bold uppercase tracking-wider album-inset">🎵 Música: ON</button>
+          <button id="btn-settings" type="button" class="px-3 py-1.5 text-xs font-display font-bold uppercase tracking-wider btn-secondary-team">⚙️ Ajustes</button>
+          <button id="btn-rules" type="button" class="px-3 py-1.5 text-xs font-display font-bold uppercase tracking-wider album-inset">Reglas</button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="font-masthead text-3xl sm:text-5xl font-black tracking-tight uppercase leading-none">
+            FUTECA <span class="text-xl sm:text-2xl align-middle">📒⚽</span>
+          </h1>
+          <p class="font-display text-xs font-semibold uppercase tracking-[0.18em] text-muted-team mt-1">
+            Álbum de Cromos · Renovación diaria a las 06:00 · ★ Pega tus aciertos
+          </p>
+        </div>
+
+        <div class="album-inset px-3.5 py-2 flex items-center gap-3 self-start sm:self-auto">
+          <span class="w-4 h-4 rounded-full border border-current shrink-0" style="background-color: var(--team-primary);"></span>
+          <div class="text-xs leading-tight">
+            <span class="block font-display text-[10px] uppercase tracking-wider text-muted-team">Club del álbum</span>
+            <strong id="active-team-name" class="font-display text-sm uppercase tracking-wide">Málaga CF</strong>
+          </div>
+        </div>
+      </div>
+
+      <nav aria-label="Páginas del álbum" class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1">
+        <button id="tab-portada" type="button" data-tab="portada" class="album-tab is-active py-2.5 px-2.5 font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-center">📖 Portada</button>
+        <button id="tab-multijugador" type="button" data-tab="multijugador" class="album-tab py-2.5 px-2.5 font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-center">⚔️ Multijugador</button>
+        <button id="tab-equipo" type="button" data-tab="equipo" class="album-tab py-2.5 px-2.5 font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-center">🎨 Elegir equipo</button>
+        <button id="tab-division" type="button" data-tab="division" class="album-tab py-2.5 px-2.5 font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-center">🛡️ División</button>
+        <button id="tab-clasificacion" type="button" data-tab="clasificacion" class="album-tab py-2.5 px-2.5 font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-center">🏆 Clasificación</button>
+      </nav>
+    </header>
+
+    <main class="flex-1 flex flex-col space-y-6">
+
+      <!-- PÁGINA 1: PORTADA -->
+      <section id="page-portada" class="space-y-6 animate-album-page">
+        <div class="album-sheet p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="album-stamp">Colección Oficial · 3 Retos Concretos Diarios por Modo</span>
+            <h2 class="font-masthead text-2xl sm:text-3xl font-bold leading-snug pt-1">
+              Abre el álbum y completa tu jornada.
+            </h2>
+            <p class="text-xs text-muted-team">
+              A las <strong>06:00</strong> se cambian automáticamente las preguntas y se desbloquea tu nuevo intento diario.
+            </p>
+          </div>
+
+          <div class="album-inset px-4 py-3 sm:text-right shrink-0 space-y-1">
+            <span class="block font-display text-[10px] font-bold uppercase tracking-widest text-muted-team">Marcador del Día</span>
+            <div class="font-display text-3xl sm:text-4xl font-bold tabular-nums leading-none">
+              <span id="daily-total-score">0</span><span class="text-base font-normal text-muted-team"> / 1200</span>
+            </div>
+            <span id="daily-completed-count" class="block text-xs text-muted-team">0 de 4 cromos pegados</span>
+            <div class="pt-1.5 border-t border-current/15 font-display text-[11px] font-bold uppercase tracking-wider tabular-nums">
+              Próxima ronda (06:00): <span id="reset-countdown-clock">--:--:--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-xs font-bold uppercase tracking-[0.18em]">Sobre del día · 1 partida diaria por modo</h3>
+            <span class="font-display text-[11px] uppercase tracking-wider text-muted-team">Fácil 30s · Media 20s · Difícil 15s</span>
+          </div>
+          <div id="modes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- PÁGINA 2: MULTIJUGADOR -->
+      <section id="page-multijugador" class="hidden space-y-5 animate-album-page">
+        <div id="mp-menu" class="album-sheet p-5 sm:p-6 space-y-5">
+          <div class="border-b border-current/20 pb-3">
+            <span class="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-muted-team">Salas Privadas · Máx. 5 jugadores · 12 retos (3 por modo)</span>
+            <h2 class="font-masthead text-2xl sm:text-3xl font-bold leading-none mt-1">Multijugador</h2>
+            <p id="mp-sync-status" class="text-xs text-muted-team mt-1.5">
+              🌐 Sincronización en la nube activa: dos móviles distintos pueden unirse con el código de 5 dígitos.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button id="btn-mp-open-create" type="button" class="cromo-card p-5 text-left space-y-2">
+              <span class="px-2.5 py-0.5 font-display text-xs font-bold uppercase tracking-wider btn-primary-team">Opción 1</span>
+              <h3 class="font-masthead text-2xl font-bold pt-1">Crear sala</h3>
+              <p class="text-xs text-muted-team">Pon nombre, contraseña y elige tu equipo para generar un código de 5 dígitos (5 min) y un enlace directo.</p>
+            </button>
+
+            <button id="btn-mp-open-join" type="button" class="cromo-card p-5 text-left space-y-2">
+              <span class="px-2.5 py-0.5 font-display text-xs font-bold uppercase tracking-wider btn-secondary-team">Opción 2</span>
+              <h3 class="font-masthead text-2xl font-bold pt-1">Unirse a sala</h3>
+              <p class="text-xs text-muted-team">Introduce el código de 5 dígitos de una sala activa (hasta 5 jugadores) para entrar y marcar Listo.</p>
+            </button>
+          </div>
+        </div>
+
+        <div id="mp-create-panel" class="hidden album-sheet p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-current/20 pb-3">
+            <h3 class="font-masthead text-2xl font-bold">Crear sala privada</h3>
+            <button id="btn-mp-back-from-create" type="button" class="px-3 py-1 text-xs font-display font-bold uppercase album-inset">← Volver</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label for="mp-room-name" class="block font-display text-xs font-bold uppercase tracking-wider">Nombre de la sala</label>
+              <input id="mp-room-name" type="text" placeholder="Ej. Derbi de colegas" class="w-full px-3.5 py-2.5 text-sm font-medium bg-white text-[#171614] border-2 border-[#26221B]" />
+            </div>
+            <div class="space-y-1">
+              <label for="mp-room-pass" class="block font-display text-xs font-bold uppercase tracking-wider">Contraseña de la sala</label>
+              <input id="mp-room-pass" type="password" placeholder="Opcional o clave del grupo" class="w-full px-3.5 py-2.5 text-sm font-medium bg-white text-[#171614] border-2 border-[#26221B]" />
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="mp-room-team" class="block font-display text-xs font-bold uppercase tracking-wider">Elige tu equipo (define la camiseta en el campo y tabla final)</label>
+            <select id="mp-room-team" class="w-full px-3.5 py-2.5 text-sm font-bold bg-white text-[#171614] border-2 border-[#26221B]"></select>
+          </div>
+
+          <button id="btn-mp-create-confirm" type="button" class="w-full py-3 px-5 font-display text-sm font-bold uppercase tracking-wider btn-primary-team">
+            Crear sala y generar código →
+          </button>
+        </div>
+
+        <div id="mp-join-panel" class="hidden album-sheet p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-current/20 pb-3">
+            <h3 class="font-masthead text-2xl font-bold">Unirse a sala</h3>
+            <button id="btn-mp-back-from-join" type="button" class="px-3 py-1 text-xs font-display font-bold uppercase album-inset">← Volver</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label for="mp-join-code" class="block font-display text-xs font-bold uppercase tracking-wider">Código de sala (5 dígitos)</label>
+              <input id="mp-join-code" type="text" maxlength="5" inputmode="numeric" placeholder="Ej. 48291" class="w-full px-3.5 py-2.5 text-lg font-display font-bold tracking-widest bg-white text-[#171614] border-2 border-[#26221B]" />
+            </div>
+            <div class="space-y-1">
+              <label for="mp-join-team" class="block font-display text-xs font-bold uppercase tracking-wider">Tu equipo</label>
+              <select id="mp-join-team" class="w-full px-3.5 py-2.5 text-sm font-bold bg-white text-[#171614] border-2 border-[#26221B]"></select>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label for="mp-join-pass" class="block font-display text-xs font-bold uppercase tracking-wider">Contraseña (si la sala tiene)</label>
+            <input id="mp-join-pass" type="password" placeholder="Escribe la contraseña si aplica" class="w-full px-3.5 py-2.5 text-sm font-medium bg-white text-[#171614] border-2 border-[#26221B]" />
+          </div>
+
+          <p id="mp-join-error" class="hidden text-xs font-bold text-red-700 bg-red-50 border border-red-700 px-3 py-2"></p>
+
+          <button id="btn-mp-join-submit" type="button" class="w-full py-3 px-5 font-display text-sm font-bold uppercase tracking-wider btn-primary-team">
+            Entrar a la sala →
+          </button>
+        </div>
+
+        <div id="mp-lobby-panel" class="hidden album-sheet p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-current/20 pb-3">
+            <div>
+              <span id="mp-role-badge" class="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-muted-team">Sala privada activa</span>
+              <h3 id="mp-lobby-title" class="font-masthead text-2xl sm:text-3xl font-bold mt-0.5">Sala</h3>
+            </div>
+            <button id="btn-mp-leave-room" type="button" class="px-3 py-1.5 text-xs font-display font-bold uppercase album-inset">Salir de la sala</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="album-inset p-4 space-y-1.5">
+              <span class="block font-display text-[10px] font-bold uppercase tracking-widest text-muted-team">Código de 5 dígitos (expira en 5 min)</span>
+              <div class="flex items-center justify-between gap-2">
+                <span id="mp-lobby-code" class="font-display text-3xl font-black tracking-[0.22em]">00000</span>
+                <span id="mp-lobby-expiry" class="font-display text-xs font-bold uppercase px-2 py-1 btn-secondary-team">05:00</span>
+              </div>
+            </div>
+
+            <div class="album-inset p-4 space-y-1.5">
+              <span class="block font-display text-[10px] font-bold uppercase tracking-widest text-muted-team">Enlace directo para compartir</span>
+              <div class="flex items-center gap-2">
+                <input id="mp-lobby-link" type="text" readonly class="w-full px-2.5 py-1.5 text-xs bg-white text-[#171614] border border-black/30" />
+                <button id="btn-mp-copy-link" type="button" class="px-3 py-1.5 font-display text-xs font-bold uppercase btn-secondary-team shrink-0">Copiar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-xs font-bold uppercase tracking-wider">Jugadores en sala (<span id="mp-player-count">1</span> / 5 · mín. 2)</span>
+              <button id="btn-mp-add-friend" type="button" class="px-3 py-1 text-xs font-display font-bold uppercase album-inset">+ Añadir amigo rival</button>
+            </div>
+            <div id="mp-players-list" class="space-y-2"></div>
+          </div>
+
+          <div id="mp-countdown-banner" class="hidden p-4 border-2 border-[#26221B] btn-secondary-team text-center font-display text-xl font-black uppercase tracking-widest">
+            ¡Todos listos! La partida empieza en <span id="mp-countdown-num">5</span>s...
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button id="btn-mp-ready" type="button" class="flex-1 py-3 px-5 font-display text-sm font-bold uppercase tracking-wider btn-secondary-team">✓ Listo</button>
+            <button id="btn-mp-start-match" type="button" disabled class="hidden flex-1 py-3 px-5 font-display text-sm font-bold uppercase tracking-wider btn-primary-team">
+              ⚔️ Iniciar partida (5s) →
+            </button>
+          </div>
+          <p id="mp-guest-hint" class="hidden text-xs text-muted-team text-center">
+            Pulsa <strong>Listo</strong> para avisar al anfitrión. Solo el anfitrión puede iniciar la partida.
+          </p>
+        </div>
+
+        <div id="mp-goal-panel" class="hidden album-sheet p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-current/20 pb-2">
+            <div>
+              <span class="font-display text-[11px] font-bold uppercase tracking-widest text-muted-team">Final de las 12 rondas · Gol decisivo</span>
+              <h3 id="mp-goal-title" class="font-masthead text-2xl sm:text-3xl font-bold">¡GOLAZO POR LA ESCUADRA!</h3>
+            </div>
+            <button id="btn-mp-skip-goal" type="button" class="px-3 py-1.5 text-xs font-display font-bold uppercase album-inset">Ver tabla →</button>
+          </div>
+
+          <div class="relative h-64 sm:h-72 pitch-turf overflow-hidden rounded">
+            <div class="absolute inset-y-4 left-4 right-4 border-2 border-white/75 pointer-events-none"></div>
+            <div class="absolute inset-y-4 left-1/2 w-0.5 bg-white/70 -translate-x-1/2 pointer-events-none"></div>
+            <div class="absolute top-1/2 left-1/2 w-24 h-24 rounded-full border-2 border-white/70 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+
+            <div id="mp-goal-net" class="anim-net absolute right-3 top-6 w-14 h-24 border-4 border-white bg-white/15 flex items-center justify-center">
+              <span class="font-display text-[10px] font-black uppercase text-white tracking-widest -rotate-90">RED</span>
+            </div>
+
+            <div id="mp-goal-striker" class="anim-striker absolute flex flex-col items-center">
+              <div id="mp-goal-jersey" class="w-12 h-12 rounded-lg border-2 border-white shadow-lg flex items-center justify-center font-display text-sm font-black">
+                #10
+              </div>
+              <span id="mp-goal-scorer-name" class="mt-1 px-2 py-0.5 rounded bg-black/75 text-white font-display text-[11px] font-bold uppercase whitespace-nowrap">
+                Campeón
+              </span>
+            </div>
+
+            <div id="mp-goal-ball" class="anim-ball absolute w-6 h-6 rounded-full bg-white border-2 border-black shadow-md flex items-center justify-center text-xs">
+              ⚽
+            </div>
+          </div>
+        </div>
+
+        <div id="mp-final-panel" class="hidden album-sheet p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-current/20 pb-3">
+            <div>
+              <span class="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-muted-team">4 modos completados · 12 retos privados</span>
+              <h3 class="font-masthead text-2xl sm:text-3xl font-bold mt-0.5">Clasificación Final de la Sala</h3>
+            </div>
+            <button id="btn-mp-back-menu" type="button" class="px-3.5 py-2 text-xs font-display font-bold uppercase btn-primary-team">Volver a Multijugador</button>
+          </div>
+
+          <div id="mp-standings-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- PÁGINA 3: ELEGIR EQUIPO -->
+      <section id="page-equipo" class="hidden space-y-5 animate-album-page">
+        <div class="album-sheet p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-current/20 pb-3">
+            <div>
+              <span class="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-muted-team">Temporada 26/27 · Orden Alfabético (A–Z)</span>
+              <h2 class="font-masthead text-2xl sm:text-3xl font-bold">Elige tu equipo favorito</h2>
+            </div>
+            <button id="btn-reset-default-theme" type="button" class="px-3 py-1.5 text-xs font-display font-bold uppercase tracking-wider album-inset">Restaurar clásico</button>
+          </div>
+          <div id="teams-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- PÁGINA 4: DIVISIÓN -->
+      <section id="page-division" class="hidden space-y-5 animate-album-page">
+        <div class="album-sheet p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-end justify-between gap-3 border-b border-current/20 pb-3">
+            <div>
+              <span class="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-muted-team">Suma de los 4 modos del día</span>
+              <h2 class="font-masthead text-2xl sm:text-3xl font-bold leading-none mt-1">Tu División Actual</h2>
+            </div>
+            <div class="sm:text-right">
+              <span class="font-display text-[10px] font-bold uppercase tracking-widest text-muted-team block">Puntos hoy</span>
+              <span id="division-current-pts" class="font-display text-2xl font-bold tabular-nums">0 pts</span>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="w-full h-3 album-inset overflow-hidden p-0.5">
+              <div id="division-progress-bar" class="h-full transition-all duration-500" style="width: 0%; background-color: var(--team-primary);"></div>
+            </div>
+          </div>
+          <div id="division-ladder" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- PÁGINA 5: CLASIFICACIÓN -->
+      <section id="page-clasificacion" class="hidden space-y-5 animate-album-page">
+        <div class="album-sheet p-5 sm:p-6 space-y-4">
+          <div class="border-b border-current/20 pb-3">
+            <span class="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-muted-team">Tabla de jugadores del día</span>
+            <h2 class="font-masthead text-2xl sm:text-3xl font-bold leading-none mt-1">Clasificación</h2>
+          </div>
+          <div id="leaderboard-solo-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <section id="view-mp-curtain" class="hidden animate-album-page">
+        <div class="album-sheet p-6 sm:p-8 space-y-5 text-center relative overflow-hidden">
+          <div class="tape-strip"></div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 font-display text-xs font-bold uppercase tracking-widest btn-secondary-team">
+            <span>⚔️ Sala Privada · Bloque de 3 preguntas</span>
+            <span id="mp-curtain-countdown">3s</span>
+          </div>
+          <div class="space-y-2">
+            <h2 id="mp-curtain-title" class="font-masthead text-4xl sm:text-5xl font-black tracking-tight uppercase">ASCENSO</h2>
+            <p id="mp-curtain-subtitle" class="font-display text-sm uppercase tracking-[0.16em] text-muted-team"></p>
+          </div>
+          <div class="album-inset p-4 sm:p-5 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+            <p id="mp-curtain-desc"></p>
+          </div>
+          <div class="w-full max-w-md mx-auto h-2 album-inset overflow-hidden">
+            <div id="mp-curtain-bar" class="h-full" style="width:100%;background-color:var(--team-primary);"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-curtain" class="hidden animate-album-page">
+        <div class="album-sheet p-6 sm:p-8 space-y-5 text-center relative overflow-hidden">
+          <div class="tape-strip"></div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 font-display text-xs font-bold uppercase tracking-widest btn-secondary-team">
+            <span>📒 Cromo del modo · 1 intento diario</span>
+            <span id="curtain-diff-tag">Media · 20s</span>
+          </div>
+          <div class="space-y-2">
+            <h2 id="curtain-title" class="font-masthead text-4xl sm:text-5xl font-black tracking-tight uppercase">ASCENSO</h2>
+            <p id="curtain-subtitle" class="font-display text-sm uppercase tracking-[0.16em] text-muted-team">Modo de juego</p>
+          </div>
+          <div class="album-inset p-4 sm:p-5 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed space-y-2 text-left">
+            <p id="curtain-desc"></p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            <button id="btn-curtain-back" type="button" class="px-5 py-3 font-display font-bold text-xs uppercase tracking-wider album-inset">← Volver a portada</button>
+            <button id="btn-curtain-start" type="button" class="px-8 py-3 font-display font-bold text-sm uppercase tracking-wider btn-primary-team">⚽ ¡Saltar al campo! →</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-game" class="hidden space-y-5 animate-album-page">
+        <div class="album-sheet px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-abort-match" type="button" class="px-2.5 py-1 text-xs font-display font-bold uppercase album-inset">← Salir</button>
+            <span id="game-mode-tag" class="px-2.5 py-1 text-xs font-display font-bold uppercase tracking-wider btn-primary-team">Ascenso</span>
+            <span id="game-diff-badge" class="px-2.5 py-1 text-xs font-display font-bold uppercase tracking-wider btn-secondary-team">Media · 20s</span>
+            <span id="game-counter" class="font-display text-xs font-semibold uppercase tracking-wider text-muted-team tabular-nums">Pregunta 1 de 3</span>
+          </div>
+          <div class="text-right">
+            <span class="font-display text-[10px] font-bold uppercase tracking-widest text-muted-team block leading-none">Puntos partida</span>
+            <span id="game-score" class="font-display text-2xl font-bold tabular-nums leading-tight">0</span>
+          </div>
+        </div>
+
+        <div id="mp-pitch-arena" class="hidden album-sheet p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-[11px] font-display font-bold uppercase tracking-wider">
+            <span>⚽ Carrera en el campo (12 rondas)</span>
+            <span id="mp-pitch-delta" class="px-2 py-0.5 rounded btn-secondary-team">Salida</span>
+          </div>
+          <div id="mp-pitch-lanes" class="pitch-turf rounded p-2.5 space-y-2"></div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="w-full h-2.5 album-inset overflow-hidden">
+            <div id="timer-bar" class="h-full" style="width: 100%; background-color: var(--team-primary);"></div>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span id="game-mode-desc" class="text-white font-semibold italic drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]"></span>
+            <span id="timer-text" class="font-display text-base font-bold tabular-nums text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">20s</span>
+          </div>
+        </div>
+
+        <div class="album-sheet p-5 sm:p-7 space-y-5">
+          <div class="space-y-1.5 border-b border-current/20 pb-4">
+            <span id="question-kicker" class="font-display text-xs font-bold uppercase tracking-[0.16em] text-muted-team">Reto</span>
+            <h2 id="question-prompt" class="font-masthead text-2xl sm:text-3xl font-bold leading-tight">Pregunta</h2>
+          </div>
+
+          <form id="answer-form" class="space-y-3" autocomplete="off">
+            <input id="answer-input" type="text" placeholder="Escribe tu respuesta..."
+              class="w-full px-4 py-3.5 text-base font-medium bg-white text-[#171614] border-2 border-[#26221B] focus:outline-none placeholder:text-gray-500" />
+            <div id="validation-error" class="hidden px-3.5 py-2.5 border-2 border-red-700 bg-red-50 text-red-900 text-xs font-semibold">
+              No encaja con las respuestas válidas para este reto concreto. ¡Piensa otro nombre!
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button type="submit" class="flex-1 py-3 px-5 font-display font-bold text-sm uppercase tracking-wider btn-primary-team">⚽ Comprobar respuesta</button>
+              <button id="btn-skip" type="button" class="sm:w-44 py-3 px-4 font-display font-bold text-xs uppercase tracking-wider album-inset">🚩 Pasar turno</button>
+            </div>
+          </form>
+
+          <div id="feedback-box" class="hidden space-y-4 pt-1">
+            <div id="feedback-banner" class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 rounded font-bold tier-0">
+              <div class="space-y-0.5">
+                <span id="feedback-tier-phrase" class="font-display text-xl sm:text-2xl uppercase tracking-wide block leading-none">¡ACIERTO!</span>
+                <span id="feedback-tier-sub" class="text-xs font-medium opacity-90 block"></span>
+                <span id="feedback-top-badge" class="hidden inline-block mt-1 px-2.5 py-0.5 rounded bg-black/20 font-display text-xs uppercase tracking-wider"></span>
+              </div>
+              <span id="feedback-tier-pts" class="font-display text-2xl sm:text-3xl tabular-nums">+100 PTS</span>
+            </div>
+
+            <p id="feedback-explanation" class="text-sm leading-relaxed font-medium"></p>
+
+            <div class="album-inset overflow-hidden">
+              <div class="px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider btn-primary-team flex items-center justify-between">
+                <span>1 referencia por cada tramo de puntos (100 → 10)</span>
+                <span id="board-right-header" class="opacity-85">% · Puntos</span>
+              </div>
+              <div id="answers-board-list" class="p-2 space-y-1.5"></div>
+            </div>
+
+            <button id="btn-next" type="button" class="w-full py-3 font-display font-bold text-sm uppercase tracking-wider btn-primary-team">Siguiente pregunta →</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-summary" class="hidden space-y-5 animate-album-page">
+        <div class="album-sheet p-6 space-y-5">
+          <div class="tape-strip"></div>
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-current/20 pb-4">
+            <div>
+              <span id="summary-kicker" class="font-display text-xs font-bold uppercase tracking-widest text-muted-team">Cromo completado</span>
+              <h2 id="summary-title" class="font-masthead text-3xl font-bold mt-0.5">Ascenso</h2>
+            </div>
+            <div class="text-right">
+              <span class="font-display text-[10px] font-bold uppercase tracking-widest text-muted-team block">Puntuación</span>
+              <span id="summary-score" class="font-display text-4xl font-bold tabular-nums">0</span><span id="summary-max" class="text-lg text-muted-team"> / 300</span>
+            </div>
+          </div>
+          <div id="summary-breakdown" class="space-y-2.5"></div>
+          <div class="pt-2">
+            <button id="btn-summary-home" type="button" class="w-full py-3 px-4 font-display font-bold text-xs sm:text-sm uppercase tracking-wider btn-primary-team">📖 Volver a la portada</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="modal-username" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65">
+    <div class="w-full max-w-md album-sheet p-6 space-y-4 animate-album-page">
+      <div class="border-b border-current/20 pb-3">
+        <h3 class="font-masthead text-2xl font-bold">Crea tu nombre de usuario</h3>
+        <p class="text-xs text-muted-team mt-1">Se mostrará en el campo multijugador y en la clasificación.</p>
+      </div>
+      <input id="input-custom-username" type="text" maxlength="20" placeholder="Ej. GermanGol"
+        class="w-full px-3.5 py-2.5 text-sm font-bold bg-white text-[#171614] border-2 border-[#26221B]" />
+      <div class="flex gap-2">
+        <button id="btn-cancel-username" type="button" class="flex-1 py-2.5 font-display text-xs uppercase album-inset">Cancelar</button>
+        <button id="btn-save-username" type="button" class="flex-1 py-2.5 font-display text-xs uppercase btn-primary-team">Guardar perfil</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-settings" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65">
+    <div class="w-full max-w-md album-sheet p-6 space-y-5 animate-album-page">
+      <div class="flex items-center justify-between border-b border-current/20 pb-3">
+        <h3 class="font-masthead text-2xl font-bold">Ajustes del álbum</h3>
+        <button id="btn-close-settings" type="button" class="text-xl font-bold px-2">×</button>
+      </div>
+      <div class="space-y-4 text-sm">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between font-display text-xs font-bold uppercase tracking-wider">
+            <label for="volume-slider">Volumen general</label>
+            <span id="volume-value" class="tabular-nums">65%</span>
+          </div>
+          <input id="volume-slider" type="range" min="0" max="100" value="65" class="w-full accent-current cursor-pointer" />
+        </div>
+        <label class="flex items-center justify-between gap-3 album-inset p-3 cursor-pointer">
+          <span class="font-medium">Música de fondo (baja automáticamente al jugar)</span>
+          <input id="toggle-music" type="checkbox" checked class="w-4 h-4 accent-current" />
+        </label>
+        <label class="flex items-center justify-between gap-3 album-inset p-3 cursor-pointer">
+          <span class="font-medium">Sonido de reloj (<em>clic-clac</em>) al avanzar el tiempo</span>
+          <input id="toggle-clock-tick" type="checkbox" checked class="w-4 h-4 accent-current" />
+        </label>
+        <label class="flex items-center justify-between gap-3 album-inset p-3 cursor-pointer">
+          <span class="font-medium">Animación fluida de paso de página del álbum</span>
+          <input id="toggle-page-anim" type="checkbox" checked class="w-4 h-4 accent-current" />
+        </label>
+      </div>
+      <button id="btn-save-settings" type="button" class="w-full py-2.5 font-display font-bold text-xs uppercase tracking-wider btn-primary-team">Guardar ajustes</button>
+    </div>
+  </div>
+
+  <div id="modal-rules" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65">
+    <div class="w-full max-w-md album-sheet p-6 space-y-4 animate-album-page">
+      <div class="flex items-center justify-between border-b border-current/20 pb-3">
+        <h3 class="font-masthead text-3xl font-black tracking-wider">REGLAS</h3>
+        <button id="btn-close-rules" type="button" class="text-xl font-bold px-2">×</button>
+      </div>
+      <p class="text-sm text-muted-team leading-relaxed">
+        Cada día a las <strong>06:00</strong> se actualizan las preguntas. En Multijugador (máx. 5 personas), cada acierto avanza en el campo y al terminar los 12 retos el líder marca por la escuadra.
+      </p>
+      <button id="btn-ok-rules" type="button" class="w-full py-2.5 font-display font-bold text-xs uppercase tracking-wider btn-primary-team">Entendido</button>
+    </div>
+  </div>
+
+  <script>
+    window.FUTECA_MP_CONFIG = {
+      enabled: true,
+      databaseUrl: 'https://futeca-6c87c-default-rtdb.europe-west1.firebasedatabase.app'
+    };
+    window.FUTECA_GOOGLE_CLIENT_ID = '';
+
+    function createMpSyncAdapter(storageKey, channelName) {
+      const bc = ('BroadcastChannel' in window) ? new BroadcastChannel(channelName) : null;
+      const cfg = window.FUTECA_MP_CONFIG || {};
+      const useCloud = Boolean(cfg.enabled && cfg.databaseUrl);
+
+      function readLocal() {
+        try { return JSON.parse(localStorage.getItem(storageKey) || '{}'); }
+        catch (e) { return {}; }
+      }
+      function writeLocal(rooms, emit = true) {
+        try { localStorage.setItem(storageKey, JSON.stringify(rooms)); } catch (e) {}
+        if (emit && bc) bc.postMessage({ type: 'ROOMS_SYNC', rooms });
+      }
+      async function saveRoom(code, room) {
+        const localRooms = readLocal();
+        localRooms[code] = room;
+        writeLocal(localRooms, true);
+        if (!useCloud) return;
+        const base = cfg.databaseUrl.replace(/\/+$/, '');
+        await fetch(`${base}/futeca_rooms/${encodeURIComponent(code)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(room)
+        }).catch(() => {});
+      }
+      async function fetchRoom(code) {
+        const localRooms = readLocal();
+        if (!useCloud) return localRooms[code] || null;
+        const base = cfg.databaseUrl.replace(/\/+$/, '');
+        try {
+          const res = await fetch(`${base}/futeca_rooms/${encodeURIComponent(code)}.json`, { cache: 'no-store' });
+          if (!res.ok) return localRooms[code] || null;
+          const remoteRoom = await res.json();
+          if (remoteRoom && remoteRoom.code) {
+            localRooms[code] = remoteRoom;
+            writeLocal(localRooms, false);
+            return remoteRoom;
+          }
+        } catch (e) {}
+        return localRooms[code] || null;
+      }
+      function subscribe(code, onUpdate) {
+        const onMsg = (ev) => {
+          if (ev.data && ev.data.type === 'ROOMS_SYNC' && ev.data.rooms && ev.data.rooms[code]) onUpdate(ev.data.rooms[code]);
+        };
+        const onStorage = (ev) => {
+          if (ev.key === storageKey && ev.newValue) {
+            try { const parsed = JSON.parse(ev.newValue); if (parsed[code]) onUpdate(parsed[code]); } catch (e) {}
+          }
+        };
+        if (bc) bc.addEventListener('message', onMsg);
+        window.addEventListener('storage', onStorage);
+        let pollId = null;
+        if (useCloud && code) {
+          pollId = setInterval(async () => { const room = await fetchRoom(code); if (room) onUpdate(room); }, 1200);
+        }
+        return () => {
+          if (bc) bc.removeEventListener('message', onMsg);
+          window.removeEventListener('storage', onStorage);
+          if (pollId) clearInterval(pollId);
+        };
+      }
+      return { readLocal, writeLocal, saveRoom, fetchRoom, subscribe, useCloud };
+    }
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const MAX_MP_PLAYERS = 5;
+      const CLIENT_ID = 'client_' + Math.random().toString(36).slice(2, 10);
+      const STORAGE_ROOMS_KEY = 'futeca_mp_rooms_v1';
+      const mpSync = createMpSyncAdapter(STORAGE_ROOMS_KEY, 'futeca_mp_sync_v1');
+      let unsubscribeActiveRoom = null;
+
+      const statusEl = document.getElementById('mp-sync-status');
+      if (statusEl) {
+        statusEl.innerHTML = mpSync.useCloud
+          ? '🌐 Sincronización en la nube activa: dos móviles distintos pueden unirse con el código de 5 dígitos.'
+          : '📱 Modo local/misma pestaña activo. Para jugar entre 2 móviles distintos, configura <strong>FUTECA_MP_CONFIG.databaseUrl</strong> y sirve por HTTP/HTTPS.';
+      }
+
+      function getCycleKey(now = new Date()) {
+        const d = new Date(now.getTime());
+        if (d.getHours() < 6) d.setDate(d.getDate() - 1);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      function getNextSixAm(now = new Date()) {
+        const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 6, 0, 0, 0);
+        if (now >= target) target.setDate(target.getDate() + 1);
+        return target;
+      }
+      function formatDurationHMS(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const h = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60), s = totalSec % 60;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+      function formatMMSS(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        return `${String(Math.floor(totalSec / 60)).padStart(2, '0')}:${String(totalSec % 60).padStart(2, '0')}`;
+      }
+
+      const LALIGA_26_27_TEAMS = [
+        { id: 'athletic', name: 'Athletic Club', primary: '#E0202A', secondary: '#FFFFFF', bg: '#F8FAFC', page: '#FFFFFF', pageAlt: '#FDECEC' },
+        { id: 'atletico', name: 'Atlético de Madrid', primary: '#CB3524', secondary: '#FFFFFF', bg: '#F8FAFC', page: '#FFFFFF', pageAlt: '#FDECEC' },
+        { id: 'osasuna', name: 'CA Osasuna', primary: '#DA291C', secondary: '#0A2240', bg: '#DA291C', page: '#FFFFFF', pageAlt: '#FDECEC' },
+        { id: 'alaves', name: 'Deportivo Alavés', primary: '#0055A4', secondary: '#FFFFFF', bg: '#0055A4', page: '#FFFFFF', pageAlt: '#E6F0FA' },
+        { id: 'elche', name: 'Elche CF', primary: '#007A33', secondary: '#FFFFFF', bg: '#007A33', page: '#FFFFFF', pageAlt: '#E6F4EC' },
+        { id: 'barcelona', name: 'FC Barcelona', primary: '#A50044', secondary: '#004D98', bg: '#7A0032', page: '#96003D', pageAlt: '#640028' },
+        { id: 'getafe', name: 'Getafe CF', primary: '#00599F', secondary: '#FFFFFF', bg: '#00599F', page: '#FFFFFF', pageAlt: '#E6F0FA' },
+        { id: 'levante', name: 'Levante UD', primary: '#A50044', secondary: '#004B8D', bg: '#004B8D', page: '#FFFFFF', pageAlt: '#E6F0FA' },
+        { id: 'malaga', name: 'Málaga CF', primary: '#0059A8', secondary: '#FFFFFF', bg: '#0059A8', page: '#FFFFFF', pageAlt: '#EAF3FC' },
+        { id: 'racing', name: 'Racing de Santander', primary: '#1E7F43', secondary: '#FFFFFF', bg: '#F4FBF6', page: '#FFFFFF', pageAlt: '#E4F4EA' },
+        { id: 'rayo', name: 'Rayo Vallecano', primary: '#E52521', secondary: '#FFFFFF', bg: '#F8FAFC', page: '#FFFFFF', pageAlt: '#FDECEC' },
+        { id: 'celta', name: 'RC Celta', primary: '#8AC3EE', secondary: '#B81D24', bg: '#8AC3EE', page: '#FFFFFF', pageAlt: '#EBF5FC' },
+        { id: 'deportivo', name: 'RC Deportivo', primary: '#005CA9', secondary: '#FFFFFF', bg: '#005CA9', page: '#FFFFFF', pageAlt: '#E6F0FA' },
+        { id: 'espanyol', name: 'RCD Espanyol', primary: '#007CC3', secondary: '#FFFFFF', bg: '#007CC3', page: '#FFFFFF', pageAlt: '#E6F4FC' },
+        { id: 'betis', name: 'Real Betis', primary: '#00954C', secondary: '#FFFFFF', bg: '#00954C', page: '#FFFFFF', pageAlt: '#E6F7EE' },
+        { id: 'realmadrid', name: 'Real Madrid', primary: '#1E293B', secondary: '#D4AF37', bg: '#FFFFFF', page: '#F8FAFC', pageAlt: '#EEF2F6' },
+        { id: 'realsociedad', name: 'Real Sociedad', primary: '#0057B8', secondary: '#FFFFFF', bg: '#0057B8', page: '#FFFFFF', pageAlt: '#E8F1FC' },
+        { id: 'sevilla', name: 'Sevilla FC', primary: '#D41C24', secondary: '#FFFFFF', bg: '#D41C24', page: '#FFFFFF', pageAlt: '#FDEAEA' },
+        { id: 'valencia', name: 'Valencia CF', primary: '#EE7402', secondary: '#111111', bg: '#FFF7ED', page: '#FFFFFF', pageAlt: '#FFEDD5' },
+        { id: 'villarreal', name: 'Villarreal CF', primary: '#F5C400', secondary: '#005187', bg: '#F5C400', page: '#FFFDF2', pageAlt: '#FEF3C7' }
+      ].sort((a, b) => a.name.localeCompare(b.name, 'es'));
+
+      const DEFAULT_THEME_TEAM = { id: 'clasico', name: 'Clásico Futeca', primary: '#163A2B', secondary: '#C8921A', bg: '#EDE2CC', page: '#FAF4E6', pageAlt: '#F2E8D2' };
+      const ALL_TEAMS_FOR_PICK = [DEFAULT_THEME_TEAM, ...LALIGA_26_27_TEAMS];
+
+      function hexToRgb(hex) {
+        const clean = (hex || '#FFFFFF').replace('#', '');
+        const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+        const num = parseInt(full, 16);
+        return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+      }
+      function relativeLuminance(hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const conv = v => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+        return 0.2126 * conv(r) + 0.7152 * conv(g) + 0.0722 * conv(b);
+      }
+      const bestContrastInk = hex => relativeLuminance(hex) > 0.36 ? '#141413' : '#FFFFFF';
+      const bestMutedInk = hex => relativeLuminance(hex) > 0.36 ? '#4A463E' : 'rgba(255,255,255,0.82)';
+
+      const STORAGE_TEAM_KEY = 'futeca_album_team_2627';
+      const STORAGE_SETTINGS_KEY = 'futeca_album_settings_v3';
+      const STORAGE_AUTH_KEY = 'futeca_album_google_user_v1';
+      const STORAGE_HISTORY_KEY = 'futeca_album_daily_history_v1';
+      const STORAGE_ONLINE_CROWD_KEY = 'futeca_album_online_crowd_v1';
+      const STORAGE_USED_Q_KEY = 'futeca_album_used_questions_v2';
+
+      let selectedTeam = (() => {
+        try { const id = localStorage.getItem(STORAGE_TEAM_KEY); return LALIGA_26_27_TEAMS.find(t => t.id === id) || DEFAULT_THEME_TEAM; }
+        catch (e) { return DEFAULT_THEME_TEAM; }
+      })();
+
+      function applyTeamTheme(team) {
+        selectedTeam = team;
+        try { localStorage.setItem(STORAGE_TEAM_KEY, team.id); } catch (e) {}
+        const r = document.documentElement, pageInk = bestContrastInk(team.page);
+        r.style.setProperty('--team-primary', team.primary);
+        r.style.setProperty('--team-secondary', team.secondary);
+        r.style.setProperty('--team-bg', team.bg);
+        r.style.setProperty('--team-page', team.page);
+        r.style.setProperty('--team-page-alt', team.pageAlt);
+        r.style.setProperty('--team-ink', pageInk);
+        r.style.setProperty('--team-muted', bestMutedInk(team.page));
+        r.style.setProperty('--team-border', pageInk === '#FFFFFF' ? 'rgba(255,255,255,0.45)' : '#26221B');
+        r.style.setProperty('--team-accent-ink', bestContrastInk(team.primary));
+        r.style.setProperty('--team-secondary-ink', bestContrastInk(team.secondary));
+        document.body.style.color = bestContrastInk(team.bg);
+        const nameEl = document.getElementById('active-team-name');
+        if (nameEl) nameEl.textContent = team.name;
+      }
+
+      let settings = (() => {
+        try { return { volume: 0.65, music: true, clockTick: true, pageAnim: true, ...JSON.parse(localStorage.getItem(STORAGE_SETTINGS_KEY) || '{}') }; }
+        catch (e) { return { volume: 0.65, music: true, clockTick: true, pageAnim: true }; }
+      })();
+
+      class FootballAudioEngine {
+        constructor() { this.ctx = null; this.musicTimer = null; this.step = 0; this.ducked = false; }
+        ensureCtx() {
+          if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          return this.ctx;
+        }
+        setDucking(isDucked) { this.ducked = isDucked; }
+        playClockTick(urgent = false) {
+          if (!settings.clockTick || settings.volume <= 0) return;
+          const c = this.ensureCtx(); if (!c) return;
+          const now = c.currentTime, o = c.createOscillator(), g = c.createGain();
+          o.type = 'triangle'; o.frequency.setValueAtTime(urgent ? 1320 : 880, now);
+          const v = Math.min(0.32, (urgent ? 0.18 : 0.12) * settings.volume);
+          g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(v, now + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+          o.connect(g); g.connect(c.destination); o.start(now); o.stop(now + 0.055);
+        }
+        playRefWhistle() {
+          if (settings.volume <= 0) return;
+          const c = this.ensureCtx(); if (!c) return;
+          [{ s: 0, d: 0.18 }, { s: 0.24, d: 0.18 }, { s: 0.48, d: 0.42 }].forEach(b => {
+            const t0 = c.currentTime + b.s, o = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(), g = c.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(2860, t0);
+            lfo.type = 'sine'; lfo.frequency.setValueAtTime(42, t0); lg.gain.setValueAtTime(115, t0); lfo.connect(lg); lg.connect(o.frequency);
+            const pk = Math.min(0.32, 0.24 * settings.volume);
+            g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(pk, t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + b.d);
+            o.connect(g); g.connect(c.destination); o.start(t0); lfo.start(t0); o.stop(t0 + b.d + 0.02); lfo.stop(t0 + b.d + 0.02);
+          });
+        }
+        start() {
+          if (this.musicTimer || !settings.music || settings.volume <= 0) return;
+          const melody = [523.25, 659.25, 783.99, 659.25, 880, 783.99, 659.25, 587.33];
+          this.musicTimer = setInterval(() => {
+            if (!settings.music || settings.volume <= 0) return;
+            const c = this.ensureCtx(); if (!c) return;
+            const now = c.currentTime, o = c.createOscillator(), g = c.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(melody[this.step % melody.length], now);
+            const v = Math.min(0.07, 0.05 * settings.volume * (this.ducked ? 0.25 : 1.0));
+            g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(v, now + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+            o.connect(g); g.connect(c.destination); o.start(now); o.stop(now + 0.23);
+            this.step++;
+          }, 260);
+        }
+        stop() { if (this.musicTimer) { clearInterval(this.musicTimer); this.musicTimer = null; } }
+      }
+      const footballAudio = new FootballAudioEngine();
+
+      function saveSettings() {
+        try { localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+        document.documentElement.classList.toggle('no-page-anim', !settings.pageAnim);
+        const qb = document.getElementById('btn-music-quick');
+        if (qb) qb.textContent = settings.music ? '🎵 Música: ON' : '🔇 Música: OFF';
+        if (settings.music && settings.volume > 0) footballAudio.start();
+        else footballAudio.stop();
+      }
+
+      let onlineCrowdStats = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_ONLINE_CROWD_KEY) || '{}'); } catch (e) { return {}; } })();
+      function recordOnlineCrowdAnswer(questionId, modeId, canonicalAnswer) {
+        if (!questionId || !modeId || !canonicalAnswer) return;
+        const key = `${modeId}::${questionId}`;
+        if (!onlineCrowdStats[key]) onlineCrowdStats[key] = {};
+        onlineCrowdStats[key][canonicalAnswer] = (onlineCrowdStats[key][canonicalAnswer] || 0) + 1;
+        try { localStorage.setItem(STORAGE_ONLINE_CROWD_KEY, JSON.stringify(onlineCrowdStats)); } catch (e) {}
+      }
+
+      function buildClosedAnswers(rows) {
+        return rows.map((row, idx) => ({
+          canonical: row.c,
+          aliases: Array.from(new Set([row.c.toLowerCase(), ...(row.a || [])])),
+          pts: row.pts,
+          pop: row.pop !== undefined ? row.pop : row.pts,
+          year: row.year || 0,
+          orderIdx: idx,
+          note: row.note || (row.year ? `${row.c} (${row.year} · ${row.pts} pts).` : `${row.c} (${row.pts} pts).`)
+        }));
+      }
+
+      const DIFFICULTIES = {
+        facil:   { id: 'facil',   label: 'Fácil',   seconds: 30 },
+        media:   { id: 'media',   label: 'Media',   seconds: 20 },
+        dificil: { id: 'dificil', label: 'Difícil', seconds: 15 }
+      };
+      const MODES = {
+        cielo:   { id: 'cielo',   name: 'Ascenso',  desc: 'Más puntos cuanto más popular/conocida sea la respuesta (con %)', curtainDesc: 'Acierta con la opción más conocida de cada reto concreto.' },
+        abismo:  { id: 'abismo',  name: 'Descenso', desc: 'Más puntos cuanto menos popular/obvia sea la respuesta (con %)', curtainDesc: 'Premia la opción menos obvia dentro de cada reto concreto.' },
+        pasado:  { id: 'pasado',  name: 'Leyenda',  desc: 'Más puntos cuanto más antiguo sea el año / hito (sin %)', curtainDesc: 'Gana puntos con el año o hito más antiguo.' },
+        futuro:  { id: 'futuro',  name: 'Promesa',  desc: 'Más puntos cuanto más reciente sea el año / hito (sin %)', curtainDesc: 'Gana puntos con el año o hito más reciente.' }
+      };
+      const TIER_META = {
+        100: { phrase: 'Hay que cerrar el estadio', cls: 'tier-100', resCls: 'res-border-100', pickCls: 'user-pick-100' },
+        80:  { phrase: 'Pura crema',                cls: 'tier-80',  resCls: 'res-border-80',  pickCls: 'user-pick-80' },
+        60:  { phrase: 'Messirve',                  cls: 'tier-60',  resCls: 'res-border-60',  pickCls: 'user-pick-60' },
+        30:  { phrase: 'Toca y vete cacahuete',     cls: 'tier-30',  resCls: 'res-border-30',  pickCls: 'user-pick-30' },
+        10:  { phrase: 'Borra la cuenta',           cls: 'tier-10',  resCls: 'res-border-10',  pickCls: 'user-pick-10' },
+        0:   { phrase: 'Sin puntos',                cls: 'tier-0',   resCls: 'res-border-0',   pickCls: '' }
+      };
+
+      const MODE_QUESTION_BANKS = {
+        cielo: [
+          { id: 'asc_01', kicker: 'ASC-01 · Final 2005', prompt: '¿Qué jugador marcó un gol en la final de la Champions League de 2005?', answers: buildClosedAnswers([
+            { c: 'Steven Gerrard', a: ['gerrard'], pts: 100 }, { c: 'Paolo Maldini', a: ['maldini'], pts: 80 },
+            { c: 'Hernán Crespo', a: ['crespo'], pts: 60 }, { c: 'Xabi Alonso', a: ['alonso'], pts: 30 },
+            { c: 'Vladimír Šmicer', a: ['smicer'], pts: 10 }
+          ]) },
+          { id: 'asc_02', kicker: 'ASC-02 · Final 2014', prompt: '¿Qué jugador marcó un gol en la final de la Champions League de 2014?', answers: buildClosedAnswers([
+            { c: 'Cristiano Ronaldo', a: ['cristiano', 'cr7'], pts: 100 }, { c: 'Sergio Ramos', a: ['ramos'], pts: 80 },
+            { c: 'Gareth Bale', a: ['bale'], pts: 60 }, { c: 'Marcelo', a: ['marcelo'], pts: 30 }, { c: 'Diego Godín', a: ['godin'], pts: 10 }
+          ]) },
+          { id: 'asc_03', kicker: 'ASC-03 · Final 1999', prompt: '¿Qué jugador marcó un gol en la final de la Champions League de 1999?', answers: buildClosedAnswers([
+            { c: 'Ole Gunnar Solskjær', a: ['solskjaer'], pts: 100 }, { c: 'Teddy Sheringham', a: ['sheringham'], pts: 80 }, { c: 'Mario Basler', a: ['basler'], pts: 60 }
+          ]) },
+          { id: 'asc_04', kicker: 'ASC-04 · Final 2022', prompt: '¿Qué jugador marcó un gol en la final del Mundial de 2022?', answers: buildClosedAnswers([
+            { c: 'Lionel Messi', a: ['messi'], pts: 100 }, { c: 'Kylian Mbappé', a: ['mbappe'], pts: 80 }, { c: 'Ángel Di María', a: ['di maria'], pts: 60 }
+          ]) }
+        ],
+        abismo: [
+          { id: 'des_01', kicker: 'DES-01 · Final 1994', prompt: '¿Qué jugador marcó un gol en la final de la Champions League de 1994?', answers: buildClosedAnswers([
+            { c: 'Daniele Massaro', a: ['massaro'], pts: 100 }, { c: 'Roberto Donadoni', a: ['donadoni'], pts: 80 }, { c: 'Marcel Desailly', a: ['desailly'], pts: 60 }
+          ]) },
+          { id: 'des_02', kicker: 'DES-02 · Final 1997', prompt: '¿Qué jugador marcó un gol en la final de la Champions League de 1997?', answers: buildClosedAnswers([
+            { c: 'Lars Ricken', a: ['ricken'], pts: 100 }, { c: 'Karl-Heinz Riedle', a: ['riedle'], pts: 80 }, { c: 'Alessandro Del Piero', a: ['del piero'], pts: 60 }
+          ]) },
+          { id: 'des_03', kicker: 'DES-03 · Mundial + Confederaciones', prompt: '¿Qué selección ha ganado el Mundial y la Copa Confederaciones?', answers: buildClosedAnswers([
+            { c: 'Argentina', pts: 100 }, { c: 'Alemania', pts: 80 }, { c: 'Francia', pts: 60 }, { c: 'Brasil', pts: 30 }
+          ]) }
+        ],
+        pasado: [
+          { id: 'ley_01', kicker: 'LEY-01 · DT campeón Mundial', prompt: '¿Qué seleccionador ha ganado un Mundial masculino?', answers: buildClosedAnswers([
+            { c: 'Alberto Suppici', year: 1930, pts: 100 }, { c: 'Vittorio Pozzo', year: 1934, pts: 100 }, { c: 'Vicente del Bosque', year: 2010, pts: 10 }, { c: 'Lionel Scaloni', year: 2022, pts: 10 }
+          ]) },
+          { id: 'ley_02', kicker: 'LEY-02 · Campeones de Liga', prompt: '¿Qué club ha ganado La Liga española?', answers: buildClosedAnswers([
+            { c: 'Barcelona', year: 1929, pts: 100 }, { c: 'Athletic Club', year: 1930, pts: 100 }, { c: 'Real Madrid', year: 1932, pts: 80 }, { c: 'Atlético de Madrid', year: 1940, pts: 60 }
+          ]) },
+          { id: 'ley_03', kicker: 'LEY-03 · Mundial femenino', prompt: '¿Qué selección ha ganado el Mundial femenino?', answers: buildClosedAnswers([
+            { c: 'Estados Unidos', year: 1991, pts: 100 }, { c: 'Alemania', year: 2003, pts: 60 }, { c: 'España', year: 2023, pts: 10 }
+          ]) }
+        ],
+        futuro: [
+          { id: 'pro_01', kicker: 'PRO-01 · Champions 2000s', prompt: '¿Qué club ha ganado la Champions League en los años 2000?', answers: buildClosedAnswers([
+            { c: 'Manchester United', year: 2008, pts: 100 }, { c: 'Barcelona', year: 2006, pts: 100 }, { c: 'Liverpool', year: 2005, pts: 80 }, { c: 'Real Madrid', year: 2000, pts: 10 }
+          ]) },
+          { id: 'pro_02', kicker: 'PRO-02 · Champions 2010s', prompt: '¿Qué club ha ganado la Champions League en los años 2010?', answers: buildClosedAnswers([
+            { c: 'Liverpool', year: 2019, pts: 100 }, { c: 'Real Madrid', year: 2014, pts: 100 }, { c: 'Bayern Múnich', year: 2013, pts: 80 }, { c: 'Inter de Milán', year: 2010, pts: 10 }
+          ]) },
+          { id: 'pro_03', kicker: 'PRO-03 · Mundial siglo XXI', prompt: '¿Qué selección ha ganado el Mundial en el siglo XXI?', answers: buildClosedAnswers([
+            { c: 'Argentina', year: 2022, pts: 100 }, { c: 'Francia', year: 2018, pts: 100 }, { c: 'España', year: 2010, pts: 60 }, { c: 'Brasil', year: 2002, pts: 10 }
+          ]) }
+        ]
+      };
+
+      let activeCycleKey = getCycleKey();
+      let usedQuestionsByCycle = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_USED_Q_KEY) || '{}'); } catch (e) { return {}; } })();
+      function dayHashSeed(str) { let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h; }
+
+      function getQuestionsForCycle(modeId, cycleKey) {
+        const bank = MODE_QUESTION_BANKS[modeId] || MODE_QUESTION_BANKS.cielo;
+        const seed = dayHashSeed(cycleKey + '::' + modeId);
+        const sorted = [...bank].sort((a, b) => ((dayHashSeed(a.id) + seed) % 997) - ((dayHashSeed(b.id) + seed) % 997));
+        const out = [];
+        for (let i = 0; i < 3; i++) out.push(sorted[i % sorted.length]);
+        return out;
+      }
+
+      function getRoomQuestionsDistinctFromDay(cycleKey, roomCode) {
+        const modeOrder = ['cielo', 'abismo', 'pasado', 'futuro'];
+        const bundle = [];
+        modeOrder.forEach(modeId => {
+          const bank = MODE_QUESTION_BANKS[modeId] || [];
+          const seed = dayHashSeed(roomCode + '::' + cycleKey + '::' + modeId);
+          const sorted = [...bank].sort((a, b) => ((dayHashSeed(a.id) + seed) % 997) - ((dayHashSeed(b.id) + seed) % 997));
+          for (let i = 0; i < 3; i++) bundle.push({ ...sorted[i % sorted.length], modeId });
+        });
+        return bundle;
+      }
+
+      function getRealisticWeight(question, ans, modeId) {
+        if (typeof ans.pts === 'number') return Math.max(1, ans.pts);
+        return Math.pow(Math.max(1, ans.pop || 1) / 20, 2.4);
+      }
+      function getOrderedAnswersForMode(answers, modeId) {
+        const ordered = [...answers];
+        if (ordered.length && typeof ordered[0].pts === 'number') {
+          ordered.sort((a, b) => (b.pts || 0) - (a.pts || 0) || (a.orderIdx || 0) - (b.orderIdx || 0));
+          return ordered;
+        }
+        if (modeId === 'pasado') ordered.sort((a, b) => (a.year || 9999) - (b.year || 9999));
+        if (modeId === 'futuro') ordered.sort((a, b) => (b.year || 0) - (a.year || 0));
+        return ordered;
+      }
+      function evaluateAnswer(question, ans, modeId) {
+        const weights = question.answers.map(a => getRealisticWeight(question, a, modeId));
+        const totalWeight = weights.reduce((s, w) => s + w, 0) || 1;
+        const votePct = ((getRealisticWeight(question, ans, modeId) / totalWeight) * 100).toFixed(1).replace('.', ',');
+        const pts = typeof ans.pts === 'number' ? ans.pts : 60;
+        return { pts, votePct, meta: TIER_META[pts] || TIER_META[0] };
+      }
+
+      let googleUser = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_AUTH_KEY) || 'null'); } catch (e) { return null; } })();
+      let dailyHistory = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || '{}'); } catch (e) { return {}; } })();
+      if (!dailyHistory[activeCycleKey]) dailyHistory[activeCycleKey] = { date: activeCycleKey, score: 0, modes: {} };
+      const getCurrentPlayerName = () => (googleUser && (googleUser.username || googleUser.name)) ? (googleUser.username || googleUser.name) : 'Jugador';
+
+      function saveGoogleUser(user) {
+        googleUser = user;
+        try { if (user) localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(user)); else localStorage.removeItem(STORAGE_AUTH_KEY); } catch (e) {}
+        renderGoogleUI(); renderLeaderboardSolo(); renderMpLobby();
+      }
+      function renderGoogleUI() {
+        const sb = document.getElementById('btn-google-signin'), bd = document.getElementById('google-user-badge');
+        if (googleUser) {
+          sb.classList.add('hidden'); bd.classList.remove('hidden'); bd.classList.add('flex');
+          const label = googleUser.username || googleUser.name || 'Jugador';
+          document.getElementById('google-user-name').textContent = label;
+          document.getElementById('google-user-avatar').textContent = label.charAt(0).toUpperCase();
+        } else {
+          sb.classList.remove('hidden'); bd.classList.add('hidden'); bd.classList.remove('flex');
+        }
+      }
+
+      let pendingGoogleProfile = null;
+      function openUsernameModal(profile) {
+        pendingGoogleProfile = profile;
+        document.getElementById('input-custom-username').value = profile.name || '';
+        document.getElementById('modal-username').classList.remove('hidden');
+      }
+
+      const normalize = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+      function findMatch(input, answers) {
+        const clean = normalize(input);
+        if (!clean || clean === 'real') return { exact: null };
+        for (const a of answers) {
+          const pool = [a.canonical, ...(a.aliases || [])].map(normalize);
+          if (pool.includes(clean)) return { exact: a };
+        }
+        return { exact: null };
+      }
+
+      let isMultiplayerMatch = false, activeRoomCode = null, activeModeId = 'cielo', activeDiffId = 'media';
+      let selectedModeDiff = { cielo: 'media', abismo: 'media', pasado: 'media', futuro: 'media' };
+      let currentQuestions = [], qIndex = 0, turnResults = [], timerRef = null, curtainTimerRef = null, mpCountdownRef = null, goalTimeoutRef = null;
+      let turnAnswered = false, lastShownCurtainMode = null;
+
+      let roomsStore = mpSync.readLocal();
+      function saveRooms(broadcast = true, targetCode = null) {
+        mpSync.writeLocal(roomsStore, broadcast);
+        if (broadcast && targetCode && roomsStore[targetCode]) mpSync.saveRoom(targetCode, roomsStore[targetCode]);
+      }
+      function pruneExpiredRooms() {
+        const now = Date.now(); let changed = false;
+        Object.keys(roomsStore).forEach(code => { if (roomsStore[code].expiresAt <= now) { delete roomsStore[code]; changed = true; } });
+        if (changed) mpSync.writeLocal(roomsStore, false);
+      }
+      function ensureRoomSubscription(code) {
+        if (unsubscribeActiveRoom) { unsubscribeActiveRoom(); unsubscribeActiveRoom = null; }
+        if (!code) return;
+        unsubscribeActiveRoom = mpSync.subscribe(code, (updatedRoom) => {
+          if (!updatedRoom || !updatedRoom.code) return;
+          roomsStore[updatedRoom.code] = updatedRoom;
+          if (activeRoomCode === updatedRoom.code && !document.getElementById('page-multijugador').classList.contains('hidden')) renderMpLobby();
+        });
+      }
+      function encodeRoomPayload(room) {
+        try {
+          const jsonStr = JSON.stringify({
+            code: room.code, name: room.name, password: room.password || '', expiresAt: room.expiresAt, hostId: room.hostId,
+            players: room.players.slice(0, MAX_MP_PLAYERS).map(p => ({ clientId: p.clientId, name: p.name, teamId: p.teamId, ready: !!p.ready, score: p.score || 0 }))
+          });
+          return btoa(unescape(encodeURIComponent(jsonStr))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        } catch (e) { return ''; }
+      }
+      function decodeRoomPayload(encoded) {
+        try { return JSON.parse(decodeURIComponent(escape(atob((encoded || '').replace(/-/g, '+').replace(/_/g, '/'))))); }
+        catch (e) { return null; }
+      }
+      function buildShareLink(room) {
+        const payload = encodeRoomPayload(room);
+        const base = `${window.location.origin}${window.location.pathname}`;
+        return payload ? `${base}?room=${room.code}&roomData=${encodeURIComponent(payload)}` : `${base}?room=${room.code}`;
+      }
+      function populateTeamSelects() {
+        const opts = ALL_TEAMS_FOR_PICK.map(t => `<option value="${t.id}" ${t.id === selectedTeam.id ? 'selected' : ''}>${t.name}</option>`).join('');
+        document.getElementById('mp-room-team').innerHTML = opts;
+        document.getElementById('mp-join-team').innerHTML = opts;
+      }
+      function showMpPanel(panelId) {
+        ['mp-menu', 'mp-create-panel', 'mp-join-panel', 'mp-lobby-panel', 'mp-goal-panel', 'mp-final-panel'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== panelId));
+      }
+      function getMyPlayer(room) { return room.players.find(p => p.clientId === CLIENT_ID) || null; }
+
+      function renderMpPitchArena(lastDeltaPts = null) {
+        const arena = document.getElementById('mp-pitch-arena');
+        const room = activeRoomCode ? roomsStore[activeRoomCode] : null;
+        if (!isMultiplayerMatch || !room) { arena.classList.add('hidden'); return; }
+        arena.classList.remove('hidden');
+
+        const deltaEl = document.getElementById('mp-pitch-delta');
+        if (lastDeltaPts === null) deltaEl.textContent = `Reto ${qIndex + 1} / 12`;
+        else deltaEl.textContent = lastDeltaPts > 0 ? `+${lastDeltaPts} pts · ¡Avanza!` : `${lastDeltaPts} pts · Sin avance`;
+
+        const lanesEl = document.getElementById('mp-pitch-lanes');
+        lanesEl.innerHTML = room.players.map((p, i) => {
+          const t = ALL_TEAMS_FOR_PICK.find(x => x.id === p.teamId) || DEFAULT_THEME_TEAM;
+          const ink = bestContrastInk(t.primary);
+          const pct = Math.min(90, Math.max(2, Math.round(((p.score || 0) / 1200) * 88) + 2));
+          return `
+            <div class="relative h-8 rounded bg-black/25 border border-white/25 overflow-hidden flex items-center px-2">
+              <span class="text-[10px] font-display font-bold uppercase text-white/80 z-0">${p.name}</span>
+              <div class="pitch-marker absolute top-0.5 bottom-0.5 px-2 rounded flex items-center gap-1.5 border border-white shadow"
+                   style="left:${pct}%; background:${t.primary}; color:${ink}; transform: translateX(-${pct > 55 ? 100 : 0}%);">
+                <span class="font-display text-[11px] font-black">#${i + 1}</span>
+                <span class="font-display text-[10px] font-bold tabular-nums">${p.score || 0}</span>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function startCountdownIfReady(room) {
+        clearInterval(mpCountdownRef);
+        const banner = document.getElementById('mp-countdown-banner');
+        const allReady = room.players.length >= 2 && room.players.length <= MAX_MP_PLAYERS && room.players.every(p => p.ready);
+        if (!allReady || room.status === 'started') { banner.classList.add('hidden'); return; }
+        if (!room.countdownStartedAt) { room.countdownStartedAt = Date.now(); saveRooms(true, room.code); }
+        banner.classList.remove('hidden');
+        mpCountdownRef = setInterval(() => {
+          const cur = roomsStore[room.code];
+          if (!cur || !cur.countdownStartedAt) { clearInterval(mpCountdownRef); banner.classList.add('hidden'); return; }
+          const left = Math.ceil((cur.countdownStartedAt + 5000 - Date.now()) / 1000);
+          document.getElementById('mp-countdown-num').textContent = Math.max(0, left);
+          if (left <= 0) {
+            clearInterval(mpCountdownRef);
+            cur.status = 'started';
+            saveRooms(true, cur.code);
+            startMultiplayerMatch(cur.code);
+          }
+        }, 200);
+      }
+
+      function renderMpLobby() {
+        pruneExpiredRooms();
+        const room = activeRoomCode ? roomsStore[activeRoomCode] : null;
+        if (!room) { showMpPanel('mp-menu'); return; }
+        ensureRoomSubscription(room.code);
+        showMpPanel('mp-lobby-panel');
+
+        const me = getMyPlayer(room);
+        const isHost = me && me.clientId === room.hostId;
+        document.getElementById('mp-role-badge').textContent = isHost ? '👑 Eres el anfitrión' : 'Jugador invitado';
+        document.getElementById('mp-lobby-title').textContent = room.name;
+        document.getElementById('mp-lobby-code').textContent = room.code;
+        document.getElementById('mp-lobby-expiry').textContent = formatMMSS(room.expiresAt - Date.now());
+        document.getElementById('mp-lobby-link').value = buildShareLink(room);
+        document.getElementById('mp-player-count').textContent = room.players.length;
+
+        const addBtn = document.getElementById('btn-mp-add-friend');
+        addBtn.disabled = room.players.length >= MAX_MP_PLAYERS;
+        addBtn.textContent = room.players.length >= MAX_MP_PLAYERS ? 'Sala llena (5/5)' : '+ Añadir amigo rival';
+
+        document.getElementById('mp-players-list').innerHTML = room.players.map((p, idx) => {
+          const t = ALL_TEAMS_FOR_PICK.find(x => x.id === p.teamId) || DEFAULT_THEME_TEAM;
+          const ink = bestContrastInk(t.primary);
+          return `
+            <div class="p-3 border-2 flex items-center justify-between gap-3 font-display uppercase" style="background:${t.primary};color:${ink};border-color:${t.secondary};">
+              <span class="text-xs sm:text-sm font-bold">${idx + 1}. ${p.name} ${p.clientId === room.hostId ? '(Anfitrión)' : ''}</span>
+              <span class="flex items-center gap-2">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-black/20">${t.name}</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded ${p.ready ? 'bg-emerald-500 text-black' : 'bg-black/35 text-white'}">${p.ready ? '✓ LISTO' : 'PENDIENTE'}</span>
+              </span>
+            </div>`;
+        }).join('');
+
+        document.getElementById('btn-mp-ready').textContent = (me && me.ready) ? '✓ Listo (cancelar)' : '✓ Marcar como listo';
+        const startBtn = document.getElementById('btn-mp-start-match');
+        const guestHint = document.getElementById('mp-guest-hint');
+        const allReady = room.players.length >= 2 && room.players.length <= MAX_MP_PLAYERS && room.players.every(p => p.ready);
+
+        if (isHost) {
+          startBtn.classList.remove('hidden'); guestHint.classList.add('hidden');
+          startBtn.disabled = !allReady;
+          startBtn.textContent = allReady ? '⚔️ Iniciar partida (cuenta atrás 5s) →' : 'Esperando que todos estén listos (2–5)...';
+        } else {
+          startBtn.classList.add('hidden'); guestHint.classList.remove('hidden');
+        }
+
+        if (room.status === 'started') startMultiplayerMatch(room.code);
+        else if (allReady) startCountdownIfReady(room);
+        else { clearInterval(mpCountdownRef); document.getElementById('mp-countdown-banner').classList.add('hidden'); }
+      }
+
+      function renderMpStandings(roomCode) {
+        const room = roomsStore[roomCode];
+        if (!room) return;
+        showMpPanel('mp-final-panel');
+        const sorted = [...room.players].sort((a, b) => (b.score || 0) - (a.score || 0));
+        document.getElementById('mp-standings-list').innerHTML = sorted.map((p, idx) => {
+          const t = ALL_TEAMS_FOR_PICK.find(x => x.id === p.teamId) || DEFAULT_THEME_TEAM;
+          const ink = bestContrastInk(t.primary);
+          return `
+            <div class="p-4 border-2 flex items-center justify-between gap-3 font-display"
+                 style="background: linear-gradient(90deg, ${t.primary} 0%, ${t.primary} 68%, ${t.secondary} 100%); color:${ink}; border-color:#26221B;">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="text-xl sm:text-2xl font-black shrink-0">${idx + 1}.º</span>
+                <span class="text-sm sm:text-lg font-bold truncate">${p.name}</span>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="text-xs sm:text-sm font-bold uppercase px-2.5 py-1 rounded bg-black/20">${t.name}</span>
+                <span class="text-lg sm:text-2xl font-black tabular-nums">${p.score || 0} pts</span>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function playWinnerGoalAnimation(roomCode) {
+        const room = roomsStore[roomCode];
+        if (!room) return;
+        const winner = [...room.players].sort((a, b) => (b.score || 0) - (a.score || 0))[0] || room.players[0];
+        const team = ALL_TEAMS_FOR_PICK.find(t => t.id === winner.teamId) || DEFAULT_THEME_TEAM;
+        const ink = bestContrastInk(team.primary);
+
+        hideAllViews();
+        document.getElementById('page-multijugador').classList.remove('hidden');
+        showMpPanel('mp-goal-panel');
+
+        const jersey = document.getElementById('mp-goal-jersey');
+        jersey.style.backgroundColor = team.primary;
+        jersey.style.color = ink;
+        document.getElementById('mp-goal-scorer-name').textContent = `${winner.name} · ${team.name}`;
+        document.getElementById('mp-goal-title').textContent = `¡GOLAZO DE ${winner.name.toUpperCase()} POR LA ESCUADRA!`;
+
+        ['mp-goal-striker', 'mp-goal-ball', 'mp-goal-net'].forEach(id => {
+          const el = document.getElementById(id);
+          el.style.animation = 'none';
+          void el.offsetWidth;
+          el.style.animation = '';
+        });
+
+        clearTimeout(goalTimeoutRef);
+        goalTimeoutRef = setTimeout(() => renderMpStandings(roomCode), 3200);
+      }
+
+      function hideAllViews() {
+        clearInterval(timerRef); clearInterval(curtainTimerRef); clearTimeout(goalTimeoutRef);
+        ['page-portada', 'page-multijugador', 'page-equipo', 'page-division', 'page-clasificacion', 'view-mp-curtain', 'view-curtain', 'view-game', 'view-summary'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      }
+      function switchAlbumTab(tabName) {
+        hideAllViews(); footballAudio.setDucking(false);
+        document.getElementById(`page-${tabName}`).classList.remove('hidden');
+        ['portada', 'multijugador', 'equipo', 'division', 'clasificacion'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('is-active', t === tabName));
+        if (tabName === 'portada') renderPortada();
+        if (tabName === 'multijugador') { populateTeamSelects(); renderMpLobby(); }
+        if (tabName === 'division') renderDivision();
+        if (tabName === 'clasificacion') renderLeaderboardSolo();
+      }
+      function openModeCurtain(modeId, diffId) {
+        if ((dailyHistory[activeCycleKey]?.modes || {})[modeId]) return;
+        isMultiplayerMatch = false; activeModeId = modeId; activeDiffId = diffId || selectedModeDiff[modeId] || 'media';
+        hideAllViews(); document.getElementById('view-curtain').classList.remove('hidden');
+        document.getElementById('curtain-title').textContent = MODES[modeId].name.toUpperCase();
+        document.getElementById('curtain-subtitle').textContent = MODES[modeId].desc;
+        document.getElementById('curtain-diff-tag').textContent = `${DIFFICULTIES[activeDiffId].label} · ${DIFFICULTIES[activeDiffId].seconds}s`;
+        document.getElementById('curtain-desc').textContent = MODES[modeId].curtainDesc;
+      }
+
+      function renderPortada() {
+        const todayEntry = dailyHistory[activeCycleKey] || { score: 0, modes: {} };
+        const total = Object.values(todayEntry.modes || {}).reduce((s, m) => s + (m ? m.score : 0), 0);
+        document.getElementById('daily-total-score').textContent = total;
+        document.getElementById('daily-completed-count').textContent = `${Object.keys(todayEntry.modes || {}).length} de 4 cromos pegados`;
+        const grid = document.getElementById('modes-grid'); grid.innerHTML = '';
+        Object.values(MODES).forEach((mode, idx) => {
+          const diff = selectedModeDiff[mode.id] || 'media', saved = todayEntry.modes[mode.id];
+          const card = document.createElement('div'); card.className = 'cromo-card p-4 sm:p-5 flex flex-col justify-between gap-4';
+          card.innerHTML = `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 font-display text-xs font-bold uppercase tracking-wider btn-primary-team">${mode.name}</span>
+                <span class="album-stamp">${saved ? `JUGADO HOY · ${saved.score}` : `CROMO #0${idx + 1}`}</span>
+              </div>
+              <p class="text-xs text-muted-team pt-1">${mode.desc}</p>
+            </div>
+            <div class="space-y-3 border-t border-current/15 pt-3">
+              <div class="grid grid-cols-3 gap-1.5">
+                ${Object.values(DIFFICULTIES).map(d => `<button type="button" data-diff="${d.id}" ${saved ? 'disabled' : ''} class="diff-pick py-1.5 px-2 font-display text-[11px] font-bold uppercase border border-current ${d.id === diff ? 'btn-primary-team' : 'album-inset'}">${d.label} (${d.seconds}s)</button>`).join('')}
+              </div>
+              <button type="button" data-start-mode="${mode.id}" ${saved ? 'disabled' : ''} class="w-full py-2.5 px-4 font-display text-xs sm:text-sm font-bold uppercase tracking-wider btn-primary-team">
+                ${saved ? `🔒 Completado (${saved.score} pts) · Vuelve a las 06:00` : `Abrir cromo de ${mode.name} →`}
+              </button>
+            </div>`;
+          card.querySelectorAll('.diff-pick').forEach(btn => btn.addEventListener('click', () => { selectedModeDiff[mode.id] = btn.dataset.diff; renderPortada(); }));
+          card.querySelector('[data-start-mode]').addEventListener('click', () => openModeCurtain(mode.id, selectedModeDiff[mode.id]));
+          grid.appendChild(card);
+        });
+      }
+
+      function renderTeamsGrid() {
+        const grid = document.getElementById('teams-grid'); grid.innerHTML = '';
+        LALIGA_26_27_TEAMS.forEach(team => {
+          const isSelected = team.id === selectedTeam.id, ink = bestContrastInk(team.primary);
+          const btn = document.createElement('button'); btn.type = 'button';
+          btn.className = `p-3.5 text-left border-2 transition-transform hover:-translate-y-0.5 ${isSelected ? 'ring-2 ring-offset-2 ring-black scale-[1.01]' : ''}`;
+          btn.style.background = `linear-gradient(135deg, ${team.primary} 0%, ${team.primary} 72%, ${team.secondary} 100%)`;
+          btn.style.color = ink; btn.style.borderColor = '#26221B';
+          btn.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="font-display text-sm font-bold uppercase tracking-wide">${team.name}</span><span class="text-xs font-bold">${isSelected ? '✓ ACTIVO' : ''}</span></div>`;
+          btn.addEventListener('click', () => { applyTeamTheme(team); renderTeamsGrid(); });
+          grid.appendChild(btn);
+        });
+      }
+
+      const DIVISIONS = [
+        { name: 'Champions', min: 1000, badge: '🏆' },
+        { name: 'Primera División', min: 800, badge: '🥇' },
+        { name: 'Segunda División', min: 600, badge: '🥈' },
+        { name: 'Primera RFEF', min: 400, badge: '🥉' },
+        { name: 'Segunda RFEF', min: 200, badge: '🛡️' },
+        { name: 'Tercera RFEF', min: 0, badge: '🌱' }
+      ];
+      function renderDivision() {
+        const todayEntry = dailyHistory[activeCycleKey] || { score: 0, modes: {} };
+        const pts = Object.values(todayEntry.modes || {}).reduce((s, m) => s + (m ? m.score : 0), 0);
+        document.getElementById('division-current-pts').textContent = `${pts} pts`;
+        document.getElementById('division-progress-bar').style.width = `${Math.min(100, (pts / 1200) * 100)}%`;
+        const currentDiv = DIVISIONS.find(d => pts >= d.min) || DIVISIONS[DIVISIONS.length - 1];
+        document.getElementById('division-ladder').innerHTML = DIVISIONS.map(d => {
+          const isCurrent = d.name === currentDiv.name;
+          return `<div class="p-3.5 flex items-center justify-between border-2 ${isCurrent ? 'btn-primary-team' : 'album-inset'}"><div class="flex items-center gap-3"><span class="text-xl">${d.badge}</span><div><div class="font-display text-sm font-bold uppercase">${d.name}</div><div class="text-xs opacity-80">A partir de ${d.min} pts</div></div></div><span class="font-display text-xs font-bold uppercase">${isCurrent ? 'TU DIVISIÓN' : (pts >= d.min ? 'SUPERADA' : '')}</span></div>`;
+        }).join('');
+      }
+
+      function renderLeaderboardSolo() {
+        const todayEntry = dailyHistory[activeCycleKey] || { score: 0, modes: {} };
+        const myPts = Object.values(todayEntry.modes || {}).reduce((s, m) => s + (m ? m.score : 0), 0);
+        const rows = [
+          { name: getCurrentPlayerName(), team: selectedTeam.name, pts: myPts, isMe: true },
+          { name: 'CarlosM_99', team: 'Real Madrid', pts: 940 },
+          { name: 'LucíaFutbol', team: 'Athletic Club', pts: 860 },
+          { name: 'DiegoGol', team: 'Málaga CF', pts: 720 },
+          { name: 'SofíaRFEF', team: 'Real Betis', pts: 580 }
+        ].sort((a, b) => b.pts - a.pts);
+        document.getElementById('leaderboard-solo-list').innerHTML = rows.map((r, i) => `<div class="p-3.5 flex items-center justify-between border-2 ${r.isMe ? 'btn-primary-team' : 'album-inset'}"><div class="flex items-center gap-3"><span class="font-display text-lg font-bold w-6">${i + 1}.</span><div><div class="font-display text-sm font-bold uppercase">${r.name} ${r.isMe ? '(Tú)' : ''}</div><div class="text-xs opacity-80">${r.team}</div></div></div><span class="font-display text-lg font-bold tabular-nums">${r.pts} pts</span></div>`).join('');
+      }
+
+      function startSoloMatch() {
+        footballAudio.setDucking(true); footballAudio.playRefWhistle();
+        currentQuestions = getQuestionsForCycle(activeModeId, activeCycleKey);
+        qIndex = 0; turnResults = []; hideAllViews(); document.getElementById('view-game').classList.remove('hidden'); renderQuestion();
+      }
+
+      function startMultiplayerMatch(roomCode) {
+        const room = roomsStore[roomCode]; if (!room) return;
+        isMultiplayerMatch = true; activeRoomCode = roomCode;
+        if (!room.questions || !room.questions.length) { room.questions = getRoomQuestionsDistinctFromDay(activeCycleKey, roomCode); saveRooms(true, roomCode); }
+        currentQuestions = room.questions; qIndex = 0; turnResults = []; lastShownCurtainMode = null;
+        footballAudio.setDucking(true); footballAudio.playRefWhistle();
+        showMpModeCurtainThenQuestion();
+      }
+
+      function showMpModeCurtainThenQuestion() {
+        const q = currentQuestions[qIndex]; if (!q) { finishMultiplayerMatch(); return; }
+        activeModeId = q.modeId;
+        if (lastShownCurtainMode === activeModeId) { hideAllViews(); document.getElementById('view-game').classList.remove('hidden'); renderQuestion(); return; }
+        lastShownCurtainMode = activeModeId;
+        hideAllViews(); document.getElementById('view-mp-curtain').classList.remove('hidden');
+        document.getElementById('mp-curtain-title').textContent = MODES[activeModeId].name.toUpperCase();
+        document.getElementById('mp-curtain-subtitle').textContent = MODES[activeModeId].desc;
+        document.getElementById('mp-curtain-desc').textContent = MODES[activeModeId].curtainDesc;
+        const totalMs = 3000, started = Date.now();
+        clearInterval(curtainTimerRef);
+        curtainTimerRef = setInterval(() => {
+          const rem = Math.max(0, totalMs - (Date.now() - started));
+          document.getElementById('mp-curtain-countdown').textContent = `${Math.ceil(rem / 1000)}s`;
+          document.getElementById('mp-curtain-bar').style.width = `${(rem / totalMs) * 100}%`;
+          if (rem <= 0) { clearInterval(curtainTimerRef); hideAllViews(); document.getElementById('view-game').classList.remove('hidden'); renderQuestion(); }
+        }, 80);
+      }
+
+      function renderQuestion() {
+        const q = currentQuestions[qIndex], modeId = isMultiplayerMatch ? q.modeId : activeModeId;
+        const diff = isMultiplayerMatch ? (qIndex < 3 ? DIFFICULTIES.facil : qIndex < 9 ? DIFFICULTIES.media : DIFFICULTIES.dificil) : DIFFICULTIES[activeDiffId];
+        turnAnswered = false;
+        document.getElementById('game-mode-tag').textContent = isMultiplayerMatch ? `Sala · ${MODES[modeId].name}` : MODES[modeId].name;
+        document.getElementById('game-diff-badge').textContent = `${diff.label} · ${diff.seconds}s`;
+        document.getElementById('game-counter').textContent = isMultiplayerMatch ? `Reto ${qIndex + 1} de ${currentQuestions.length}` : `Pregunta ${qIndex + 1} de 3`;
+        document.getElementById('game-score').textContent = turnResults.reduce((s, r) => s + r.pts, 0);
+        document.getElementById('game-mode-desc').textContent = MODES[modeId].desc;
+        document.getElementById('question-kicker').textContent = q.kicker;
+        document.getElementById('question-prompt').textContent = q.prompt;
+        const input = document.getElementById('answer-input'); input.value = ''; input.disabled = false; input.focus();
+        document.getElementById('validation-error').classList.add('hidden');
+        document.getElementById('feedback-box').classList.add('hidden');
+        document.getElementById('answer-form').classList.remove('hidden');
+        document.getElementById('board-right-header').textContent = (modeId === 'cielo' || modeId === 'abismo') ? '% · Puntos' : 'Año · Puntos';
+        renderMpPitchArena(null);
+        startTimer(diff.seconds);
+      }
+
+      function startTimer(totalSeconds) {
+        clearInterval(timerRef);
+        const bar = document.getElementById('timer-bar'), txt = document.getElementById('timer-text'), started = Date.now();
+        txt.textContent = `${totalSeconds}s`; bar.style.width = '100%'; bar.style.backgroundColor = 'var(--team-primary)';
+        let lastWholeSec = totalSeconds;
+        timerRef = setInterval(() => {
+          if (turnAnswered) { clearInterval(timerRef); return; }
+          const rem = Math.max(0, totalSeconds - (Date.now() - started) / 1000), whole = Math.ceil(rem);
+          txt.textContent = `${whole}s`; bar.style.width = `${(rem / totalSeconds) * 100}%`;
+          if (whole < lastWholeSec && whole > 0) { lastWholeSec = whole; footballAudio.playClockTick(whole <= 5); }
+          if (rem <= 5) bar.style.backgroundColor = '#DC2626';
+          if (rem <= 0) { clearInterval(timerRef); footballAudio.playRefWhistle(); resolveTurn(null, true); }
+        }, 100);
+      }
+
+      function buildTierReferenceBoard(question, modeId, userCanonical) {
+        const ordered = getOrderedAnswersForMode(question.answers, modeId), showPct = (modeId === 'cielo' || modeId === 'abismo');
+        const weights = question.answers.map(a => getRealisticWeight(question, a, modeId)), totalWeight = weights.reduce((s, w) => s + w, 0) || 1;
+        return ordered.map(ans => {
+          const tp = ans.pts || 10;
+          const pct = ((getRealisticWeight(question, ans, modeId) / totalWeight) * 100).toFixed(1).replace('.', ',');
+          const rightLabel = showPct ? `${pct}% · ${tp} pts` : `${ans.year || '—'} · ${tp} pts`;
+          const isUser = userCanonical && ans.canonical === userCanonical;
+          return `<div class="px-3.5 py-2.5 rounded flex items-center justify-between gap-3 ${TIER_META[tp].resCls} ${isUser ? TIER_META[tp].pickCls : ''}"><div class="min-w-0"><span class="font-bold text-sm block truncate">${ans.canonical} ${isUser ? '★ TU RESPUESTA' : ''}</span><span class="text-xs opacity-80 block truncate">${ans.note}</span></div><span class="font-display text-sm font-bold tabular-nums shrink-0">${rightLabel}</span></div>`;
+        }).join('');
+      }
+
+      function resolveTurn(matchedAns, timedOut = false) {
+        if (turnAnswered) return;
+        turnAnswered = true; clearInterval(timerRef);
+        const q = currentQuestions[qIndex], modeId = isMultiplayerMatch ? q.modeId : activeModeId;
+        document.getElementById('answer-input').disabled = true; document.getElementById('answer-form').classList.add('hidden');
+        let pts = 0, meta = TIER_META[0], explanation = '', votePct = '0,0';
+        if (matchedAns) {
+          recordOnlineCrowdAnswer(q.id, modeId, matchedAns.canonical);
+          const ev = evaluateAnswer(q, matchedAns, modeId);
+          pts = ev.pts; meta = ev.meta; votePct = ev.votePct;
+          explanation = (modeId === 'cielo' || modeId === 'abismo') ? `${matchedAns.note} (${votePct}% de referencia).` : matchedAns.note;
+        } else {
+          explanation = timedOut ? 'Se acabó el tiempo antes de validar respuesta.' : 'Turno pasado sin sumar puntos.';
+        }
+        turnResults.push({ qId: q.id, modeId, prompt: q.prompt, answer: matchedAns ? matchedAns.canonical : 'Sin respuesta', pts, votePct });
+        const totalScore = turnResults.reduce((s, r) => s + r.pts, 0);
+        document.getElementById('game-score').textContent = totalScore;
+
+        if (isMultiplayerMatch && activeRoomCode && roomsStore[activeRoomCode]) {
+          const room = roomsStore[activeRoomCode];
+          const me = getMyPlayer(room);
+          if (me) { me.score = totalScore; saveRooms(true, room.code); }
+          renderMpPitchArena(pts);
+        }
+
+        const banner = document.getElementById('feedback-banner'); banner.className = `flex flex-wrap items-center justify-between gap-3 px-5 py-4 rounded font-bold ${meta.cls}`;
+        document.getElementById('feedback-tier-phrase').textContent = matchedAns ? meta.phrase : (timedOut ? 'Tiempo agotado' : 'Turno pasado');
+        document.getElementById('feedback-tier-sub').textContent = matchedAns ? `${matchedAns.canonical} · ${modeId === 'cielo' || modeId === 'abismo' ? votePct + '%' : (matchedAns.year || '')}` : '0 puntos en este reto';
+        document.getElementById('feedback-tier-pts').textContent = `+${pts} PTS`;
+        document.getElementById('feedback-explanation').textContent = explanation;
+        document.getElementById('answers-board-list').innerHTML = buildTierReferenceBoard(q, modeId, matchedAns ? matchedAns.canonical : null);
+        const isLast = qIndex >= currentQuestions.length - 1;
+        document.getElementById('btn-next').textContent = isLast ? (isMultiplayerMatch ? 'Ver gol decisivo y tabla →' : 'Ver resumen del cromo →') : 'Siguiente pregunta →';
+        document.getElementById('feedback-box').classList.remove('hidden');
+      }
+
+      function finishSoloMatch() {
+        footballAudio.setDucking(false);
+        const score = turnResults.reduce((s, r) => s + r.pts, 0);
+        if (!dailyHistory[activeCycleKey]) dailyHistory[activeCycleKey] = { date: activeCycleKey, score: 0, modes: {} };
+        dailyHistory[activeCycleKey].modes[activeModeId] = { score, diff: activeDiffId, completedAt: new Date().toISOString() };
+        try { localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(dailyHistory)); } catch (e) {}
+        hideAllViews(); document.getElementById('view-summary').classList.remove('hidden');
+        document.getElementById('summary-kicker').textContent = `Cromo pegado · ${DIFFICULTIES[activeDiffId].label}`;
+        document.getElementById('summary-title').textContent = MODES[activeModeId].name;
+        document.getElementById('summary-score').textContent = score; document.getElementById('summary-max').textContent = ' / 300';
+        document.getElementById('summary-breakdown').innerHTML = turnResults.map((r, i) => `<div class="album-inset p-3.5 flex items-center justify-between gap-3"><div><span class="font-display text-xs uppercase text-muted-team block">Pregunta ${i + 1}</span><strong class="text-sm">${r.answer}</strong></div><span class="font-display text-lg font-bold tabular-nums">+${r.pts} pts</span></div>`).join('');
+      }
+
+      function finishMultiplayerMatch() {
+        footballAudio.setDucking(false);
+        const myScore = turnResults.reduce((s, r) => s + r.pts, 0), room = roomsStore[activeRoomCode];
+        if (room) { const me = getMyPlayer(room); if (me) { me.score = myScore; saveRooms(true, room.code); } }
+        playWinnerGoalAnimation(activeRoomCode);
+      }
+
+      document.getElementById('answer-form').addEventListener('submit', e => {
+        e.preventDefault(); if (turnAnswered) return;
+        const raw = document.getElementById('answer-input').value.trim(); if (!raw) return;
+        const match = findMatch(raw, currentQuestions[qIndex].answers);
+        if (!match.exact) { document.getElementById('validation-error').classList.remove('hidden'); return; }
+        document.getElementById('validation-error').classList.add('hidden'); resolveTurn(match.exact, false);
+      });
+      document.getElementById('btn-skip').addEventListener('click', () => resolveTurn(null, false));
+      document.getElementById('btn-next').addEventListener('click', () => {
+        if (qIndex < currentQuestions.length - 1) { qIndex++; isMultiplayerMatch ? showMpModeCurtainThenQuestion() : renderQuestion(); }
+        else { isMultiplayerMatch ? finishMultiplayerMatch() : finishSoloMatch(); }
+      });
+      document.getElementById('btn-abort-match').addEventListener('click', () => { isMultiplayerMatch ? switchAlbumTab('multijugador') : switchAlbumTab('portada'); });
+      document.getElementById('btn-curtain-back').addEventListener('click', () => switchAlbumTab('portada'));
+      document.getElementById('btn-curtain-start').addEventListener('click', startSoloMatch);
+      document.getElementById('btn-summary-home').addEventListener('click', () => switchAlbumTab('portada'));
+      document.getElementById('btn-mp-skip-goal').addEventListener('click', () => renderMpStandings(activeRoomCode));
+
+      document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchAlbumTab(btn.dataset.tab)));
+      document.getElementById('btn-reset-default-theme').addEventListener('click', () => { applyTeamTheme(DEFAULT_THEME_TEAM); renderTeamsGrid(); });
+
+      document.getElementById('btn-mp-open-create').addEventListener('click', () => { populateTeamSelects(); showMpPanel('mp-create-panel'); });
+      document.getElementById('btn-mp-open-join').addEventListener('click', () => { populateTeamSelects(); document.getElementById('mp-join-error').classList.add('hidden'); showMpPanel('mp-join-panel'); });
+      document.getElementById('btn-mp-back-from-create').addEventListener('click', () => showMpPanel('mp-menu'));
+      document.getElementById('btn-mp-back-from-join').addEventListener('click', () => showMpPanel('mp-menu'));
+      document.getElementById('btn-mp-back-menu').addEventListener('click', () => { activeRoomCode = null; showMpPanel('mp-menu'); });
+
+      document.getElementById('btn-mp-create-confirm').addEventListener('click', () => {
+        pruneExpiredRooms();
+        const name = (document.getElementById('mp-room-name').value || '').trim() || `Sala de ${getCurrentPlayerName()}`;
+        const password = document.getElementById('mp-room-pass').value || '', teamId = document.getElementById('mp-room-team').value || selectedTeam.id;
+        let code = ''; do { code = String(Math.floor(10000 + Math.random() * 90000)); } while (roomsStore[code]);
+        const room = { code, name, password, hostId: CLIENT_ID, createdAt: Date.now(), expiresAt: Date.now() + 5 * 60 * 1000, status: 'lobby', countdownStartedAt: null, questions: getRoomQuestionsDistinctFromDay(activeCycleKey, code), players: [{ clientId: CLIENT_ID, name: getCurrentPlayerName(), teamId, ready: false, score: 0 }] };
+        roomsStore[code] = room; activeRoomCode = code; saveRooms(true, code); renderMpLobby();
+      });
+
+      document.getElementById('btn-mp-join-submit').addEventListener('click', async () => {
+        pruneExpiredRooms();
+        const code = (document.getElementById('mp-join-code').value || '').trim(), pass = document.getElementById('mp-join-pass').value || '', teamId = document.getElementById('mp-join-team').value || selectedTeam.id, errEl = document.getElementById('mp-join-error');
+        let room = roomsStore[code];
+        if (!room && mpSync.useCloud) room = await mpSync.fetchRoom(code);
+        if (!room) { errEl.textContent = 'No existe ninguna sala activa con ese código de 5 dígitos.'; errEl.classList.remove('hidden'); return; }
+        if (room.password && room.password !== pass) { errEl.textContent = 'Contraseña incorrecta para esta sala.'; errEl.classList.remove('hidden'); return; }
+        let me = room.players.find(p => p.clientId === CLIENT_ID);
+        if (!me && room.players.length >= MAX_MP_PLAYERS) { errEl.textContent = 'La sala ya alcanzó el límite de 5 jugadores.'; errEl.classList.remove('hidden'); return; }
+        errEl.classList.add('hidden');
+        if (!me) room.players.push({ clientId: CLIENT_ID, name: getCurrentPlayerName(), teamId, ready: false, score: 0 });
+        else me.teamId = teamId;
+        roomsStore[code] = room; activeRoomCode = code; saveRooms(true, code); renderMpLobby();
+      });
+
+      document.getElementById('btn-mp-copy-link').addEventListener('click', () => { const inp = document.getElementById('mp-lobby-link'); inp.select(); navigator.clipboard?.writeText(inp.value).catch(() => {}); });
+      document.getElementById('btn-mp-add-friend').addEventListener('click', () => {
+        const room = roomsStore[activeRoomCode]; if (!room || room.players.length >= MAX_MP_PLAYERS) return;
+        const rivals = [{ name: 'MateoRival', teamId: 'realmadrid' }, { name: 'ValeriaGol', teamId: 'athletic' }, { name: 'LucasSur', teamId: 'betis' }, { name: 'NuriaCopa', teamId: 'sevilla' }];
+        const pick = rivals[room.players.length % rivals.length];
+        room.players.push({ clientId: 'rival_' + Math.random().toString(36).slice(2, 7), name: pick.name, teamId: pick.teamId, ready: true, score: 0 });
+        saveRooms(true, room.code); renderMpLobby();
+      });
+      document.getElementById('btn-mp-ready').addEventListener('click', () => {
+        const room = roomsStore[activeRoomCode]; if (!room) return;
+        const me = getMyPlayer(room); if (!me) return;
+        me.ready = !me.ready;
+        if (!room.players.every(p => p.ready)) room.countdownStartedAt = null;
+        saveRooms(true, room.code); renderMpLobby();
+      });
+      document.getElementById('btn-mp-start-match').addEventListener('click', () => {
+        const room = roomsStore[activeRoomCode]; if (!room) return;
+        if (room.players.length < 2 || room.players.length > MAX_MP_PLAYERS || !room.players.every(p => p.ready)) return;
+        room.countdownStartedAt = room.countdownStartedAt || Date.now();
+        saveRooms(true, room.code); startCountdownIfReady(room);
+      });
+      document.getElementById('btn-mp-leave-room').addEventListener('click', () => {
+        const room = roomsStore[activeRoomCode];
+        if (room) {
+          room.players = room.players.filter(p => p.clientId !== CLIENT_ID);
+          if (!room.players.length) delete roomsStore[activeRoomCode];
+          else if (room.hostId === CLIENT_ID) room.hostId = room.players[0].clientId;
+          saveRooms(true, activeRoomCode);
+        }
+        if (unsubscribeActiveRoom) { unsubscribeActiveRoom(); unsubscribeActiveRoom = null; }
+        clearInterval(mpCountdownRef); activeRoomCode = null; showMpPanel('mp-menu');
+      });
+
+      document.getElementById('btn-google-signin').addEventListener('click', () => {
+        const isLocalFile = window.location.protocol === 'file:';
+        if (!isLocalFile && window.FUTECA_GOOGLE_CLIENT_ID && window.google?.accounts?.id) {
+          window.google.accounts.id.initialize({
+            client_id: window.FUTECA_GOOGLE_CLIENT_ID,
+            callback: (resp) => {
+              try {
+                const payload = JSON.parse(atob(resp.credential.split('.')[1]));
+                openUsernameModal({ email: payload.email || '', name: (payload.given_name || payload.email || 'Jugador').split('@')[0] });
+              } catch (e) {
+                openUsernameModal({ email: '', name: 'Jugador' });
+              }
+            }
+          });
+          window.google.accounts.id.prompt();
+          return;
+        }
+        if (isLocalFile) {
+          alert('En file:// Google bloquea el popup por seguridad. Sirve el archivo por HTTP/HTTPS y configura FUTECA_GOOGLE_CLIENT_ID. Mientras tanto, puedes crear tu nombre de usuario local.');
+        }
+        openUsernameModal({ email: '', name: 'Jugador' });
+      });
+
+      document.getElementById('btn-cancel-username').addEventListener('click', () => {
+        pendingGoogleProfile = null;
+        document.getElementById('modal-username').classList.add('hidden');
+      });
+      document.getElementById('btn-save-username').addEventListener('click', () => {
+        const uname = (document.getElementById('input-custom-username').value || '').trim() || 'Jugador';
+        saveGoogleUser({ ...(pendingGoogleProfile || {}), username: uname, name: uname });
+        pendingGoogleProfile = null;
+        document.getElementById('modal-username').classList.add('hidden');
+      });
+      document.getElementById('btn-google-signout').addEventListener('click', () => saveGoogleUser(null));
+
+      const settingsModal = document.getElementById('modal-settings'), rulesModal = document.getElementById('modal-rules');
+      document.getElementById('btn-settings').addEventListener('click', () => { document.getElementById('volume-slider').value = Math.round(settings.volume * 100); document.getElementById('volume-value').textContent = `${Math.round(settings.volume * 100)}%`; document.getElementById('toggle-music').checked = settings.music; document.getElementById('toggle-clock-tick').checked = settings.clockTick; document.getElementById('toggle-page-anim').checked = settings.pageAnim; settingsModal.classList.remove('hidden'); });
+      document.getElementById('btn-close-settings').addEventListener('click', () => settingsModal.classList.add('hidden'));
+      document.getElementById('volume-slider').addEventListener('input', e => { document.getElementById('volume-value').textContent = `${e.target.value}%`; });
+      document.getElementById('btn-save-settings').addEventListener('click', () => { settings.volume = Number(document.getElementById('volume-slider').value) / 100; settings.music = document.getElementById('toggle-music').checked; settings.clockTick = document.getElementById('toggle-clock-tick').checked; settings.pageAnim = document.getElementById('toggle-page-anim').checked; saveSettings(); settingsModal.classList.add('hidden'); });
+      document.getElementById('btn-music-quick').addEventListener('click', () => { settings.music = !settings.music; saveSettings(); });
+      document.getElementById('btn-rules').addEventListener('click', () => rulesModal.classList.remove('hidden'));
+      document.getElementById('btn-close-rules').addEventListener('click', () => rulesModal.classList.add('hidden'));
+      document.getElementById('btn-ok-rules').addEventListener('click', () => rulesModal.classList.add('hidden'));
+
+      setInterval(() => {
+        const now = new Date();
+        document.getElementById('reset-countdown-clock').textContent = formatDurationHMS(getNextSixAm(now) - now);
+        const curCycle = getCycleKey(now);
+        if (curCycle !== activeCycleKey) { activeCycleKey = curCycle; if (!dailyHistory[activeCycleKey]) dailyHistory[activeCycleKey] = { date: activeCycleKey, score: 0, modes: {} }; renderPortada(); }
+        if (activeRoomCode && roomsStore[activeRoomCode] && !document.getElementById('mp-lobby-panel').classList.contains('hidden')) {
+          document.getElementById('mp-lobby-expiry').textContent = formatMMSS(roomsStore[activeRoomCode].expiresAt - Date.now());
+        }
+      }, 1000);
+
+      (function initInviteFromUrl() {
+        const params = new URLSearchParams(window.location.search), roomCode = params.get('room'), roomData = params.get('roomData');
+        if (roomData) { const decoded = decodeRoomPayload(roomData); if (decoded && decoded.code && !roomsStore[decoded.code]) { roomsStore[decoded.code] = { ...decoded, status: 'lobby', countdownStartedAt: null, questions: getRoomQuestionsDistinctFromDay(activeCycleKey, decoded.code) }; saveRooms(false, decoded.code); } }
+        if (roomCode && roomsStore[roomCode]) { activeRoomCode = roomCode; switchAlbumTab('multijugador'); document.getElementById('mp-join-code').value = roomCode; showMpPanel('mp-join-panel'); }
+      })();
+
+      applyTeamTheme(selectedTeam); renderGoogleUI(); saveSettings(); renderTeamsGrid(); renderPortada();
+      document.getElementById('header-date').textContent = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+      document.addEventListener('pointerdown', () => { if (settings.music && settings.volume > 0) footballAudio.start(); }, { once: true });
+    })();
+  </script>
+</body>
+</html>
