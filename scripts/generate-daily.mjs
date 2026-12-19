@@ -135,7 +135,10 @@ async function generate() {
     })
   });
 
-  if (!res.ok) throw new Error(`Error Gemini API: ${res.status}`);
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Error Gemini API: ${res.status} - ${errText}`);
+  }
   const data = await res.json();
   const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
   const validated = validateAndScore(JSON.parse(rawText));
