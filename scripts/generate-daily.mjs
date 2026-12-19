@@ -125,7 +125,7 @@ Devuelve SOLO JSON válido con { "cycleKey": "${cycleKey}", "modes": { "cielo": 
 async function generate() {
   if (!API_KEY) throw new Error('Falta GEMINI_API_KEY en el entorno.');
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(API_KEY)}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(API_KEY)}`;
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
