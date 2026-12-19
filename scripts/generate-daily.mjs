@@ -25,6 +25,15 @@ const normalize = (s) =>
     .replace(/\s+/g, ' ')
     .trim();
 
+async function readJsonSafe(filePath, fallback) {
+  try {
+    const raw = await fs.readFile(filePath, 'utf8');
+    return JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+
 function scoreAnswersFutecaScale(modeId, answers) {
   if (modeId === 'cielo') {
     const maxP = Math.max(...answers.map((a) => a.pop_pct), 1);
@@ -47,12 +56,12 @@ function scoreAnswersFutecaScale(modeId, answers) {
   }
 
   const years = answers.map((a) => a.year).filter((y) => typeof y === 'number' && !Number.isNaN(y));
-  const minY = Math.min(...years);
-  const maxY = Math.max(...years);
+  const minY = years.length ? Math.min(...years) : 2000;
+  const maxY = years.length ? Math.max(...years) : 2025;
   const span = Math.max(1, maxY - minY);
 
   return answers.map((ans) => {
-    const y = typeof ans.year === 'number' ? ans.year : minY;
+    const y = typeof ans.year === 'number' && !Number.isNaN(ans.year) ? ans.year : minY;
     const norm = modeId === 'pasado' ? (maxY - y) / span : (y - minY) / span;
     const pts = norm >= 0.9 ? 100 : norm >= 0.7 ? 80 : norm >= 0.45 ? 60 : norm >= 0.2 ? 30 : 10;
     const tier = TIER_BY_PTS[pts];
@@ -60,9 +69,12 @@ function scoreAnswersFutecaScale(modeId, answers) {
   });
 }
 
-function validateAndScore(parsed) {
+function validateAndScore(parsed, bannedSet, historyPromptsSet) {
   const seenIds = new Set();
+  const seenPrompts = new Set();
   const outModes = {};
+  const collectedIds = [];
+  const collectedPrompts = [];
 
   for (const modeId of ['cielo', 'abismo', 'pasado', 'futuro']) {
     const list = parsed?.modes?.[modeId];
@@ -70,60 +82,118 @@ function validateAndScore(parsed) {
       throw new Error(`Modo ${modeId}: se esperaban ${COUNTS[modeId]} preguntas, llegaron ${list?.length ?? 0}.`);
     }
 
-    outModes[modeId] = list.map((q) => {
-      if (!q.id || seenIds.has(q.id)) throw new Error(`ID duplicado o vacío: ${q.id}`);
-      seenIds.add(q.id);
+    outModes[modeId] = list.map((q, idx) => {
+      const rawId = (q?.id || `${modeId}_${idx + 1}`).toString().trim();
+      const qId = seenIds.has(rawId) ? `${rawId}_${idx + 1}` : rawId;
+      seenIds.add(qId);
 
-      if (!Array.isArray(q.answers) || q.answers.length < MIN_ANSWERS_PER_Q || q.answers.length > MAX_ANSWERS_PER_Q) {
-        throw new Error(`Pregunta ${q.id}: cantidad de respuestas fuera de rango (${q.answers?.length}).`);
-      }
+      const promptText = (q?.prompt || q?.question || q?.title || '').toString().trim();
+      const normPrompt = normalize(promptText);
+      if (!normPrompt) throw new Error(`Pregunta ${qId}: enunciado vacío.`);
+      if (seenPrompts.has(normPrompt)) throw new Error(`Pregunta ${qId}: enunciado repetido en el mismo lote.`);
+      if (bannedSet.has(normPrompt)) throw new Error(`Pregunta ${qId}: coincide con data/banned-prompts.json.`);
+      if (historyPromptsSet.has(normPrompt)) throw new Error(`Pregunta ${qId}: ya salió en data/history.json.`);
+      seenPrompts.add(normPrompt);
 
+      const rawAnswers = Array.isArray(q?.answers) ? q.answers : [];
       const seenNorm = new Set();
-      const cleanAnswers = q.answers.map((ans) => {
-        const key = normalize(ans.c);
-        if (!key || seenNorm.has(key)) throw new Error(`Pregunta ${q.id}: respuesta duplicada o vacía (${ans.c}).`);
+      const cleanAnswers = [];
+
+      for (const ans of rawAnswers) {
+        const candidateName = ans?.c ?? ans?.name ?? ans?.answer ?? ans?.label ?? '';
+        const key = normalize(candidateName);
+        if (!key || seenNorm.has(key)) continue;
         seenNorm.add(key);
 
-        if ((modeId === 'pasado' || modeId === 'futuro') && typeof ans.year !== 'number') {
-          throw new Error(`Pregunta ${q.id} (${modeId}): falta year numérico en ${ans.c}.`);
+        let yearVal = typeof ans?.year === 'number' ? ans.year : Number(ans?.year);
+        if (modeId === 'pasado' || modeId === 'futuro') {
+          if (!Number.isFinite(yearVal)) yearVal = 2000;
+        } else {
+          yearVal = undefined;
         }
 
-        const aliases = Array.from(new Set([key, ...(ans.a || []).map(normalize).filter(Boolean)]));
-        return {
-          c: ans.c.trim(),
+        const rawAliases = Array.isArray(ans?.a) ? ans.a : Array.isArray(ans?.aliases) ? ans.aliases : [];
+        const aliases = Array.from(new Set([key, ...rawAliases.map(normalize).filter(Boolean)]));
+        const rawPop = Number(ans?.pop_pct ?? ans?.popularity ?? 10);
+
+        cleanAnswers.push({
+          c: String(candidateName).trim(),
           a: aliases,
-          pop_pct: Math.max(0.1, Math.min(100, Number(ans.pop_pct) || 1)),
-          year: ans.year,
-          note: (ans.note || '').trim()
-        };
-      });
+          pop_pct: Math.max(0.1, Math.min(100, Number.isFinite(rawPop) ? rawPop : 10)),
+          ...(yearVal !== undefined ? { year: Math.round(yearVal) } : {}),
+          note: (ans?.note || '').toString().trim()
+        });
+      }
+
+      if (cleanAnswers.length < MIN_ANSWERS_PER_Q) {
+        throw new Error(`Pregunta ${qId}: solo quedaron ${cleanAnswers.length} respuestas válidas (mínimo ${MIN_ANSWERS_PER_Q}).`);
+      }
+
+      const trimmedAnswers = cleanAnswers.slice(0, MAX_ANSWERS_PER_Q);
+      collectedIds.push(qId);
+      collectedPrompts.push(normPrompt);
 
       return {
-        id: q.id.trim(),
-        kicker: q.kicker.trim(),
-        prompt: q.prompt.trim(),
-        answers: scoreAnswersFutecaScale(modeId, cleanAnswers)
+        id: qId,
+        kicker: (q?.kicker || `${modeId.toUpperCase()}-${idx + 1}`).toString().trim(),
+        prompt: promptText,
+        answers: scoreAnswersFutecaScale(modeId, trimmedAnswers)
       };
     });
   }
 
-  return { cycleKey, modes: outModes };
+  return {
+    payload: { cycleKey, modes: outModes },
+    collectedIds,
+    collectedPrompts
+  };
 }
 
-const prompt = `
+async function generate() {
+  if (!API_KEY) throw new Error('Falta GEMINI_API_KEY en el entorno.');
+
+  const bannedRaw = await readJsonSafe('data/banned-prompts.json', []);
+  const bannedList = Array.isArray(bannedRaw) ? bannedRaw.map(normalize).filter(Boolean) : [];
+  const bannedSet = new Set(bannedList);
+
+  const history = await readJsonSafe('data/history.json', { ids: [], prompts: [] });
+  const historyPrompts = Array.isArray(history?.prompts) ? history.prompts.map(normalize).filter(Boolean) : [];
+  const historyPromptsSet = new Set(historyPrompts);
+
+  const blockedSample = Array.from(new Set([...bannedList, ...historyPrompts])).slice(0, 80);
+
+  const prompt = `
 Genera el paquete diario de preguntas cerradas de fútbol para Futeca (ciclo ${cycleKey}).
 Cantidades obligatorias:
 - cielo: ${COUNTS.cielo} preguntas (más pts = respuesta más popular).
 - abismo: ${COUNTS.abismo} preguntas (más pts = respuesta válida más rara).
-- pasado: ${COUNTS.pasado} preguntas (más pts = año más antiguo; incluir "year").
-- futuro: ${COUNTS.futuro} preguntas (más pts = año más reciente; incluir "year").
+- pasado: ${COUNTS.pasado} preguntas (más pts = año más antiguo; incluir "year" numérico).
+- futuro: ${COUNTS.futuro} preguntas (más pts = año más reciente; incluir "year" numérico).
 
-Cada pregunta debe tener entre ${MIN_ANSWERS_PER_Q} y ${MAX_ANSWERS_PER_Q} respuestas reales y sin duplicados.
-Devuelve SOLO JSON válido con { "cycleKey": "${cycleKey}", "modes": { "cielo": [], "abismo": [], "pasado": [], "futuro": [] } }.
+Reglas estrictas:
+- Cada pregunta debe tener entre ${MIN_ANSWERS_PER_Q} y ${MAX_ANSWERS_PER_Q} respuestas reales, NO vacías y sin duplicados.
+- Cada respuesta DEBE llevar "c" (nombre canónico), "a" (array de alias), "pop_pct" (número 0.1-100), "note" (texto breve) y en pasado/futuro "year" (año entero).
+- NO repitas ni parafrasees ninguno de estos enunciados prohibidos/recientes:
+${blockedSample.length ? blockedSample.map((p) => `- ${p}`).join('\n') : '- (ninguno)'}
+
+Devuelve SOLO JSON válido con esta forma exacta:
+{
+  "cycleKey": "${cycleKey}",
+  "modes": {
+    "cielo": [
+      {
+        "id": "cielo_1",
+        "kicker": "ASC-01",
+        "prompt": "Enunciado",
+        "answers": [{ "c": "Nombre", "a": ["nombre"], "pop_pct": 90, "note": "Dato" }]
+      }
+    ],
+    "abismo": [],
+    "pasado": [],
+    "futuro": []
+  }
+}
 `;
-
-async function generate() {
-  if (!API_KEY) throw new Error('Falta GEMINI_API_KEY en el entorno.');
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(API_KEY)}`;
   const res = await fetch(url, {
@@ -139,12 +209,24 @@ async function generate() {
     const errText = await res.text();
     throw new Error(`Error Gemini API: ${res.status} - ${errText}`);
   }
+
   const data = await res.json();
   const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-  const validated = validateAndScore(JSON.parse(rawText));
+  const { payload, collectedIds, collectedPrompts } = validateAndScore(
+    JSON.parse(rawText),
+    bannedSet,
+    historyPromptsSet
+  );
 
   await fs.mkdir('data', { recursive: true });
-  await fs.writeFile('data/daily-latest.json', JSON.stringify(validated, null, 2), 'utf8');
+  await fs.writeFile('data/daily-latest.json', JSON.stringify(payload, null, 2), 'utf8');
+
+  const nextHistory = {
+    ids: Array.from(new Set([...(history.ids || []), ...collectedIds])).slice(-400),
+    prompts: Array.from(new Set([...historyPrompts, ...collectedPrompts])).slice(-400)
+  };
+  await fs.writeFile('data/history.json', JSON.stringify(nextHistory, null, 2), 'utf8');
+
   console.log('Generado y validado data/daily-latest.json para', cycleKey);
 }
 
