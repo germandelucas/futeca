@@ -4,7 +4,7 @@ const API_KEY = process.env.GEMINI_API_KEY;
 const cycleKey = process.env.CYCLE_KEY || new Date().toISOString().slice(0, 10);
 
 const COUNTS = { cielo: 7, abismo: 7, pasado: 7, futuro: 7 };
-const MIN_ANSWERS_PER_Q = 6;
+const MIN_ANSWERS_PER_Q = 4;
 const MAX_ANSWERS_PER_Q = 16;
 
 const TIER_BY_PTS = {
