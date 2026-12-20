@@ -798,7 +798,7 @@
       10:  { phrase: 'Borra la cuenta',           cls: 'tier-10',  resCls: 'res-border-10',  pickCls: 'user-pick-10' },
       0:   { phrase: 'Sin puntos',                cls: 'tier-0',   resCls: 'res-border-0',   pickCls: '' }
     };
-
+/*__FUTECA_DAILY_START__*/
     const MODE_QUESTION_BANKS = {
       cielo: [
         { id: 'asc_01', kicker: 'ASC-01 · Campeones Champions League', prompt: 'Nombra un club que haya ganado la Champions League.', answers: buildClosedAnswers([
@@ -961,6 +961,7 @@
       });
       MODE_QUESTION_BANKS[modeId] = baseList;
     });
+/*__FUTECA_DAILY_END__*/
   function normalizeQuestionBank(bankObj) {
   const modeIds = ['cielo', 'abismo', 'pasado', 'futuro'];
   const out = {};
