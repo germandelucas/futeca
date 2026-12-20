@@ -4,8 +4,8 @@ const API_KEY = process.env.GEMINI_API_KEY;
 const cycleKey = process.env.CYCLE_KEY || new Date().toISOString().slice(0, 10);
 
 const COUNTS = { cielo: 7, abismo: 7, pasado: 7, futuro: 7 };
-const MIN_ANSWERS_PER_Q = 2;
-const MAX_ANSWERS_PER_Q = 16;
+const MIN_ANSWERS_PER_Q = 12;
+const MAX_ANSWERS_PER_Q = 30;
 
 const TIER_BY_PTS = {
   100: { id: 'perfect', label: 'Hay que cerrar el estadio' },
@@ -159,6 +159,7 @@ async function generate() {
 
   const blockedSample = Array.from(new Set([...bannedList, ...historyPrompts])).slice(0, 80);
 
+    const targetMax = Math.min(MAX_ANSWERS_PER_Q, 30);
   const prompt = `
 Genera el paquete diario de preguntas cerradas de fútbol para Futeca (ciclo ${cycleKey}).
 Cantidades obligatorias:
@@ -168,7 +169,9 @@ Cantidades obligatorias:
 - futuro: ${COUNTS.futuro} preguntas (más pts = año más reciente; incluir "year" numérico).
 
 Reglas estrictas:
-- Cada pregunta debe tener entre ${MIN_ANSWERS_PER_Q} y ${MAX_ANSWERS_PER_Q} respuestas reales, NO vacías y sin duplicados.
+- Incluye la MAYOR cantidad posible de respuestas válidas reales y verificables para cada pregunta, hasta un máximo de ${targetMax} (mínimo duro ${MIN_ANSWERS_PER_Q}, sin inventar ni rellenar si el universo real es menor).
+- Si la pregunta tiene un límite natural menor (por ejemplo, 5 o 12 respuestas reales), devuelve SOLO las reales y no te bloquees por no llegar a ${targetMax}.
+- No te quedes solo con las 3 o 4 más obvias: cubre todo el espectro de "pop_pct" (en cielo y abismo) o de "year" (en pasado y futuro) para que existan respuestas en los cinco tramos (100, 80, 60, 30 y 10) siempre que haya suficientes candidatos reales.
 - Cada respuesta DEBE llevar "c" (nombre canónico), "a" (array de alias), "pop_pct" (número 0.1-100), "note" (texto breve) y en pasado/futuro "year" (año entero).
 - NO repitas ni parafrasees ninguno de estos enunciados prohibidos/recientes:
 ${blockedSample.length ? blockedSample.map((p) => `- ${p}`).join('\n') : '- (ninguno)'}
@@ -190,6 +193,8 @@ Devuelve SOLO JSON válido con esta forma exacta:
     "futuro": []
   }
 }
+`;
+
 `;
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(API_KEY)}`;
