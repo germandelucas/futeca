@@ -2777,12 +2777,28 @@ Object.keys(normalizedBank).forEach((modeId) => {
       const showPct = (modeId === 'cielo' || modeId === 'abismo');
       document.getElementById('board-right-header').textContent = showPct ? '% · Puntos' : 'Año · Puntos';
 
-const orderedAnswers = getOrderedAnswersForMode(q.answers, modeId);
-const boardRows = orderedAnswers.length ? orderedAnswers : [];
+      const orderedAnswers = getOrderedAnswersForMode(q.answers, modeId);
+const boardRows = (() => {
+  const tiersOrder = [100, 80, 60, 30, 10];
+  const byPts = new Map();
 
-document.getElementById('answers-board-list').innerHTML = boardRows.map((ans) => {
-  const ev = evaluateAnswer(q, ans, modeId);
-  const isUser = canonical === ans.canonical;
+  for (const ans of orderedAnswers || []) {
+    const ev = evaluateAnswer(q, ans, modeId);
+    const pts = Number(ev?.pts);
+    if (!tiersOrder.includes(pts)) continue;
+
+    const isUser = Boolean(canonical) && canonical === ans.canonical;
+    const current = byPts.get(pts);
+
+    if (!current || (isUser && !current._isUser)) {
+      byPts.set(pts, { ans, ev, isUser, _isUser: isUser });
+    }
+  }
+
+  return tiersOrder.map((pts) => byPts.get(pts)).filter(Boolean);
+})();
+
+document.getElementById('answers-board-list').innerHTML = boardRows.map(({ ans, ev, isUser }) => {
   const tMeta = TIER_META[ev.pts] || TIER_META[0];
   const rightTxt = showPct ? `${ev.votePct}% · ${ev.pts} pts` : `${ans.year || '—'} · ${ev.pts} pts`;
   return `<div class="px-3.5 py-2.5 rounded flex items-center justify-between gap-3 ${tMeta.resCls} ${isUser ? tMeta.pickCls : 'bg-white/90 text-[#171614]'}"><span class="text-sm font-bold">${isUser ? '👉 ' : ''}${ans.canonical}</span><span class="font-display text-xs font-black uppercase tabular-nums">${rightTxt}</span></div>`;
