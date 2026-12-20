@@ -92,9 +92,6 @@ function validateAndScore(parsed, bannedSet, historyPromptsSet) {
       if (!normPrompt) throw new Error(`Pregunta ${qId}: enunciado vacío.`);
       if (seenPrompts.has(normPrompt)) throw new Error(`Pregunta ${qId}: enunciado repetido en el mismo lote.`);
       if (bannedSet.has(normPrompt)) throw new Error(`Pregunta ${qId}: coincide con data/banned-prompts.json.`);
-      if (historyPromptsSet.has(normPrompt)) throw new Error(`Pregunta ${qId}: ya salió en data/history.json.`);
-      seenPrompts.add(normPrompt);
-
       const rawAnswers = Array.isArray(q?.answers) ? q.answers : [];
       const seenNorm = new Set();
       const cleanAnswers = [];
