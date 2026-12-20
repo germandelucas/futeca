@@ -260,7 +260,7 @@
 
         <div id="mp-join-panel" class="hidden cromo-card p-5 space-y-3">
           <h3 id="mp-join-title" class="font-display text-lg font-bold uppercase">Unirse a sala</h3>
-          <input id="mp-join-code" type="text" maxlength="5" placeholder="Código de 5 dígitos" class="w-full px-3 py-2 album-inset" />
+          <input id="mp-join-code" type="text" inputmode="numeric" maxlength="5" placeholder="Código de 5 dígitos" class="w-full px-3 py-2 album-inset" />
           <input id="mp-join-pass" type="password" placeholder="Contraseña (si aplica)" class="w-full px-3 py-2 album-inset" />
           <select id="mp-join-team" class="w-full px-3 py-2 album-inset"></select>
           <p id="mp-join-error" class="hidden text-sm font-bold text-red-600"></p>
@@ -554,9 +554,9 @@
 
   <script>
   window.FUTECA_MP_CONFIG = {
-  enabled: true,
-  databaseUrl: 'https://futeca-6c87c-default-rtdb.europe-west1.firebasedatabase.app'
-};
+    enabled: true,
+    databaseUrl: 'https://futeca-6c87c-default-rtdb.europe-west1.firebasedatabase.app'
+  };
 
   (() => {
     const normalize = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -1031,7 +1031,7 @@ const MODE_QUESTION_BANKS = {
     let turnAnswered = false, lastShownCurtainMode = null, waitingForRoundIdx = null, waitingForFinalStandings = false, goalShownForMatch = false, waitFallbackTimerRef = null, mpMatchStartedLocally = false;
 
     // Estado interno de Pelota caliente
-    let hpState = null; // { roomCode, players, activeIdx, questionIdx, usedAnswers, fuseTimer, botTimer, roundNum, finished }
+    let hpState = null;
 
     let roomsStore = mpSync.readLocal();
     function saveRooms(broadcast = true, targetCode = null) {
@@ -1044,6 +1044,39 @@ const MODE_QUESTION_BANKS = {
       if (changed) mpSync.writeLocal(roomsStore, false);
     }
 
+    function checkRoundBarrier(room) {
+      if (!room || waitingForRoundIdx === null) return;
+      const done = room.players.filter(p => (p.roundDone || 0) >= waitingForRoundIdx + 1).length;
+      const counter = document.getElementById('mp-wait-counter');
+      if (counter) counter.textContent = `${done} / ${room.players.length} listos`;
+      if (done >= room.players.length) {
+        waitingForRoundIdx = null;
+        clearTimeout(waitFallbackTimerRef);
+        showMpCurtainForCurrentQuestion(null);
+      }
+    }
+
+    function checkFinalBarrier(room) {
+      if (!room || !waitingForFinalStandings) return;
+      const done = room.players.filter(p => p.finishedMatch).length;
+      const counter = document.getElementById('mp-wait-counter');
+      if (counter) counter.textContent = `${done} / ${room.players.length} finalizados`;
+      if (done >= room.players.length) {
+        waitingForFinalStandings = false;
+        clearTimeout(waitFallbackTimerRef);
+        const ranked = [...room.players].sort((a, b) => (b.score || 0) - (a.score || 0));
+        hideAllViews();
+        document.getElementById('page-multijugador').classList.remove('hidden');
+        showMpPanel('mp-final-panel');
+        document.getElementById('mp-final-title').textContent = `Clasificación final · ${room.name}`;
+        document.getElementById('mp-standings-list').innerHTML = ranked.map((p, i) => {
+          const t = ALL_TEAMS_FOR_PICK.find(x => x.id === p.teamId) || DEFAULT_THEME_TEAM;
+          const ink = bestContrastInk(t.primary);
+          return `<div class="p-4 border-2 flex items-center justify-between gap-3" style="background:${t.primary};color:${ink};border-color:${t.secondary};"><span class="font-display font-bold uppercase">${i + 1}. ${p.name}</span><span class="font-display font-black">${p.score || 0} pts</span></div>`;
+        }).join('');
+      }
+    }
+
     function ensureRoomSubscription(code) {
       if (unsubscribeActiveRoom) { unsubscribeActiveRoom(); unsubscribeActiveRoom = null; }
       if (!code) return;
@@ -1052,7 +1085,6 @@ const MODE_QUESTION_BANKS = {
         roomsStore[updatedRoom.code] = updatedRoom;
         if (activeRoomCode !== updatedRoom.code) return;
         if (updatedRoom.mode === 'hot_potato' && updatedRoom.status === 'started' && hpState && !hpState.finished) {
-          // Sincronizar vidas/turno si viene de nube
           if (updatedRoom.hotState) {
             hpState.players = updatedRoom.hotState.players;
             hpState.activeIdx = updatedRoom.hotState.activeIdx;
@@ -1173,11 +1205,11 @@ const MODE_QUESTION_BANKS = {
 
     // ==================== PELOTA CALIENTE ====================
     const SEAT_COORDS = [
-      { left: '50%', top: '16%' }, // Arriba (12h)
-      { left: '84%', top: '38%' }, // Derecha-arriba (2h)
-      { left: '72%', top: '82%' }, // Abajo-derecha (4h)
-      { left: '28%', top: '82%' }, // Abajo-izquierda (8h)
-      { left: '16%', top: '38%' }  // Izquierda-arriba (10h)
+      { left: '50%', top: '16%' },
+      { left: '84%', top: '38%' },
+      { left: '72%', top: '82%' },
+      { left: '28%', top: '82%' },
+      { left: '16%', top: '38%' }
     ];
 
     function stopHotPotatoTimers() {
@@ -1247,7 +1279,6 @@ const MODE_QUESTION_BANKS = {
     function renderHotTable(explodedIdx = -1) {
       if (!hpState) return;
       const table = document.getElementById('hp-table');
-      const centerBall = document.getElementById('hp-center-ball');
       const seatsHtml = hpState.players.map((p, i) => {
         const coord = SEAT_COORDS[i % SEAT_COORDS.length];
         const t = LALIGA_26_27_TEAMS.find(x => x.id === p.teamId) || DEFAULT_THEME_TEAM;
@@ -1270,7 +1301,6 @@ const MODE_QUESTION_BANKS = {
         `;
       }).join('');
 
-      // Mantener el balón central
       table.innerHTML = `
         <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-10 px-4 text-center">
           <div id="hp-center-ball" class="text-5xl ${explodedIdx >= 0 ? 'hp-boom' : 'hp-bomb-active'} select-none">${explodedIdx >= 0 ? '💥' : '💣⚽'}</div>
@@ -1297,7 +1327,6 @@ const MODE_QUESTION_BANKS = {
     function armHotFuse() {
       if (!hpState || hpState.finished) return;
       clearTimeout(hpState.fuseTimer);
-      // Temporizador oculto/misterioso entre 6.5s y 13.5s
       const mysteryMs = 6500 + Math.floor(Math.random() * 7000);
       hpState.fuseTimer = setTimeout(() => {
         if (!hpState || hpState.finished) return;
@@ -1400,7 +1429,8 @@ const MODE_QUESTION_BANKS = {
       if (!active || active.clientId !== CLIENT_ID) return;
       const inp = document.getElementById('hp-answer-input');
       const err = document.getElementById('hp-error');
-      const clean = normalize(inp.value);
+      const rawText = (inp.value || '').trim();
+      const clean = normalize(rawText);
       const q = HOT_POTATO_QUESTIONS[hpState.questionIdx % HOT_POTATO_QUESTIONS.length];
       if (!clean || !q.answers.some(a => normalize(a) === clean)) {
         err.textContent = 'Respuesta no válida para esta pregunta.';
@@ -1414,7 +1444,7 @@ const MODE_QUESTION_BANKS = {
       }
       err.classList.add('hidden');
       inp.value = '';
-      passHotPotato(inp.value || clean);
+      passHotPotato(rawText || clean);
     });
 
     document.getElementById('btn-hp-abort').addEventListener('click', () => {
@@ -1435,6 +1465,7 @@ const MODE_QUESTION_BANKS = {
 
     function setActiveTab(tabName) {
       isMultiplayerMatch = false; waitingForRoundIdx = null; waitingForFinalStandings = false; mpMatchStartedLocally = false; hpState = null;
+      clearInterval(mpCountdownRef);
       document.querySelectorAll('.album-tab').forEach(btn => {
         if (btn.dataset.tab) btn.classList.toggle('is-active', btn.dataset.tab === tabName);
       });
@@ -1642,10 +1673,33 @@ const MODE_QUESTION_BANKS = {
       }).join('');
     }
 
+    function switchMpModeTab(nextTab) {
+      stopHotPotatoTimers();
+      clearInterval(mpCountdownRef);
+      hpState = null;
+      mpMatchStartedLocally = false;
+      activeRoomCode = null;
+      mpModeTab = nextTab;
+      populateTeamSelects();
+      renderMpLobby();
+    }
+
     // Eventos
-    document.querySelectorAll('.album-tab').forEach(btn => btn.addEventListener('click', () => setActiveTab(btn.dataset.tab)));
-    document.getElementById('mp-tab-classic').addEventListener('click', () => { mpModeTab = 'classic'; activeRoomCode = null; populateTeamSelects(); renderMpLobby(); });
-    document.getElementById('mp-tab-hot').addEventListener('click', () => { mpModeTab = 'hot'; activeRoomCode = null; populateTeamSelects(); renderMpLobby(); });
+    document.querySelectorAll('.album-tab').forEach(btn => btn.addEventListener('click', () => { if (btn.dataset.tab) setActiveTab(btn.dataset.tab); }));
+    document.getElementById('mp-tab-classic').addEventListener('click', () => switchMpModeTab('classic'));
+    document.getElementById('mp-tab-hot').addEventListener('click', () => switchMpModeTab('hot'));
+
+    const joinCodeInp = document.getElementById('mp-join-code');
+    joinCodeInp.addEventListener('input', () => {
+      joinCodeInp.value = (joinCodeInp.value || '').replace(/\D/g, '').slice(0, 5);
+    });
+    joinCodeInp.addEventListener('paste', e => {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+      const m = text.match(/\b(\d{5})\b/);
+      joinCodeInp.value = m ? m[1] : text.replace(/\D/g, '').slice(0, 5);
+    });
+
     document.getElementById('btn-curtain-back').addEventListener('click', () => setActiveTab('portada'));
     document.getElementById('btn-curtain-start').addEventListener('click', startSoloMatch);
     document.getElementById('btn-summary-home').addEventListener('click', () => setActiveTab('portada'));
@@ -1665,7 +1719,7 @@ const MODE_QUESTION_BANKS = {
     document.getElementById('btn-mp-open-join').addEventListener('click', () => { populateTeamSelects(); document.getElementById('mp-join-error').classList.add('hidden'); showMpPanel('mp-join-panel'); });
     document.getElementById('btn-mp-back-from-create').addEventListener('click', () => showMpPanel('mp-menu'));
     document.getElementById('btn-mp-back-from-join').addEventListener('click', () => showMpPanel('mp-menu'));
-    document.getElementById('btn-mp-back-menu').addEventListener('click', () => { activeRoomCode = null; mpMatchStartedLocally = false; showMpPanel('mp-menu'); });
+    document.getElementById('btn-mp-back-menu').addEventListener('click', () => { stopHotPotatoTimers(); clearInterval(mpCountdownRef); hpState = null; activeRoomCode = null; mpMatchStartedLocally = false; showMpPanel('mp-menu'); });
 
     document.getElementById('btn-mp-create-confirm').addEventListener('click', () => {
       pruneExpiredRooms();
@@ -1728,6 +1782,7 @@ const MODE_QUESTION_BANKS = {
       else startMultiplayerMatch(room.code);
     });
     document.getElementById('btn-mp-leave-room').addEventListener('click', () => {
+      stopHotPotatoTimers(); clearInterval(mpCountdownRef); hpState = null;
       const room = roomsStore[activeRoomCode];
       if (room) {
         room.players = room.players.filter(p => p.clientId !== CLIENT_ID);
