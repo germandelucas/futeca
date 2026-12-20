@@ -102,44 +102,14 @@
     .res-border-10  { border-left: 6px solid #DC2626; }
     .res-border-0   { border-left: 6px solid #475569; }
 
-    .user-pick-100 {
-      background: #FEF08A;
-      color: #141413;
-      outline: 2px solid #CA8A04;
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.65);
-    }
-    .user-pick-80 {
-      background: #E9D5FF;
-      color: #141413;
-      outline: 2px solid #9333EA;
-      box-shadow: 0 0 9px rgba(168, 85, 247, 0.45);
-    }
-    .user-pick-60 {
-      background: #DBEAFE;
-      color: #141413;
-      outline: 2px solid #2563EB;
-      box-shadow: 0 0 4px rgba(37, 99, 235, 0.25);
-    }
-    .user-pick-30 {
-      background: #DCFCE7;
-      color: #141413;
-      outline: 2px solid #16A34A;
-      box-shadow: none;
-    }
-    .user-pick-10 {
-      background: #FEE2E2;
-      color: #141413;
-      outline: 2px solid #DC2626;
-      box-shadow: none;
-    }
+    .user-pick-100 { background: #FEF08A; color: #141413; outline: 2px solid #CA8A04; box-shadow: 0 0 14px rgba(250, 204, 21, 0.65); }
+    .user-pick-80  { background: #E9D5FF; color: #141413; outline: 2px solid #9333EA; box-shadow: 0 0 9px rgba(168, 85, 247, 0.45); }
+    .user-pick-60  { background: #DBEAFE; color: #141413; outline: 2px solid #2563EB; box-shadow: 0 0 4px rgba(37, 99, 235, 0.25); }
+    .user-pick-30  { background: #DCFCE7; color: #141413; outline: 2px solid #16A34A; box-shadow: none; }
+    .user-pick-10  { background: #FEE2E2; color: #141413; outline: 2px solid #DC2626; box-shadow: none; }
 
     /* Letras de colores para REGLAS */
-    .reglas-word {
-      display: inline-flex;
-      letter-spacing: 0.04em;
-      font-weight: 900;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-    }
+    .reglas-word { display: inline-flex; letter-spacing: 0.04em; font-weight: 900; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28); }
     .reglas-word .reg-r { color: #FACC15; }
     .reglas-word .reg-e { color: #A855F7; }
     .reglas-word .reg-g { color: #2563EB; }
@@ -147,9 +117,8 @@
     .reglas-word .reg-a { color: #DC2626; }
     .reglas-word .reg-s { color: #111111; }
 
-    /* Tarjetas estéticas de Crear y Unirse a sala */
     .mp-action-card {
-      min-height: 150px;
+      min-height: 140px;
       transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
     }
     .mp-action-card:hover {
@@ -157,8 +126,46 @@
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
       filter: brightness(1.04);
     }
-    .mp-action-card:active {
-      transform: translateY(0);
+
+    /* Pelota caliente: mesa circular y animación de mecha */
+    .hp-table {
+      position: relative;
+      min-height: 360px;
+      background: radial-gradient(circle at center, #1b6b43 0%, #11472c 70%, #0b2e1c 100%);
+      border: 3px solid rgba(255,255,255,0.28);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .hp-seat {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 122px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .hp-seat.is-active {
+      transform: translate(-50%, -50%) scale(1.08);
+      z-index: 20;
+    }
+    .hp-seat.is-eliminated {
+      opacity: 0.42;
+      filter: grayscale(0.85);
+    }
+    @keyframes fusePulse {
+      0%, 100% { transform: scale(1) rotate(-4deg); }
+      50% { transform: scale(1.16) rotate(5deg); }
+    }
+    @keyframes boomShake {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      25% { transform: translate(-54%, -47%) scale(1.35); }
+      50% { transform: translate(-46%, -53%) scale(1.45); }
+      75% { transform: translate(-52%, -51%) scale(1.25); }
+    }
+    .hp-bomb-active {
+      animation: fusePulse 0.45s infinite ease-in-out;
+      filter: drop-shadow(0 0 14px rgba(251, 146, 60, 0.95));
+    }
+    .hp-boom {
+      animation: boomShake 0.45s ease-in-out;
     }
 
     .no-page-anim * { transition: none !important; animation: none !important; }
@@ -216,10 +223,16 @@
       </section>
 
       <section id="page-multijugador" class="hidden space-y-5">
+        <!-- Subpestañas Multijugador -->
+        <div id="mp-mode-tabs" class="flex flex-wrap gap-2">
+          <button id="mp-tab-classic" type="button" class="album-tab is-active px-4 py-2 font-display text-xs font-bold uppercase">Sala clásica</button>
+          <button id="mp-tab-hot" type="button" class="album-tab px-4 py-2 font-display text-xs font-bold uppercase">💣 Pelota caliente</button>
+        </div>
+
         <div id="mp-menu" class="cromo-card p-6 sm:p-8 space-y-5">
           <div class="space-y-1">
-            <h2 class="font-display text-2xl font-black uppercase">Modo Multijugador</h2>
-            <p class="text-sm text-muted-team">Compite contra tus amigos en tiempo real (hasta 5 jugadores por sala).</p>
+            <h2 id="mp-menu-title" class="font-display text-2xl font-black uppercase">Modo Multijugador</h2>
+            <p id="mp-menu-desc" class="text-sm text-muted-team">Compite contra tus amigos en tiempo real (hasta 5 jugadores por sala).</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <button id="btn-mp-open-create" type="button" class="mp-action-card btn-primary-team p-7 text-left flex flex-col justify-between gap-3 cursor-pointer">
@@ -234,10 +247,11 @@
         </div>
 
         <div id="mp-create-panel" class="hidden cromo-card p-5 space-y-3">
-          <h3 class="font-display text-lg font-bold uppercase">Crear sala</h3>
+          <h3 id="mp-create-title" class="font-display text-lg font-bold uppercase">Crear sala</h3>
           <input id="mp-room-name" type="text" placeholder="Nombre de sala" class="w-full px-3 py-2 album-inset" />
           <input id="mp-room-pass" type="password" placeholder="Contraseña (opcional)" class="w-full px-3 py-2 album-inset" />
           <select id="mp-room-team" class="w-full px-3 py-2 album-inset"></select>
+          <p id="mp-create-hint" class="hidden text-xs font-bold text-muted-team">En Pelota caliente cada jugador debe llevar un equipo distinto (1 por equipo de los 20).</p>
           <div class="flex gap-2">
             <button id="btn-mp-create-confirm" type="button" class="px-4 py-2 font-bold uppercase btn-primary-team">Crear</button>
             <button id="btn-mp-back-from-create" type="button" class="px-4 py-2 font-bold uppercase album-inset">Volver</button>
@@ -245,7 +259,7 @@
         </div>
 
         <div id="mp-join-panel" class="hidden cromo-card p-5 space-y-3">
-          <h3 class="font-display text-lg font-bold uppercase">Unirse a sala</h3>
+          <h3 id="mp-join-title" class="font-display text-lg font-bold uppercase">Unirse a sala</h3>
           <input id="mp-join-code" type="text" maxlength="5" placeholder="Código de 5 dígitos" class="w-full px-3 py-2 album-inset" />
           <input id="mp-join-pass" type="password" placeholder="Contraseña (si aplica)" class="w-full px-3 py-2 album-inset" />
           <select id="mp-join-team" class="w-full px-3 py-2 album-inset"></select>
@@ -286,6 +300,38 @@
           <p id="mp-guest-hint" class="hidden text-xs text-muted-team">Esperando a que el anfitrión inicie la partida.</p>
         </div>
 
+        <!-- Arena de Pelota caliente -->
+        <div id="hp-game-panel" class="hidden cromo-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 text-xs font-bold uppercase btn-secondary-team">💣 Pelota caliente</span>
+              <span id="hp-round-badge" class="text-xs font-bold text-muted-team">Ronda 1 · Sentido horario</span>
+            </div>
+            <button id="btn-hp-abort" type="button" class="px-3 py-1 text-xs font-bold uppercase album-inset">Salir de la sala</button>
+          </div>
+
+          <div class="hp-table" id="hp-table">
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-10 px-4 text-center">
+              <div id="hp-center-ball" class="text-5xl hp-bomb-active select-none">💣⚽</div>
+              <span class="mt-1 px-2.5 py-0.5 rounded-full bg-black/65 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+                Mecha encendida · Tiempo oculto
+              </span>
+            </div>
+          </div>
+
+          <div class="album-inset p-4 space-y-1">
+            <p class="text-xs font-bold uppercase text-muted-team">Pregunta en juego</p>
+            <h3 id="hp-question-prompt" class="font-display text-xl font-bold"></h3>
+            <p id="hp-status-msg" class="text-xs font-bold text-emerald-800"></p>
+          </div>
+
+          <form id="hp-answer-form" class="flex flex-wrap gap-2">
+            <input id="hp-answer-input" type="text" autocomplete="off" placeholder="Escribe una respuesta válida antes de que explote..." class="flex-1 min-w-[220px] px-3 py-2 album-inset" />
+            <button type="submit" class="px-5 py-2 font-bold uppercase btn-primary-team">Pasar pelota →</button>
+          </form>
+          <p id="hp-error" class="hidden text-sm font-bold text-red-600"></p>
+        </div>
+
         <div id="mp-goal-panel" class="hidden cromo-card p-6 text-center space-y-4">
           <h3 id="mp-goal-title" class="font-display text-2xl font-black uppercase"></h3>
           <div id="mp-goal-striker" class="inline-block">
@@ -298,7 +344,7 @@
         </div>
 
         <div id="mp-final-panel" class="hidden cromo-card p-5 space-y-4">
-          <h3 class="font-display text-2xl font-black uppercase">Clasificación final</h3>
+          <h3 id="mp-final-title" class="font-display text-2xl font-black uppercase">Clasificación final</h3>
           <div id="mp-standings-list" class="space-y-2"></div>
         </div>
       </section>
@@ -494,29 +540,12 @@
         </h3>
         <button id="btn-close-rules" type="button" class="font-bold text-2xl leading-none">×</button>
       </div>
-
       <div class="space-y-4">
         <section class="space-y-1.5">
           <h4 class="font-display text-base font-black uppercase">Modos de juego</h4>
-          <p class="text-sm leading-relaxed">Cada día tienes 4 retos de 3 preguntas cada uno: <strong>Ascenso</strong> (más puntos cuanto más conocida sea la respuesta), <strong>Descenso</strong> (más puntos cuanto menos obvia sea), <strong>Leyenda</strong> (entidades —jugadores, clubes, selecciones o hitos— con año: más puntos cuanto más antiguo sea) y <strong>Promesa</strong> (entidades con año: más puntos cuanto más reciente sea).</p>
-        </section>
-
-        <section class="space-y-1.5">
-          <h4 class="font-display text-base font-black uppercase">Sistema de puntuación</h4>
-          <p class="text-sm leading-relaxed">Las respuestas válidas se reparten en 5 tramos de color: <strong style="color:#EAB308;">100 pts (dorado)</strong>, <strong style="color:#A855F7;">80 pts (morado)</strong>, <strong style="color:#2563EB;">60 pts (azul)</strong>, <strong style="color:#16A34A;">30 pts (verde)</strong> y <strong style="color:#DC2626;">10 pts (rojo)</strong>. Si pasas turno o se agota el tiempo, sumas 0 pts.</p>
-        </section>
-
-        <section class="space-y-1.5">
-          <h4 class="font-display text-base font-black uppercase">Multijugador</h4>
-          <p class="text-sm leading-relaxed">Crea una sala privada o únete con el código de 5 dígitos (máximo 5 personas). Todos los jugadores esperan al terminar cada modo para arrancar el siguiente a la vez y ver la clasificación final sincronizada con el gol decisivo.</p>
-        </section>
-
-        <section class="space-y-1.5">
-          <h4 class="font-display text-base font-black uppercase">Reinicio diario y divisiones</h4>
-          <p class="text-sm leading-relaxed">Cada día a las 06:00 se actualizan las preguntas del álbum. Tu puntuación diaria te hace subir en la escalera de divisiones, desde <strong>3ª RFEF</strong> hasta <strong>Champions</strong>.</p>
+          <p class="text-sm leading-relaxed">Cada día tienes 4 retos: <strong>Ascenso</strong>, <strong>Descenso</strong>, <strong>Leyenda</strong> y <strong>Promesa</strong>. En Multijugador puedes jugar en <strong>Sala clásica</strong> o en <strong>Pelota caliente</strong> (3 vidas, 1 equipo por jugador, sentido horario y mecha oculta).</p>
         </section>
       </div>
-
       <div class="flex justify-end pt-2">
         <button id="btn-ok-rules" type="button" class="px-5 py-2 text-xs font-bold uppercase btn-primary-team">Entendido</button>
       </div>
@@ -524,10 +553,10 @@
   </div>
 
   <script>
-  window.FUTECA_MP_CONFIG = window.FUTECA_MP_CONFIG || {
-    enabled: false,
-    databaseUrl: ''
-  };
+  window.FUTECA_MP_CONFIG = {
+  enabled: true,
+  databaseUrl: 'https://futeca-6c87c-default-rtdb.europe-west1.firebasedatabase.app'
+};
 
   (() => {
     const normalize = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -549,9 +578,7 @@
         if (!useCloud) return;
         const base = cfg.databaseUrl.replace(/\/+$/, '');
         await fetch(`${base}/futeca_rooms/${encodeURIComponent(code)}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(room)
+          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(room)
         }).catch(() => {});
       }
       async function fetchRoom(code) {
@@ -562,11 +589,7 @@
           const res = await fetch(`${base}/futeca_rooms/${encodeURIComponent(code)}.json`, { cache: 'no-store' });
           if (!res.ok) return localRooms[code] || null;
           const remoteRoom = await res.json();
-          if (remoteRoom && remoteRoom.code) {
-            localRooms[code] = remoteRoom;
-            writeLocal(localRooms, false);
-            return remoteRoom;
-          }
+          if (remoteRoom && remoteRoom.code) { localRooms[code] = remoteRoom; writeLocal(localRooms, false); return remoteRoom; }
         } catch (e) {}
         return localRooms[code] || null;
       }
@@ -575,15 +598,8 @@
         const onStorage = (ev) => { if (ev.key === storageKey && ev.newValue) { try { const parsed = JSON.parse(ev.newValue); if (parsed[code]) onUpdate(parsed[code]); } catch (e) {} } };
         if (bc) bc.addEventListener('message', onMsg);
         window.addEventListener('storage', onStorage);
-        const pollId = setInterval(async () => {
-          const room = await fetchRoom(code);
-          if (room) onUpdate(room);
-        }, useCloud ? 1100 : 1000);
-        return () => {
-          if (bc) bc.removeEventListener('message', onMsg);
-          window.removeEventListener('storage', onStorage);
-          clearInterval(pollId);
-        };
+        const pollId = setInterval(async () => { const room = await fetchRoom(code); if (room) onUpdate(room); }, useCloud ? 1100 : 1000);
+        return () => { clearInterval(pollId); if (bc) bc.removeEventListener('message', onMsg); window.removeEventListener('storage', onStorage); };
       }
       return { readLocal, writeLocal, saveRoom, fetchRoom, subscribe, useCloud };
     }
@@ -711,6 +727,14 @@
         g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(v, now + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
         o.connect(g); g.connect(c.destination); o.start(now); o.stop(now + 0.055);
       }
+      playExplosion() {
+        if (settings.volume <= 0) return;
+        const c = this.ensureCtx(); if (!c) return;
+        const now = c.currentTime, o = c.createOscillator(), g = c.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(140, now); o.frequency.exponentialRampToValueAtTime(34, now + 0.45);
+        g.gain.setValueAtTime(Math.min(0.35, 0.28 * settings.volume), now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+        o.connect(g); g.connect(c.destination); o.start(now); o.stop(now + 0.5);
+      }
       playRefWhistle() {
         if (settings.volume <= 0) return;
         const c = this.ensureCtx(); if (!c) return;
@@ -779,12 +803,54 @@
       0:   { phrase: 'Sin puntos',                cls: 'tier-0',   resCls: 'res-border-0',   pickCls: '' }
     };
 
+    const HOT_POTATO_QUESTIONS = [
+      {
+        prompt: 'Di una selección que haya ganado un Mundial de fútbol',
+        answers: ['brasil', 'alemania', 'italia', 'argentina', 'francia', 'uruguay', 'inglaterra', 'espana']
+      },
+      {
+        prompt: 'Di un club español que haya ganado la Champions / Copa de Europa',
+        answers: ['real madrid', 'barcelona', 'fc barcelona']
+      },
+      {
+        prompt: 'Di un jugador que haya ganado el Balón de Oro',
+        answers: ['messi', 'lionel messi', 'cristiano ronaldo', 'ronaldo', 'modric', 'luka modric', 'benzema', 'karim benzema', 'zidane', 'zinedine zidane', 'ronaldinho', 'kaka', 'cruyff', 'johan cruyff', 'platini', 'baggio', 'rodri', 'shevchenko', 'owen', 'cannavaro', 'nedved', 'figo', 'rivaldo']
+      },
+      {
+        prompt: 'Di un club de la Premier League (Inglaterra)',
+        answers: ['arsenal', 'chelsea', 'liverpool', 'manchester city', 'city', 'manchester united', 'united', 'tottenham', 'spurs', 'aston villa', 'newcastle', 'everton', 'west ham', 'brighton', 'wolves', 'fulham', 'nottingham forest']
+      },
+      {
+        prompt: 'Di un club de la Serie A (Italia)',
+        answers: ['juventus', 'inter', 'inter de milan', 'milan', 'ac milan', 'napoli', 'roma', 'lazio', 'atalanta', 'fiorentina', 'bolonia', 'bologna', 'torino']
+      },
+      {
+        prompt: 'Di un club de la Bundesliga (Alemania)',
+        answers: ['bayern munich', 'bayern', 'borussia dortmund', 'dortmund', 'bayer leverkusen', 'leverkusen', 'rb leipzig', 'leipzig', 'stuttgart', 'eintracht frankfurt', 'wolfsburgo', 'schalke', 'hamburgo']
+      },
+      {
+        prompt: 'Di un jugador español campeón del Mundial 2010',
+        answers: ['casillas', 'iker casillas', 'xavi', 'iniesta', 'andres iniesta', 'villa', 'david villa', 'puyol', 'carles puyol', 'sergio ramos', 'ramos', 'busquets', 'sergio busquets', 'xabi alonso', 'alonso', 'pique', 'gerard pique', 'torres', 'fernando torres', 'pedro', 'juan mata', 'mata', 'jesus navas', 'navas', 'capdevila', 'marchena', 'arbeloa', 'llorente', 'fabregas', 'cesc fabregas']
+      },
+      {
+        prompt: 'Di un estadio mítico del fútbol mundial',
+        answers: ['santiago bernabeu', 'bernabeu', 'camp nou', 'spotify camp nou', 'wembley', 'maracana', 'anfield', 'old trafford', 'san siro', 'giuseppe meazza', 'allianz arena', 'la bombonera', 'monumental', 'signal iduna park', 'westfalenstadion', 'azteca', 'da luz', 'do dragao', 'la rosaleda', 'san mames', 'metropolitano']
+      },
+      {
+        prompt: 'Di un entrenador famoso que haya ganado la Champions',
+        answers: ['ancelotti', 'carlo ancelotti', 'guardiola', 'pep guardiola', 'zidane', 'zinedine zidane', 'mourinho', 'jose mourinho', 'alex ferguson', 'ferguson', 'klopp', 'jurgen klopp', 'luis enrique', 'del bosque', 'vicente del bosque', 'heynckes', 'lippi', 'capello', 'rijkaard', 'flick', 'hansi flick']
+      },
+      {
+        prompt: 'Di una selección campeona de la Eurocopa',
+        answers: ['espana', 'italia', 'alemania', 'francia', 'portugal', 'grecia', 'dinamarca', 'paises bajos', 'holanda', 'urss', 'rusia', 'checoslovaquia']
+      }
+    ];
+
 /*__FUTECA_DAILY_START__*/
 const MODE_QUESTION_BANKS = {
   "cielo": [
     {
-      "id": "cielo_1",
-      "kicker": "CIELO-01",
+      "id": "cielo_1", "kicker": "CIELO-01",
       "prompt": "Nombra un jugador que haya ganado el premio al Jugador del Mes de la Premier League en más ocasiones",
       "answers": [
         { "c": "Sergio Agüero", "a": ["sergio aguero", "kun aguero", "aguero"], "pop_pct": 100, "note": "7 premios al jugador del mes", "pts": 100 },
@@ -798,8 +864,7 @@ const MODE_QUESTION_BANKS = {
       ]
     },
     {
-      "id": "cielo_2",
-      "kicker": "CIELO-02",
+      "id": "cielo_2", "kicker": "CIELO-02",
       "prompt": "Nombra un club que haya sido subcampeón de la UEFA Champions League sin haberla ganado nunca",
       "answers": [
         { "c": "Atlético de Madrid", "a": ["atletico de madrid", "atletico madrid", "atleti"], "pop_pct": 100, "note": "Tres veces subcampeón", "pts": 100 },
@@ -812,172 +877,48 @@ const MODE_QUESTION_BANKS = {
       ]
     },
     {
-      "id": "cielo_3",
-      "kicker": "CIELO-03",
+      "id": "cielo_3", "kicker": "CIELO-03",
       "prompt": "Nombra un país que haya alcanzado las semifinales de la Copa Mundial de la FIFA y no sea europeo ni sudamericano",
       "answers": [
         { "c": "Marruecos", "a": ["marruecos", "morocco"], "pop_pct": 100, "note": "Semifinalista en Catar 2022", "pts": 100 },
         { "c": "Corea del Sur", "a": ["corea del sur", "south korea", "corea"], "pop_pct": 80, "note": "Semifinalista en 2002", "pts": 80 },
         { "c": "Estados Unidos", "a": ["estados unidos", "usa", "eeuu"], "pop_pct": 50, "note": "Semifinalista en 1930", "pts": 60 }
       ]
-    },
-    {
-      "id": "cielo_4",
-      "kicker": "CIELO-04",
-      "prompt": "Nombra un estadio que haya sido sede de partidos de la Copa Mundial de Fútbol de 2022",
-      "answers": [
-        { "c": "Estadio Icónico de Lusail", "a": ["estadio iconico de lusail", "lusail stadium", "lusail"], "pop_pct": 100, "note": "Sede de la final", "pts": 100 },
-        { "c": "Estadio Al Bayt", "a": ["estadio al bayt", "al bayt stadium"], "pop_pct": 80, "note": "Sede del partido inaugural", "pts": 80 },
-        { "c": "Estadio Internacional Khalifa", "a": ["estadio internacional khalifa", "khalifa international stadium"], "pop_pct": 60, "note": "Estadio histórico de Catar", "pts": 60 },
-        { "c": "Estadio Ciudad de la Educación", "a": ["estadio ciudad de la educacion", "education city stadium"], "pop_pct": 40, "note": "Sede en Al Rayyan", "pts": 30 },
-        { "c": "Estadio Al Thumama", "a": ["estadio al thumama", "al thumama stadium"], "pop_pct": 30, "note": "Diseño inspirado en la taqiyah", "pts": 30 },
-        { "c": "Estadio 974", "a": ["estadio 974", "stadium 974", "ras abu aboud"], "pop_pct": 20, "note": "Construido con contenedores", "pts": 30 },
-        { "c": "Estadio Al Janoub", "a": ["estadio al janoub", "al janoub stadium"], "pop_pct": 10, "note": "Diseñado por Zaha Hadid", "pts": 10 }
-      ]
     }
   ],
   "abismo": [
     {
-      "id": "abismo_1",
-      "kicker": "ABISMO-01",
+      "id": "abismo_1", "kicker": "ABISMO-01",
       "prompt": "Nombra un club que haya sido campeón de la máxima categoría de la liga de fútbol de Irlanda",
       "answers": [
         { "c": "Shamrock Rovers", "a": ["shamrock rovers", "shamrock"], "pop_pct": 100, "note": "El club con más títulos de Irlanda", "pts": 10 },
         { "c": "Dundalk", "a": ["dundalk", "dundalk fc"], "pop_pct": 70, "note": "Histórico campeón irlandés", "pts": 10 },
-        { "c": "Shelbourne", "a": ["shelbourne", "shelbourne fc"], "pop_pct": 45, "note": "Múltiples títulos ligueros", "pts": 10 },
-        { "c": "Bohemians", "a": ["bohemians", "bohemian fc"], "pop_pct": 30, "note": "Clásico de Dublín", "pts": 10 },
-        { "c": "Cork City", "a": ["cork city", "cork city fc"], "pop_pct": 15, "note": "Campeón desde el sur", "pts": 30 },
         { "c": "St Patrick's Athletic", "a": ["st patrick s athletic", "st pats", "st patrick s"], "pop_pct": 5, "note": "Varios títulos en su palmarés", "pts": 100 }
-      ]
-    },
-    {
-      "id": "abismo_2",
-      "kicker": "ABISMO-02",
-      "prompt": "Nombra un club que haya ganado la Copa de Islandia de fútbol (Bikarkeppni)",
-      "answers": [
-        { "c": "KR Reykjavik", "a": ["kr reykjavik", "kr"], "pop_pct": 100, "note": "El club más ganador de copas en Islandia", "pts": 10 },
-        { "c": "Valur", "a": ["valur", "valur reykjavik"], "pop_pct": 75, "note": "Histórico dominador copero", "pts": 10 },
-        { "c": "Fram", "a": ["fram", "fram reykjavik"], "pop_pct": 50, "note": "Varios títulos en el siglo XX", "pts": 10 },
-        { "c": "FH", "a": ["fh", "fh hafnarfjordur"], "pop_pct": 30, "note": "Protagonista del siglo XXI", "pts": 10 },
-        { "c": "Víkingur Reykjavik", "a": ["vikingur reykjavik", "vikingur"], "pop_pct": 15, "note": "Títulos recientes", "pts": 30 },
-        { "c": "KA Akureyri", "a": ["ka akureyri", "ka"], "pop_pct": 5, "note": "Campeones de copa norteños", "pts": 100 }
-      ]
-    },
-    {
-      "id": "abismo_3",
-      "kicker": "ABISMO-03",
-      "prompt": "Nombra un club de fútbol de Luxemburgo que haya ganado la Division Nationale",
-      "answers": [
-        { "c": "Jeunesse Esch", "a": ["jeunesse esch", "jeunesse"], "pop_pct": 100, "note": "El más campeón de Luxemburgo", "pts": 10 },
-        { "c": "F91 Dudelange", "a": ["f91 dudelange", "dudelange"], "pop_pct": 70, "note": "Dominador absoluto del siglo XXI", "pts": 10 },
-        { "c": "Spora Luxembourg", "a": ["spora luxembourg", "spora"], "pop_pct": 40, "note": "Histórico club luxemburgués", "pts": 10 },
-        { "c": "CS Grevenmacher", "a": ["cs grevenmacher", "grevenmacher"], "pop_pct": 20, "note": "Campeón en los 2000", "pts": 10 },
-        { "c": "Swift Hesperange", "a": ["swift hesperange", "swift hesper"], "pop_pct": 10, "note": "Títulos recientes", "pts": 100 }
       ]
     }
   ],
   "pasado": [
     {
-      "id": "pasado_debut_espana",
-      "kicker": "PASADO-01",
+      "id": "pasado_debut_espana", "kicker": "PASADO-01",
       "prompt": "Nombra un jugador en debutar con la selección española",
       "answers": [
         { "c": "Raúl González", "a": ["raul", "raul gonzalez"], "year": 1996, "note": "Debutó con España en 1996" },
         { "c": "Bojan Krkić", "a": ["bojan", "bojan krkic"], "year": 2008, "note": "Debutó con España en 2008" },
-        { "c": "Ansu Fati", "a": ["ansu fati", "ansu"], "year": 2020, "note": "Debutó con España en 2020" },
-        { "c": "Gavi", "a": ["gavi", "pablo gavi"], "year": 2021, "note": "Debutó con España en 2021" },
         { "c": "Lamine Yamal", "a": ["lamine yamal", "lamine"], "year": 2023, "note": "Debutó con España en 2023" }
-      ]
-    },
-    {
-      "id": "pasado_balon_oro",
-      "kicker": "PASADO-02",
-      "prompt": "Nombra un ganador del Balón de Oro",
-      "answers": [
-        { "c": "Luis Suárez", "a": ["luis suarez", "luis suarez miramontes", "suarez"], "year": 1960, "note": "Balón de Oro 1960" },
-        { "c": "Johan Cruyff", "a": ["johan cruyff", "cruyff"], "year": 1971, "note": "Primer Balón de Oro (1971)" },
-        { "c": "Ronaldo Nazário", "a": ["ronaldo nazario", "ronaldo", "r9"], "year": 1997, "note": "Primer Balón de Oro de Ronaldo (1997)" },
-        { "c": "Lionel Messi", "a": ["lionel messi", "messi"], "year": 2009, "note": "Primer Balón de Oro (2009)" },
-        { "c": "Rodri", "a": ["rodri", "rodri hernandez", "rodrigo"], "year": 2024, "note": "Balón de Oro 2024" }
-      ]
-    },
-    {
-      "id": "pasado_mundial",
-      "kicker": "PASADO-03",
-      "prompt": "Nombra una selección campeona del Mundial",
-      "answers": [
-        { "c": "Uruguay", "a": ["uruguay"], "year": 1930, "note": "Campeón inaugural (1930)" },
-        { "c": "Brasil", "a": ["brasil", "brazil"], "year": 1958, "note": "Primer título de Brasil (1958)" },
-        { "c": "Inglaterra", "a": ["inglaterra", "england"], "year": 1966, "note": "Campeón en Wembley (1966)" },
-        { "c": "España", "a": ["espana", "spain"], "year": 2010, "note": "Campeón en Sudáfrica (2010)" },
-        { "c": "Argentina", "a": ["argentina"], "year": 1978, "note": "Primer título de Argentina (1978)" }
-      ]
-    },
-    {
-      "id": "pasado_champions",
-      "kicker": "PASADO-04",
-      "prompt": "Nombra un club campeón de Copa de Europa / Champions",
-      "answers": [
-        { "c": "Real Madrid", "a": ["real madrid", "madrid"], "year": 1956, "note": "Primera Copa de Europa (1956)" },
-        { "c": "Celtic", "a": ["celtic", "celtic fc"], "year": 1967, "note": "Leones de Lisboa (1967)" },
-        { "c": "Ajax", "a": ["ajax", "afc ajax"], "year": 1971, "note": "Primer título del Ajax (1971)" },
-        { "c": "Porto", "a": ["porto", "fc porto"], "year": 1987, "note": "Campeón en Viena (1987)" },
-        { "c": "Manchester City", "a": ["manchester city", "city"], "year": 2023, "note": "Campeón en Estambul (2023)" }
       ]
     }
   ],
   "futuro": [
     {
-      "id": "futuro_debut_espana",
-      "kicker": "FUTURO-01",
-      "prompt": "Nombra un jugador en debutar con la selección española",
-      "answers": [
-        { "c": "Raúl González", "a": ["raul", "raul gonzalez"], "year": 1996, "note": "Debutó con España en 1996" },
-        { "c": "Bojan Krkić", "a": ["bojan", "bojan krkic"], "year": 2008, "note": "Debutó con España en 2008" },
-        { "c": "Ansu Fati", "a": ["ansu fati", "ansu"], "year": 2020, "note": "Debutó con España en 2020" },
-        { "c": "Gavi", "a": ["gavi", "pablo gavi"], "year": 2021, "note": "Debutó con España en 2021" },
-        { "c": "Lamine Yamal", "a": ["lamine yamal", "lamine"], "year": 2023, "note": "Debutó con España en 2023" }
-      ]
-    },
-    {
-      "id": "futuro_balon_oro",
-      "kicker": "FUTURO-02",
-      "prompt": "Nombra un ganador del Balón de Oro",
-      "answers": [
-        { "c": "Luis Suárez", "a": ["luis suarez", "luis suarez miramontes", "suarez"], "year": 1960, "note": "Balón de Oro 1960" },
-        { "c": "Johan Cruyff", "a": ["johan cruyff", "cruyff"], "year": 1971, "note": "Primer Balón de Oro (1971)" },
-        { "c": "Ronaldo Nazário", "a": ["ronaldo nazario", "ronaldo", "r9"], "year": 1997, "note": "Balón de Oro 1997" },
-        { "c": "Lionel Messi", "a": ["lionel messi", "messi"], "year": 2009, "note": "Primer Balón de Oro (2009)" },
-        { "c": "Rodri", "a": ["rodri", "rodri hernandez", "rodrigo"], "year": 2024, "note": "Balón de Oro 2024" }
-      ]
-    },
-    {
-      "id": "futuro_mundial",
-      "kicker": "FUTURO-03",
+      "id": "futuro_mundial", "kicker": "FUTURO-03",
       "prompt": "Nombra una selección campeona del Mundial",
       "answers": [
         { "c": "Uruguay", "a": ["uruguay"], "year": 1930, "note": "Campeón en 1930" },
-        { "c": "Brasil", "a": ["brasil", "brazil"], "year": 1958, "note": "Campeón en 1958" },
-        { "c": "Alemania", "a": ["alemania", "germany"], "year": 1954, "note": "Primer título de Alemania (1954)" },
-        { "c": "Francia", "a": ["francia", "france"], "year": 1998, "note": "Primer título de Francia (1998)" },
         { "c": "Argentina", "a": ["argentina"], "year": 1978, "note": "Primer título de Argentina (1978)" }
-      ]
-    },
-    {
-      "id": "futuro_eurocopa",
-      "kicker": "FUTURO-04",
-      "prompt": "Nombra una selección campeona de la Eurocopa",
-      "answers": [
-        { "c": "Unión Soviética", "a": ["union sovietica", "urss"], "year": 1960, "note": "Campeón inaugural (1960)" },
-        { "c": "Grecia", "a": ["grecia", "greece"], "year": 2004, "note": "Campeón en Portugal 2004" },
-        { "c": "Portugal", "a": ["portugal"], "year": 2016, "note": "Campeón en Francia 2016" },
-        { "c": "Italia", "a": ["italia", "italy"], "year": 1968, "note": "Primer título de Italia (1968)" },
-        { "c": "España", "a": ["espana", "spain"], "year": 1964, "note": "Primer título de España (1964)" }
       ]
     }
   ]
 };
-const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [] };
 /*__FUTECA_DAILY_END__*/
 
     function normalizeQuestionBank(bankObj) {
@@ -989,138 +930,61 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
           const rawAnswers = Array.isArray(q?.answers) ? q.answers : [];
           const seen = new Set();
           const answers = [];
-
           for (let idx = 0; idx < rawAnswers.length; idx++) {
             const a = rawAnswers[idx];
             const canonical = String(a?.canonical ?? a?.name ?? a?.label ?? a?.answer ?? a?.c ?? '').trim();
             if (!canonical) continue;
-
             const normKey = normalize(canonical);
             if (!normKey || seen.has(normKey)) continue;
             seen.add(normKey);
-
             const year = Number(a?.year) || 0;
             const pts = typeof a?.pts === 'number' ? a.pts : 60;
-            const aliases = Array.from(
-              new Set([
-                canonical.toLowerCase(),
-                ...(Array.isArray(a?.aliases) ? a.aliases : []),
-                ...(Array.isArray(a?.a) ? a.a : []),
-              ].map(x => String(x || '').trim().toLowerCase()).filter(Boolean))
-            );
-
-            answers.push({
-              canonical,
-              aliases,
-              pts,
-              pop: typeof a?.pop === 'number' ? a.pop : (typeof a?.pop_pct === 'number' ? a.pop_pct : pts),
-              year,
-              orderIdx: typeof a?.orderIdx === 'number' ? a.orderIdx : idx,
-              note: a?.note || (year ? `${canonical} (${year}).` : `${canonical} (${pts} pts).`),
-            });
+            const aliases = Array.from(new Set([canonical.toLowerCase(), ...(a?.aliases || []), ...(a?.a || [])].map(x => String(x || '').trim().toLowerCase()).filter(Boolean)));
+            answers.push({ canonical, aliases, pts, pop: typeof a?.pop === 'number' ? a.pop : (a?.pop_pct ?? pts), year, orderIdx: idx, note: a?.note || `${canonical}` });
           }
-
-          return {
-            id: q?.id || `${modeId}_${qIdx + 1}`,
-            kicker: q?.kicker || `${modeId.toUpperCase()}-${String(qIdx + 1).padStart(2, '0')}`,
-            prompt: q?.prompt || 'Pregunta de fútbol',
-            answers,
-          };
+          return { id: q?.id || `${modeId}_${qIdx + 1}`, kicker: q?.kicker || `${modeId.toUpperCase()}-${qIdx + 1}`, prompt: q?.prompt || 'Pregunta de fútbol', answers };
         });
       }
       return out;
     }
-
     const normalizedBank = normalizeQuestionBank(MODE_QUESTION_BANKS);
-    Object.keys(normalizedBank).forEach((modeId) => {
-      MODE_QUESTION_BANKS[modeId] = normalizedBank[modeId];
-    });
+    Object.keys(normalizedBank).forEach(m => { MODE_QUESTION_BANKS[m] = normalizedBank[m]; });
 
     const YEAR_TIERS = [100, 80, 60, 30, 10];
-    function isYearMode(modeId) {
-      return modeId === 'pasado' || modeId === 'futuro';
-    }
-    function isEntityYearQuestion(q) {
-      if (!q || !Array.isArray(q.answers)) return false;
-      const withYear = q.answers.filter(a => Number(a.year) > 0);
-      return withYear.length >= 2;
-    }
+    const isYearMode = modeId => modeId === 'pasado' || modeId === 'futuro';
     function computeYearTierMap(answers, modeId) {
-      const validYears = Array.from(
-        new Set((answers || []).map(a => Number(a.year) || 0).filter(y => y > 0))
-      );
+      const validYears = Array.from(new Set((answers || []).map(a => Number(a.year) || 0).filter(y => y > 0)));
       validYears.sort((a, b) => modeId === 'pasado' ? (a - b) : (b - a));
       const map = new Map();
-      validYears.forEach((yr, idx) => {
-        const tierPts = YEAR_TIERS[Math.min(idx, YEAR_TIERS.length - 1)];
-        map.set(yr, tierPts);
-      });
+      validYears.forEach((yr, idx) => map.set(yr, YEAR_TIERS[Math.min(idx, YEAR_TIERS.length - 1)]));
       return map;
+    }
+    function evaluateAnswer(question, ans, modeId) {
+      let pts = typeof ans.pts === 'number' ? ans.pts : 60;
+      if (isYearMode(modeId)) pts = computeYearTierMap(question.answers, modeId).get(Number(ans.year) || 0) ?? 10;
+      const weights = question.answers.map(a => Math.max(1, isYearMode(modeId) ? (computeYearTierMap(question.answers, modeId).get(Number(a.year) || 0) ?? 10) : (a.pts || 1)));
+      const totalWeight = weights.reduce((s, w) => s + w, 0) || 1;
+      const votePct = ((Math.max(1, pts) / totalWeight) * 100).toFixed(1).replace('.', ',');
+      return { pts, votePct, meta: TIER_META[pts] || TIER_META[0] };
     }
 
     let activeCycleKey = getCycleKey();
     function dayHashSeed(str) { let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h; }
-
-    function selectBankForMode(modeId) {
-      const bank = MODE_QUESTION_BANKS[modeId] || MODE_QUESTION_BANKS.abismo;
-      if (!isYearMode(modeId)) return bank;
-      const entityYearPool = bank.filter(isEntityYearQuestion);
-      return entityYearPool.length ? entityYearPool : bank;
-    }
-
     function getQuestionsForCycle(modeId, cycleKey) {
-      const bank = selectBankForMode(modeId);
+      const bank = MODE_QUESTION_BANKS[modeId] || MODE_QUESTION_BANKS.cielo;
       const seed = dayHashSeed(cycleKey + '::' + modeId);
       const sorted = [...bank].sort((a, b) => ((dayHashSeed(a.id) + seed) % 997) - ((dayHashSeed(b.id) + seed) % 997));
-      const out = [];
-      for (let i = 0; i < QUESTIONS_PER_ROUND; i++) out.push(sorted[i % sorted.length]);
-      return out;
+      return Array.from({ length: QUESTIONS_PER_ROUND }, (_, i) => sorted[i % sorted.length]);
     }
-
     function getRoomQuestionsDistinctFromDay(cycleKey, roomCode) {
       const bundle = [];
       ROUND_ORDER.forEach(modeId => {
-        const bank = selectBankForMode(modeId);
+        const bank = MODE_QUESTION_BANKS[modeId] || MODE_QUESTION_BANKS.cielo;
         const seed = dayHashSeed(roomCode + '::' + cycleKey + '::' + modeId);
         const sorted = [...bank].sort((a, b) => ((dayHashSeed(a.id) + seed) % 997) - ((dayHashSeed(b.id) + seed) % 997));
         for (let i = 0; i < QUESTIONS_PER_ROUND; i++) bundle.push({ ...sorted[i % sorted.length], modeId });
       });
       return bundle;
-    }
-
-    function getOrderedAnswersForMode(answers, modeId) {
-      const ordered = [...(answers || [])];
-      if (isYearMode(modeId)) {
-        const tierMap = computeYearTierMap(ordered, modeId);
-        ordered.sort((a, b) => {
-          const ptsA = tierMap.get(Number(a.year) || 0) ?? 10;
-          const ptsB = tierMap.get(Number(b.year) || 0) ?? 10;
-          if (ptsB !== ptsA) return ptsB - ptsA;
-          const yrA = Number(a.year) || 0;
-          const yrB = Number(b.year) || 0;
-          if (yrA !== yrB) return modeId === 'pasado' ? (yrA - yrB) : (yrB - yrA);
-          return (a.orderIdx || 0) - (b.orderIdx || 0);
-        });
-        return ordered;
-      }
-      if (ordered.length && typeof ordered[0].pts === 'number') {
-        ordered.sort((a, b) => (b.pts || 0) - (a.pts || 0) || (a.orderIdx || 0) - (b.orderIdx || 0));
-        return ordered;
-      }
-      return ordered;
-    }
-
-    function evaluateAnswer(question, ans, modeId) {
-      let pts = typeof ans.pts === 'number' ? ans.pts : 60;
-      if (isYearMode(modeId)) {
-        const tierMap = computeYearTierMap(question.answers, modeId);
-        pts = tierMap.get(Number(ans.year) || 0) ?? 10;
-      }
-      const weights = question.answers.map(a => Math.max(1, isYearMode(modeId) ? (computeYearTierMap(question.answers, modeId).get(Number(a.year) || 0) ?? 10) : (a.pts || 1)));
-      const totalWeight = weights.reduce((s, w) => s + w, 0) || 1;
-      const myWeight = Math.max(1, pts);
-      const votePct = ((myWeight / totalWeight) * 100).toFixed(1).replace('.', ',');
-      return { pts, votePct, meta: TIER_META[pts] || TIER_META[0] };
     }
 
     let googleUser = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_AUTH_KEY) || 'null'); } catch (e) { return null; } })();
@@ -1140,9 +1004,7 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
         const label = googleUser.username || googleUser.name || 'Jugador';
         document.getElementById('google-user-name').textContent = label;
         document.getElementById('google-user-avatar').textContent = label.charAt(0).toUpperCase();
-      } else {
-        sb.classList.remove('hidden'); bd.classList.add('hidden'); bd.classList.remove('flex');
-      }
+      } else { sb.classList.remove('hidden'); bd.classList.add('hidden'); bd.classList.remove('flex'); }
     }
     let pendingGoogleProfile = null;
     function openUsernameModal(profile) {
@@ -1161,15 +1023,15 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
       return { exact: null };
     }
 
+    // Estado multijugador y Pelota caliente
+    let mpModeTab = 'classic'; // 'classic' | 'hot'
     let isMultiplayerMatch = false, activeRoomCode = null, activeModeId = 'cielo', activeDiffId = 'media';
     let selectedModeDiff = { cielo: 'media', abismo: 'media', pasado: 'media', futuro: 'media' };
     let currentQuestions = [], qIndex = 0, turnResults = [], timerRef = null, curtainTimerRef = null, mpCountdownRef = null, goalTimeoutRef = null;
-    let turnAnswered = false, lastShownCurtainMode = null;
-    let waitingForRoundIdx = null;
-    let waitingForFinalStandings = false;
-    let goalShownForMatch = false;
-    let waitFallbackTimerRef = null;
-    let mpMatchStartedLocally = false;
+    let turnAnswered = false, lastShownCurtainMode = null, waitingForRoundIdx = null, waitingForFinalStandings = false, goalShownForMatch = false, waitFallbackTimerRef = null, mpMatchStartedLocally = false;
+
+    // Estado interno de Pelota caliente
+    let hpState = null; // { roomCode, players, activeIdx, questionIdx, usedAnswers, fuseTimer, botTimer, roundNum, finished }
 
     let roomsStore = mpSync.readLocal();
     function saveRooms(broadcast = true, targetCode = null) {
@@ -1189,69 +1051,63 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
         if (!updatedRoom || !updatedRoom.code) return;
         roomsStore[updatedRoom.code] = updatedRoom;
         if (activeRoomCode !== updatedRoom.code) return;
-
-        if (updatedRoom.status === 'started' && !mpMatchStartedLocally && !document.getElementById('page-multijugador').classList.contains('hidden')) {
-          startMultiplayerMatch(updatedRoom.code);
+        if (updatedRoom.mode === 'hot_potato' && updatedRoom.status === 'started' && hpState && !hpState.finished) {
+          // Sincronizar vidas/turno si viene de nube
+          if (updatedRoom.hotState) {
+            hpState.players = updatedRoom.hotState.players;
+            hpState.activeIdx = updatedRoom.hotState.activeIdx;
+            hpState.questionIdx = updatedRoom.hotState.questionIdx;
+            hpState.usedAnswers = updatedRoom.hotState.usedAnswers || [];
+            renderHotTable();
+          }
           return;
         }
-
+        if (updatedRoom.status === 'started' && !mpMatchStartedLocally && !document.getElementById('page-multijugador').classList.contains('hidden')) {
+          if (updatedRoom.mode === 'hot_potato') startHotPotatoMatch(updatedRoom.code);
+          else startMultiplayerMatch(updatedRoom.code);
+          return;
+        }
         if (!document.getElementById('page-multijugador').classList.contains('hidden') && !document.getElementById('mp-lobby-panel').classList.contains('hidden')) {
           renderMpLobby();
         }
-        if (isMultiplayerMatch && waitingForRoundIdx !== null) {
-          checkRoundBarrier(updatedRoom);
-        } else if (isMultiplayerMatch && waitingForFinalStandings) {
-          checkFinalBarrier(updatedRoom);
-        } else if (isMultiplayerMatch && !document.getElementById('view-game').classList.contains('hidden')) {
-          renderMpPitchArena(null);
-        }
+        if (isMultiplayerMatch && waitingForRoundIdx !== null) checkRoundBarrier(updatedRoom);
+        else if (isMultiplayerMatch && waitingForFinalStandings) checkFinalBarrier(updatedRoom);
       });
     }
 
-    function encodeRoomPayload(room) {
-      try {
-        const jsonStr = JSON.stringify({
-          code: room.code, name: room.name, password: room.password || '', expiresAt: room.expiresAt, hostId: room.hostId,
-          players: room.players.slice(0, MAX_MP_PLAYERS).map(p => ({ clientId: p.clientId, name: p.name, teamId: p.teamId, ready: !!p.ready, score: p.score || 0, roundDone: p.roundDone || 0, finishedMatch: !!p.finishedMatch }))
-        });
-        return btoa(unescape(encodeURIComponent(jsonStr))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      } catch (e) { return ''; }
-    }
-    function decodeRoomPayload(encoded) {
-      try { return JSON.parse(decodeURIComponent(escape(atob((encoded || '').replace(/-/g, '+').replace(/_/g, '/'))))); }
-      catch (e) { return null; }
-    }
-    function buildShareLink(room) {
-      const payload = encodeRoomPayload(room);
-      const base = `${window.location.origin}${window.location.pathname}`;
-      return payload ? `${base}?room=${room.code}&roomData=${encodeURIComponent(payload)}` : `${base}?room=${room.code}`;
-    }
-    function populateTeamSelects() {
-      const opts = ALL_TEAMS_FOR_PICK.map(t => `<option value="${t.id}" ${t.id === selectedTeam.id ? 'selected' : ''}>${t.name}</option>`).join('');
+    function populateTeamSelects(takenTeamIds = new Set()) {
+      const isHot = mpModeTab === 'hot';
+      const source = isHot ? LALIGA_26_27_TEAMS : ALL_TEAMS_FOR_PICK;
+      const fallbackId = isHot ? (source.find(t => !takenTeamIds.has(t.id))?.id || source[0].id) : selectedTeam.id;
+      const opts = source.map(t => {
+        const taken = isHot && takenTeamIds.has(t.id);
+        return `<option value="${t.id}" ${taken ? 'disabled' : ''} ${(!taken && t.id === fallbackId) ? 'selected' : ''}>${t.name}${taken ? ' (ocupado)' : ''}</option>`;
+      }).join('');
       document.getElementById('mp-room-team').innerHTML = opts;
       document.getElementById('mp-join-team').innerHTML = opts;
+      document.getElementById('mp-create-hint').classList.toggle('hidden', !isHot);
     }
-    function showMpPanel(panelId) {
-      ['mp-menu', 'mp-create-panel', 'mp-join-panel', 'mp-lobby-panel', 'mp-goal-panel', 'mp-final-panel'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== panelId));
-    }
-    function getMyPlayer(room) { return room.players.find(p => p.clientId === CLIENT_ID) || null; }
 
-    function renderMpPitchArena(lastDeltaPts = null) {
-      const arena = document.getElementById('mp-pitch-arena');
-      const room = activeRoomCode ? roomsStore[activeRoomCode] : null;
-      if (!isMultiplayerMatch || !room) { arena.classList.add('hidden'); return; }
-      arena.classList.remove('hidden');
-      const deltaEl = document.getElementById('mp-pitch-delta');
-      if (lastDeltaPts === null) deltaEl.textContent = `Reto ${qIndex + 1} / ${currentQuestions.length}`;
-      else deltaEl.textContent = lastDeltaPts > 0 ? `+${lastDeltaPts} pts · ¡Avanza!` : `${lastDeltaPts} pts · Sin avance`;
-      const lanesEl = document.getElementById('mp-pitch-lanes');
-      lanesEl.innerHTML = room.players.map((p, i) => {
-        const t = ALL_TEAMS_FOR_PICK.find(x => x.id === p.teamId) || DEFAULT_THEME_TEAM;
-        const ink = bestContrastInk(t.primary);
-        const pct = Math.min(90, Math.max(2, Math.round(((p.score || 0) / 1200) * 88) + 2));
-        return `<div class="relative h-8 rounded bg-black/25 border border-white/25 overflow-hidden flex items-center px-2"><span class="text-[10px] font-display font-bold uppercase text-white/80 z-0">${p.name} (R${p.roundDone || 0}/4)</span><div class="pitch-marker absolute top-0.5 bottom-0.5 px-2 rounded flex items-center gap-1.5 border border-white shadow" style="left:${pct}%; background:${t.primary}; color:${ink}; transform: translateX(-${pct > 55 ? 100 : 0}%);"><span class="font-display text-[11px] font-black">#${i + 1}</span><span class="font-display text-[10px] font-bold tabular-nums">${p.score || 0}</span></div></div>`;
-      }).join('');
+    function updateMpModeTabsUI() {
+      const isHot = mpModeTab === 'hot';
+      document.getElementById('mp-tab-classic').classList.toggle('is-active', !isHot);
+      document.getElementById('mp-tab-hot').classList.toggle('is-active', isHot);
+      document.getElementById('mp-menu-title').textContent = isHot ? '💣 Pelota caliente' : 'Modo Multijugador';
+      document.getElementById('mp-menu-desc').textContent = isHot
+        ? 'Hasta 5 jugadores · 1 equipo por jugador · 3 vidas · Pasa la pelota en sentido horario antes de que explote.'
+        : 'Compite contra tus amigos en tiempo real (hasta 5 jugadores por sala).';
+      document.getElementById('mp-create-title').textContent = isHot ? 'Crear sala · Pelota caliente' : 'Crear sala';
+      document.getElementById('mp-join-title').textContent = isHot ? 'Unirse a sala · Pelota caliente' : 'Unirse a sala';
     }
+
+    function showMpPanel(panelId) {
+      ['mp-menu', 'mp-create-panel', 'mp-join-panel', 'mp-lobby-panel', 'hp-game-panel', 'mp-goal-panel', 'mp-final-panel'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== panelId);
+      });
+      document.getElementById('mp-mode-tabs').classList.toggle('hidden', panelId === 'hp-game-panel');
+    }
+
+    function getMyPlayer(room) { return room.players.find(p => p.clientId === CLIENT_ID) || null; }
 
     function startCountdownIfReady(room) {
       clearInterval(mpCountdownRef);
@@ -1267,28 +1123,29 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
         document.getElementById('mp-countdown-num').textContent = Math.max(0, left);
         if (left <= 0) {
           clearInterval(mpCountdownRef);
-          if (cur.hostId === CLIENT_ID) {
-            cur.status = 'started';
-            saveRooms(true, cur.code);
-          }
-          startMultiplayerMatch(cur.code);
+          if (cur.hostId === CLIENT_ID) { cur.status = 'started'; saveRooms(true, cur.code); }
+          if (cur.mode === 'hot_potato') startHotPotatoMatch(cur.code);
+          else startMultiplayerMatch(cur.code);
         }
       }, 200);
     }
 
     function renderMpLobby() {
       pruneExpiredRooms();
+      updateMpModeTabsUI();
       const room = activeRoomCode ? roomsStore[activeRoomCode] : null;
       if (!room) { showMpPanel('mp-menu'); return; }
+      mpModeTab = room.mode === 'hot_potato' ? 'hot' : 'classic';
+      updateMpModeTabsUI();
       ensureRoomSubscription(room.code);
       showMpPanel('mp-lobby-panel');
       const me = getMyPlayer(room);
       const isHost = me && me.clientId === room.hostId;
       document.getElementById('mp-role-badge').textContent = isHost ? '👑 Eres el anfitrión' : 'Jugador invitado';
-      document.getElementById('mp-lobby-title').textContent = room.name;
+      document.getElementById('mp-lobby-title').textContent = `${room.name}${room.mode === 'hot_potato' ? ' · 💣 Pelota caliente' : ''}`;
       document.getElementById('mp-lobby-code').textContent = room.code;
       document.getElementById('mp-lobby-expiry').textContent = formatMMSS(room.expiresAt - Date.now());
-      document.getElementById('mp-lobby-link').value = buildShareLink(room);
+      document.getElementById('mp-lobby-link').value = `${window.location.origin}${window.location.pathname}?room=${room.code}`;
       document.getElementById('mp-player-count').textContent = room.players.length;
       const addBtn = document.getElementById('btn-mp-add-friend');
       addBtn.disabled = room.players.length >= MAX_MP_PLAYERS;
@@ -1296,7 +1153,8 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
       document.getElementById('mp-players-list').innerHTML = room.players.map((p, idx) => {
         const t = ALL_TEAMS_FOR_PICK.find(x => x.id === p.teamId) || DEFAULT_THEME_TEAM;
         const ink = bestContrastInk(t.primary);
-        return `<div class="p-3 border-2 flex items-center justify-between gap-3 font-display uppercase" style="background:${t.primary};color:${ink};border-color:${t.secondary};"><span class="text-xs sm:text-sm font-bold">${idx + 1}. ${p.name} ${p.clientId === room.hostId ? '(Anfitrión)' : ''}</span><span class="flex items-center gap-2"><span class="text-xs font-bold px-2 py-0.5 rounded bg-black/20">${t.name}</span><span class="text-xs font-bold px-2 py-0.5 rounded ${p.ready ? 'bg-emerald-500 text-black' : 'bg-black/35 text-white'}">${p.ready ? '✓ LISTO' : 'PENDIENTE'}</span></span></div>`;
+        const livesBadge = room.mode === 'hot_potato' ? `<span class="text-xs font-bold px-2 py-0.5 rounded bg-black/25">❤️❤️❤️</span>` : '';
+        return `<div class="p-3 border-2 flex items-center justify-between gap-3 font-display uppercase" style="background:${t.primary};color:${ink};border-color:${t.secondary};"><span class="text-xs sm:text-sm font-bold">${idx + 1}. ${p.name} ${p.clientId === room.hostId ? '(Anfitrión)' : ''}</span><span class="flex items-center gap-2">${livesBadge}<span class="text-xs font-bold px-2 py-0.5 rounded bg-black/20">${t.name}</span><span class="text-xs font-bold px-2 py-0.5 rounded ${p.ready ? 'bg-emerald-500 text-black' : 'bg-black/35 text-white'}">${p.ready ? '✓ LISTO' : 'PENDIENTE'}</span></span></div>`;
       }).join('');
       document.getElementById('btn-mp-ready').textContent = (me && me.ready) ? '✓ Listo (cancelar)' : '✓ Listo';
       const startBtn = document.getElementById('btn-mp-start-match');
@@ -1309,21 +1167,277 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
         startBtn.textContent = room.players.length < 2 ? '⚔️ Esperando al menos 2 jugadores'
           : readyCount < room.players.length ? `⚔️ Esperando listos (${readyCount}/${room.players.length})`
           : '⚔️ Iniciar partida (5s) →';
-      } else {
-        startBtn.classList.add('hidden'); guestHint.classList.remove('hidden');
-      }
+      } else { startBtn.classList.add('hidden'); guestHint.classList.remove('hidden'); }
       startCountdownIfReady(room);
     }
 
+    // ==================== PELOTA CALIENTE ====================
+    const SEAT_COORDS = [
+      { left: '50%', top: '16%' }, // Arriba (12h)
+      { left: '84%', top: '38%' }, // Derecha-arriba (2h)
+      { left: '72%', top: '82%' }, // Abajo-derecha (4h)
+      { left: '28%', top: '82%' }, // Abajo-izquierda (8h)
+      { left: '16%', top: '38%' }  // Izquierda-arriba (10h)
+    ];
+
+    function stopHotPotatoTimers() {
+      if (hpState) {
+        clearTimeout(hpState.fuseTimer);
+        clearTimeout(hpState.botTimer);
+      }
+    }
+
+    function startHotPotatoMatch(roomCode) {
+      const room = roomsStore[roomCode];
+      if (!room) return;
+      stopHotPotatoTimers();
+      mpMatchStartedLocally = true;
+      isMultiplayerMatch = true;
+      activeRoomCode = roomCode;
+      ensureRoomSubscription(roomCode);
+
+      const players = room.players.slice(0, MAX_MP_PLAYERS).map((p, idx) => ({
+        clientId: p.clientId,
+        name: p.name,
+        teamId: p.teamId,
+        lives: 3,
+        eliminated: false,
+        number: (idx + 1) * 7
+      }));
+
+      hpState = {
+        roomCode,
+        players,
+        activeIdx: 0,
+        questionIdx: Math.floor(Math.random() * HOT_POTATO_QUESTIONS.length),
+        usedAnswers: [],
+        roundNum: 1,
+        finished: false,
+        fuseTimer: null,
+        botTimer: null
+      };
+
+      room.hotState = {
+        players: hpState.players,
+        activeIdx: hpState.activeIdx,
+        questionIdx: hpState.questionIdx,
+        usedAnswers: hpState.usedAnswers
+      };
+      saveRooms(true, roomCode);
+
+      hideAllViews();
+      document.getElementById('page-multijugador').classList.remove('hidden');
+      showMpPanel('hp-game-panel');
+      footballAudio.setDucking(true);
+      footballAudio.playRefWhistle();
+      renderHotTable();
+      armHotFuse();
+      scheduleHotBotIfNeeded();
+    }
+
+    function getNextAliveIndex(players, fromIdx) {
+      const len = players.length;
+      for (let step = 1; step <= len; step++) {
+        const idx = (fromIdx + step) % len;
+        if (!players[idx].eliminated) return idx;
+      }
+      return -1;
+    }
+
+    function renderHotTable(explodedIdx = -1) {
+      if (!hpState) return;
+      const table = document.getElementById('hp-table');
+      const centerBall = document.getElementById('hp-center-ball');
+      const seatsHtml = hpState.players.map((p, i) => {
+        const coord = SEAT_COORDS[i % SEAT_COORDS.length];
+        const t = LALIGA_26_27_TEAMS.find(x => x.id === p.teamId) || DEFAULT_THEME_TEAM;
+        const ink = bestContrastInk(t.primary);
+        const isActive = !p.eliminated && i === hpState.activeIdx;
+        const isBoom = i === explodedIdx;
+        const hearts = '❤️'.repeat(Math.max(0, p.lives)) || '💀';
+        return `
+          <div class="hp-seat ${isActive ? 'is-active' : ''} ${p.eliminated ? 'is-eliminated' : ''} ${isBoom ? 'hp-boom' : ''}" style="left:${coord.left};top:${coord.top};">
+            <div class="mx-auto w-14 h-14 rounded-2xl flex flex-col items-center justify-center font-display font-black border-2 shadow-lg" style="background:${t.primary};color:${ink};border-color:${t.secondary};">
+              <span class="text-[10px] leading-none opacity-80">👕</span>
+              <span class="text-sm leading-tight">#${p.number}</span>
+            </div>
+            <div class="mt-1 px-2 py-1 rounded bg-black/75 text-white text-center border border-white/25">
+              <div class="text-[11px] font-bold truncate">${p.name}</div>
+              <div class="text-[10px] leading-tight">${hearts}</div>
+              ${isActive ? '<div class="text-[10px] font-black text-amber-300 uppercase">💣 Tiene la pelota</div>' : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Mantener el balón central
+      table.innerHTML = `
+        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-10 px-4 text-center">
+          <div id="hp-center-ball" class="text-5xl ${explodedIdx >= 0 ? 'hp-boom' : 'hp-bomb-active'} select-none">${explodedIdx >= 0 ? '💥' : '💣⚽'}</div>
+          <span class="mt-1 px-2.5 py-0.5 rounded-full bg-black/65 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+            ${explodedIdx >= 0 ? '¡EXPLOTÓ!' : 'Mecha encendida · Tiempo oculto'}
+          </span>
+        </div>
+        ${seatsHtml}
+      `;
+
+      const q = HOT_POTATO_QUESTIONS[hpState.questionIdx % HOT_POTATO_QUESTIONS.length];
+      document.getElementById('hp-question-prompt').textContent = q.prompt;
+      document.getElementById('hp-round-badge').textContent = `Ronda ${hpState.roundNum} · Sentido horario · Usadas: ${hpState.usedAnswers.length}`;
+
+      const activePlayer = hpState.players[hpState.activeIdx];
+      const isMyTurn = activePlayer && activePlayer.clientId === CLIENT_ID && !activePlayer.eliminated;
+      const inp = document.getElementById('hp-answer-input');
+      const btn = document.querySelector('#hp-answer-form button[type="submit"]');
+      inp.disabled = !isMyTurn || hpState.finished;
+      btn.disabled = !isMyTurn || hpState.finished;
+      if (isMyTurn) inp.focus();
+    }
+
+    function armHotFuse() {
+      if (!hpState || hpState.finished) return;
+      clearTimeout(hpState.fuseTimer);
+      // Temporizador oculto/misterioso entre 6.5s y 13.5s
+      const mysteryMs = 6500 + Math.floor(Math.random() * 7000);
+      hpState.fuseTimer = setTimeout(() => {
+        if (!hpState || hpState.finished) return;
+        const victimIdx = hpState.activeIdx;
+        const victim = hpState.players[victimIdx];
+        footballAudio.playExplosion();
+        victim.lives = Math.max(0, victim.lives - 1);
+        if (victim.lives <= 0) victim.eliminated = true;
+
+        document.getElementById('hp-status-msg').textContent = victim.eliminated
+          ? `💥 ¡${victim.name} se quedó sin vidas y queda eliminado!`
+          : `💥 ¡Le explotó a ${victim.name}! Pierde 1 vida (${victim.lives} restantes).`;
+        renderHotTable(victimIdx);
+
+        const alive = hpState.players.filter(p => !p.eliminated);
+        if (alive.length <= 1) {
+          hpState.finished = true;
+          clearTimeout(hpState.botTimer);
+          const winner = alive[0] || hpState.players[0];
+          setTimeout(() => finishHotPotato(winner), 1500);
+          return;
+        }
+
+        hpState.roundNum++;
+        hpState.usedAnswers = [];
+        hpState.questionIdx = (hpState.questionIdx + 1) % HOT_POTATO_QUESTIONS.length;
+        hpState.activeIdx = victim.eliminated ? getNextAliveIndex(hpState.players, victimIdx) : victimIdx;
+        syncHotRoom();
+        setTimeout(() => {
+          if (!hpState || hpState.finished) return;
+          renderHotTable(-1);
+          armHotFuse();
+          scheduleHotBotIfNeeded();
+        }, 1200);
+      }, mysteryMs);
+    }
+
+    function syncHotRoom() {
+      const room = roomsStore[hpState.roomCode];
+      if (!room) return;
+      room.hotState = {
+        players: hpState.players,
+        activeIdx: hpState.activeIdx,
+        questionIdx: hpState.questionIdx,
+        usedAnswers: hpState.usedAnswers
+      };
+      saveRooms(true, room.code);
+    }
+
+    function passHotPotato(answerLabel) {
+      if (!hpState || hpState.finished) return;
+      const passer = hpState.players[hpState.activeIdx];
+      hpState.usedAnswers.push(normalize(answerLabel));
+      const nextIdx = getNextAliveIndex(hpState.players, hpState.activeIdx);
+      const receiver = hpState.players[nextIdx];
+      footballAudio.playClockTick(false);
+      document.getElementById('hp-status-msg').textContent = `⚽ ${passer.name} respondió "${answerLabel}" y pasó la pelota en sentido horario a ${receiver.name}.`;
+      hpState.activeIdx = nextIdx;
+      syncHotRoom();
+      renderHotTable(-1);
+      scheduleHotBotIfNeeded();
+    }
+
+    function scheduleHotBotIfNeeded() {
+      if (!hpState || hpState.finished) return;
+      clearTimeout(hpState.botTimer);
+      const current = hpState.players[hpState.activeIdx];
+      if (!current || !current.clientId.startsWith('bot_') || current.eliminated) return;
+      const delay = 1400 + Math.floor(Math.random() * 2400);
+      hpState.botTimer = setTimeout(() => {
+        if (!hpState || hpState.finished || hpState.activeIdx !== hpState.players.indexOf(current)) return;
+        const q = HOT_POTATO_QUESTIONS[hpState.questionIdx % HOT_POTATO_QUESTIONS.length];
+        const candidates = q.answers.filter(a => !hpState.usedAnswers.includes(normalize(a)));
+        if (candidates.length && Math.random() < 0.78) {
+          passHotPotato(candidates[Math.floor(Math.random() * candidates.length)]);
+        }
+      }, delay);
+    }
+
+    function finishHotPotato(winner) {
+      stopHotPotatoTimers();
+      mpMatchStartedLocally = false;
+      footballAudio.setDucking(false);
+      const room = roomsStore[hpState.roomCode];
+      if (room) { room.status = 'finished'; saveRooms(true, room.code); }
+      const ranked = [...hpState.players].sort((a, b) => (b.eliminated ? 0 : 1) - (a.eliminated ? 0 : 1) || b.lives - a.lives);
+      showMpPanel('mp-final-panel');
+      document.getElementById('mp-final-title').textContent = `🏆 Ganador de Pelota caliente: ${winner ? winner.name : 'Campeón'}`;
+      document.getElementById('mp-standings-list').innerHTML = ranked.map((p, i) => {
+        const t = LALIGA_26_27_TEAMS.find(x => x.id === p.teamId) || DEFAULT_THEME_TEAM;
+        const ink = bestContrastInk(t.primary);
+        return `<div class="p-4 border-2 flex items-center justify-between gap-3" style="background:${t.primary};color:${ink};border-color:${t.secondary};"><div class="flex items-center gap-3"><span class="font-display text-2xl font-black">${i === 0 ? '👑' : `#${i + 1}`}</span><div><strong class="font-display text-base uppercase block leading-tight">${p.name}</strong><span class="text-xs opacity-85">${t.name}</span></div></div><span class="font-display text-lg font-black">${p.eliminated ? 'Eliminado' : `${p.lives} ❤️`}</span></div>`;
+      }).join('');
+    }
+
+    document.getElementById('hp-answer-form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!hpState || hpState.finished) return;
+      const active = hpState.players[hpState.activeIdx];
+      if (!active || active.clientId !== CLIENT_ID) return;
+      const inp = document.getElementById('hp-answer-input');
+      const err = document.getElementById('hp-error');
+      const clean = normalize(inp.value);
+      const q = HOT_POTATO_QUESTIONS[hpState.questionIdx % HOT_POTATO_QUESTIONS.length];
+      if (!clean || !q.answers.some(a => normalize(a) === clean)) {
+        err.textContent = 'Respuesta no válida para esta pregunta.';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (hpState.usedAnswers.includes(clean)) {
+        err.textContent = 'Esa respuesta ya se ha dicho en esta ronda.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      inp.value = '';
+      passHotPotato(inp.value || clean);
+    });
+
+    document.getElementById('btn-hp-abort').addEventListener('click', () => {
+      stopHotPotatoTimers();
+      hpState = null;
+      mpMatchStartedLocally = false;
+      footballAudio.setDucking(false);
+      renderMpLobby();
+    });
+
+    // ==================== SALA CLÁSICA & ÁLBUM ====================
     function hideAllViews() {
       clearInterval(timerRef); clearTimeout(curtainTimerRef); clearTimeout(goalTimeoutRef); clearTimeout(waitFallbackTimerRef);
+      stopHotPotatoTimers();
       footballAudio.setDucking(false);
       ['page-portada', 'page-multijugador', 'page-equipo', 'page-division', 'page-clasificacion', 'view-mp-curtain', 'view-mp-wait-round', 'view-curtain', 'view-game', 'view-summary'].forEach(id => document.getElementById(id).classList.add('hidden'));
     }
 
     function setActiveTab(tabName) {
-      isMultiplayerMatch = false; waitingForRoundIdx = null; waitingForFinalStandings = false; mpMatchStartedLocally = false;
-      document.querySelectorAll('.album-tab').forEach(btn => btn.classList.toggle('is-active', btn.dataset.tab === tabName));
+      isMultiplayerMatch = false; waitingForRoundIdx = null; waitingForFinalStandings = false; mpMatchStartedLocally = false; hpState = null;
+      document.querySelectorAll('.album-tab').forEach(btn => {
+        if (btn.dataset.tab) btn.classList.toggle('is-active', btn.dataset.tab === tabName);
+      });
       hideAllViews();
       document.getElementById(`page-${tabName}`).classList.remove('hidden');
       if (tabName === 'portada') renderPortada();
@@ -1338,11 +1452,7 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
       { name: 'Segunda División', min: 1400 }, { name: 'Primera División', min: 2000 }, { name: 'Champions', min: 2800 }
     ];
     const getDailyTotalScore = () => (dailyHistory[activeCycleKey] && dailyHistory[activeCycleKey].score) || 0;
-    const getDivisionForPoints = pts => {
-      let cur = DIVISIONS[0];
-      for (const d of DIVISIONS) { if (pts >= d.min) cur = d; }
-      return cur;
-    };
+    const getDivisionForPoints = pts => { let cur = DIVISIONS[0]; for (const d of DIVISIONS) { if (pts >= d.min) cur = d; } return cur; };
 
     function renderPortada() {
       const rec = dailyHistory[activeCycleKey] || { modes: {}, score: 0 };
@@ -1366,9 +1476,7 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
           <button type="button" data-play-mode="${modeId}" class="w-full py-2.5 font-display text-xs font-bold uppercase btn-primary-team">${done ? `Ver cromo pegado (${done.score} pts)` : `Abrir sobre · ${diff.label} (${diff.seconds}s) →`}</button>
         </article>`;
       }).join('');
-      document.querySelectorAll('[data-diff-mode]').forEach(btn => btn.addEventListener('click', () => {
-        selectedModeDiff[btn.dataset.diffMode] = btn.dataset.diff; renderPortada();
-      }));
+      document.querySelectorAll('[data-diff-mode]').forEach(btn => btn.addEventListener('click', () => { selectedModeDiff[btn.dataset.diffMode] = btn.dataset.diff; renderPortada(); }));
       document.querySelectorAll('[data-play-mode]').forEach(btn => btn.addEventListener('click', () => {
         const modeId = btn.dataset.playMode;
         const done = dailyHistory[activeCycleKey] && dailyHistory[activeCycleKey].modes && dailyHistory[activeCycleKey].modes[modeId];
@@ -1430,15 +1538,10 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
     function startMultiplayerMatch(roomCode) {
       const room = roomsStore[roomCode];
       if (!room || mpMatchStartedLocally) return;
-      mpMatchStartedLocally = true;
-      isMultiplayerMatch = true; activeRoomCode = roomCode; activeDiffId = 'media';
+      mpMatchStartedLocally = true; isMultiplayerMatch = true; activeRoomCode = roomCode; activeDiffId = 'media';
       waitingForRoundIdx = null; waitingForFinalStandings = false; goalShownForMatch = false;
       ensureRoomSubscription(roomCode);
-      room.players.forEach(p => {
-        if (p.clientId === CLIENT_ID || (p.clientId && p.clientId.startsWith('bot_'))) {
-          p.score = 0; p.roundDone = 0; p.finishedMatch = false;
-        }
-      });
+      room.players.forEach(p => { if (p.clientId === CLIENT_ID || (p.clientId && p.clientId.startsWith('bot_'))) { p.score = 0; p.roundDone = 0; p.finishedMatch = false; } });
       saveRooms(true, roomCode);
       currentQuestions = getRoomQuestionsDistinctFromDay(activeCycleKey, roomCode);
       qIndex = 0; turnResults = []; lastShownCurtainMode = null;
@@ -1464,282 +1567,62 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
       const tick = () => {
         left--;
         if (left <= 0) enterGameQuestion(lastDeltaPts);
-        else {
-          document.getElementById('mp-curtain-countdown').textContent = `${left}s`;
-          document.getElementById('mp-curtain-bar').style.width = `${Math.round((left / 3) * 100)}%`;
-          curtainTimerRef = setTimeout(tick, 1000);
-        }
+        else { document.getElementById('mp-curtain-countdown').textContent = `${left}s`; document.getElementById('mp-curtain-bar').style.width = `${Math.round((left / 3) * 100)}%`; curtainTimerRef = setTimeout(tick, 1000); }
       };
       curtainTimerRef = setTimeout(tick, 1000);
     }
-
-    function enterGameQuestion(lastDeltaPts = null) {
-      hideAllViews();
-      document.getElementById('view-game').classList.remove('hidden');
-      footballAudio.setDucking(true); footballAudio.playRefWhistle();
-      renderQuestion(lastDeltaPts);
-    }
+    function enterGameQuestion(lastDeltaPts = null) { hideAllViews(); document.getElementById('view-game').classList.remove('hidden'); footballAudio.setDucking(true); footballAudio.playRefWhistle(); renderQuestion(lastDeltaPts); }
 
     function renderQuestion(lastDeltaPts = null) {
       const q = currentQuestions[qIndex], modeId = isMultiplayerMatch ? (q.modeId || activeModeId) : activeModeId;
       const m = MODES[modeId], diff = DIFFICULTIES[activeDiffId] || DIFFICULTIES.media;
       turnAnswered = false;
-      const roundNum = Math.floor(qIndex / QUESTIONS_PER_ROUND) + 1;
-      const qInRound = (qIndex % QUESTIONS_PER_ROUND) + 1;
-      document.getElementById('game-mode-tag').textContent = isMultiplayerMatch ? `${m.name} · Ronda ${roundNum}/4` : m.name;
+      document.getElementById('game-mode-tag').textContent = m.name;
       document.getElementById('game-diff-badge').textContent = `${diff.label} · ${diff.seconds}s`;
-      document.getElementById('game-counter').textContent = isMultiplayerMatch
-        ? `Pregunta ${qInRound} de ${QUESTIONS_PER_ROUND} (${qIndex + 1}/${currentQuestions.length})`
-        : `Pregunta ${qIndex + 1} de ${currentQuestions.length}`;
-      const runningScore = turnResults.reduce((s, r) => s + r.pts, 0);
-      document.getElementById('game-score').textContent = runningScore;
+      document.getElementById('game-counter').textContent = `Pregunta ${qIndex + 1} de ${currentQuestions.length}`;
+      document.getElementById('game-score').textContent = turnResults.reduce((s, r) => s + r.pts, 0);
       document.getElementById('game-mode-desc').textContent = m.desc;
       document.getElementById('question-kicker').textContent = cleanKicker(q.kicker);
       document.getElementById('question-prompt').textContent = q.prompt;
-      const inp = document.getElementById('answer-input');
-      inp.value = ''; inp.disabled = false; inp.focus();
+      const inp = document.getElementById('answer-input'); inp.value = ''; inp.disabled = false; inp.focus();
       document.getElementById('validation-error').classList.add('hidden');
       document.getElementById('feedback-box').classList.add('hidden');
       document.getElementById('answer-form').classList.remove('hidden');
-      renderMpPitchArena(lastDeltaPts);
       startTimer(diff.seconds);
     }
-
     function startTimer(totalSeconds) {
-      clearInterval(timerRef);
-      let remaining = totalSeconds;
+      clearInterval(timerRef); let remaining = totalSeconds;
       const bar = document.getElementById('timer-bar'), txt = document.getElementById('timer-text');
-      const paint = () => {
-        const pct = Math.max(0, (remaining / totalSeconds) * 100);
-        bar.style.width = `${pct}%`;
-        bar.style.backgroundColor = remaining <= 4 ? '#DC2626' : 'var(--team-primary)';
-        txt.textContent = `${remaining}s`;
-      };
+      const paint = () => { bar.style.width = `${Math.max(0, (remaining / totalSeconds) * 100)}%`; bar.style.backgroundColor = remaining <= 4 ? '#DC2626' : 'var(--team-primary)'; txt.textContent = `${remaining}s`; };
       paint();
-      timerRef = setInterval(() => {
-        remaining--; paint(); footballAudio.playClockTick(remaining <= 4);
-        if (remaining <= 0) { clearInterval(timerRef); resolveTurn(null, true); }
-      }, 1000);
+      timerRef = setInterval(() => { remaining--; paint(); footballAudio.playClockTick(remaining <= 4); if (remaining <= 0) { clearInterval(timerRef); resolveTurn(null, true); } }, 1000);
     }
-
     function resolveTurn(matchedAnswer, timedOut = false) {
-      if (turnAnswered) return;
-      turnAnswered = true; clearInterval(timerRef);
+      if (turnAnswered) return; turnAnswered = true; clearInterval(timerRef);
       const q = currentQuestions[qIndex], modeId = isMultiplayerMatch ? (q.modeId || activeModeId) : activeModeId;
       let pts = 0, votePct = '0,0', meta = TIER_META[0], canonical = null, note = '';
-      if (matchedAnswer) {
-        const ev = evaluateAnswer(q, matchedAnswer, modeId);
-        pts = ev.pts; votePct = ev.votePct; meta = ev.meta; canonical = matchedAnswer.canonical; note = matchedAnswer.note;
-        recordOnlineCrowdAnswer(q.id, modeId, canonical);
-      } else note = timedOut ? 'Tiempo agotado.' : 'Turno pasado.';
+      if (matchedAnswer) { const ev = evaluateAnswer(q, matchedAnswer, modeId); pts = ev.pts; votePct = ev.votePct; meta = ev.meta; canonical = matchedAnswer.canonical; note = matchedAnswer.note; recordOnlineCrowdAnswer(q.id, modeId, canonical); }
+      else note = timedOut ? 'Tiempo agotado.' : 'Turno pasado.';
       turnResults.push({ q, modeId, matched: canonical, pts, votePct, note });
-
-      if (isMultiplayerMatch && activeRoomCode && roomsStore[activeRoomCode]) {
-        const room = roomsStore[activeRoomCode];
-        const me = getMyPlayer(room);
-        if (me) me.score = (me.score || 0) + pts;
-        room.players.forEach(p => {
-          if (p.clientId && p.clientId.startsWith('bot_') && Math.random() < 0.72) {
-            p.score = (p.score || 0) + [0, 10, 30, 60, 80, 100][Math.floor(Math.random() * 6)];
-          }
-        });
-        saveRooms(true, activeRoomCode);
-        renderMpPitchArena(pts);
-      }
-
       document.getElementById('answer-form').classList.add('hidden');
       const banner = document.getElementById('feedback-banner');
       banner.className = `flex flex-wrap items-center justify-between gap-3 px-5 py-4 rounded font-bold ${meta.cls}`;
       document.getElementById('feedback-tier-phrase').textContent = matchedAnswer ? `${meta.phrase} · ${canonical}` : (timedOut ? '¡Tiempo agotado!' : 'Turno pasado');
-      document.getElementById('feedback-tier-sub').textContent = matchedAnswer
-        ? (isYearMode(modeId) && matchedAnswer.year ? `Año ${matchedAnswer.year} · Tramo ${pts} pts` : `Tramo ${pts} pts`)
-        : 'Sin puntos en este reto';
-      const topBadge = document.getElementById('feedback-top-badge');
-      if (pts === 100) { topBadge.textContent = '🏆 MÁXIMA PUNTUACIÓN DEL RETO'; topBadge.classList.remove('hidden'); }
-      else topBadge.classList.add('hidden');
+      document.getElementById('feedback-tier-sub').textContent = `Tramo ${pts} pts`;
       document.getElementById('feedback-tier-pts').textContent = `+${pts} PTS`;
       document.getElementById('feedback-explanation').textContent = note;
-
-      const showPct = (modeId === 'cielo' || modeId === 'abismo');
-      document.getElementById('board-right-header').textContent = showPct ? '% · Puntos' : 'Año · Puntos';
-
-      const orderedAnswers = getOrderedAnswersForMode(q.answers, modeId);
-      const boardRows = (() => {
-        const tiersOrder = [100, 80, 60, 30, 10];
-        const byPts = new Map();
-
-        for (const ans of orderedAnswers || []) {
-          const ev = evaluateAnswer(q, ans, modeId);
-          const tierPts = Number(ev?.pts);
-          if (!tiersOrder.includes(tierPts)) continue;
-
-          const isUser = Boolean(canonical) && canonical === ans.canonical;
-          const current = byPts.get(tierPts);
-
-          if (!current || (isUser && !current._isUser)) {
-            byPts.set(tierPts, { ans, ev, isUser, _isUser: isUser });
-          }
-        }
-
-        return tiersOrder.map((tierPts) => byPts.get(tierPts)).filter(Boolean);
-      })();
-
-      document.getElementById('answers-board-list').innerHTML = boardRows.map(({ ans, ev, isUser }) => {
+      document.getElementById('answers-board-list').innerHTML = q.answers.map(ans => {
+        const ev = evaluateAnswer(q, ans, modeId);
         const tMeta = TIER_META[ev.pts] || TIER_META[0];
-        const rightTxt = showPct ? `${ev.votePct}% · ${ev.pts} pts` : `${ans.year || '—'} · ${ev.pts} pts`;
-        return `<div class="px-3.5 py-2.5 rounded flex items-center justify-between gap-3 ${tMeta.resCls} ${isUser ? tMeta.pickCls : 'bg-white/90 text-[#171614]'}"><span class="text-sm font-bold">${isUser ? '👉 ' : ''}${ans.canonical}</span><span class="font-display text-xs font-black uppercase tabular-nums">${rightTxt}</span></div>`;
+        const isUser = canonical === ans.canonical;
+        return `<div class="px-3.5 py-2.5 rounded flex items-center justify-between gap-3 ${tMeta.resCls} ${isUser ? tMeta.pickCls : 'bg-white/90 text-[#171614]'}"><span class="text-sm font-bold">${isUser ? '👉 ' : ''}${ans.canonical}</span><span class="font-display text-xs font-black uppercase tabular-nums">${ev.pts} pts</span></div>`;
       }).join('');
-
-      const isEndOfRound = isMultiplayerMatch && ((qIndex + 1) % QUESTIONS_PER_ROUND === 0);
-      const isLastQuestion = (qIndex + 1 >= currentQuestions.length);
-      if (isLastQuestion) {
-        document.getElementById('btn-next').textContent = isMultiplayerMatch ? '⏳ Terminar y esperar resultados →' : 'Ver resumen del cromo →';
-      } else if (isEndOfRound) {
-        const nextMode = MODES[ROUND_ORDER[Math.floor((qIndex + 1) / QUESTIONS_PER_ROUND)]];
-        document.getElementById('btn-next').textContent = `⏸️ Cerrar modo y esperar a todos (${nextMode ? nextMode.name : 'Siguiente'}) →`;
-      } else {
-        document.getElementById('btn-next').textContent = 'Siguiente pregunta →';
-      }
+      document.getElementById('btn-next').textContent = (qIndex + 1 >= currentQuestions.length) ? 'Ver resumen del cromo →' : 'Siguiente pregunta →';
       document.getElementById('feedback-box').classList.remove('hidden');
     }
-
-    function renderWaitScreen(room, completedRoundIdx, isFinal = false) {
-      hideAllViews();
-      footballAudio.setDucking(false);
-      document.getElementById('view-mp-wait-round').classList.remove('hidden');
-      const finishedMode = MODES[ROUND_ORDER[completedRoundIdx - 1]] || MODES.cielo;
-      const nextMode = MODES[ROUND_ORDER[completedRoundIdx]] || null;
-
-      document.getElementById('mp-wait-badge').textContent = isFinal ? 'Fin de los 4 modos' : `Modo ${completedRoundIdx} de 4 completado`;
-      document.getElementById('mp-wait-title').textContent = isFinal
-        ? 'Esperando a que todos terminen la partida...'
-        : `Esperando al resto en ${finishedMode.name}...`;
-      document.getElementById('mp-wait-subtitle').textContent = isFinal
-        ? 'En cuanto todos cierren el último reto, veréis el gol decisivo y la clasificación final real.'
-        : `Todos empezaréis ${nextMode ? nextMode.name : 'la siguiente ronda'} al mismo tiempo.`;
-
-      const readyCount = isFinal
-        ? room.players.filter(p => p.finishedMatch || (p.roundDone || 0) >= 4).length
-        : room.players.filter(p => (p.roundDone || 0) >= completedRoundIdx || p.finishedMatch).length;
-
-      document.getElementById('mp-wait-counter').textContent = `${readyCount} / ${room.players.length} jugadores listos`;
-
-      const rankedPlayers = [...room.players].sort(
-        (a, b) => (b.score || 0) - (a.score || 0) || (b.roundDone || 0) - (a.roundDone || 0)
-      );
-
-      document.getElementById('mp-wait-players-list').innerHTML = rankedPlayers.map((p, idx) => {
-        const t = ALL_TEAMS_FOR_PICK.find(x => x.id === p.teamId) || DEFAULT_THEME_TEAM;
-        const ink = bestContrastInk(t.primary);
-        const done = isFinal
-          ? (p.finishedMatch || (p.roundDone || 0) >= 4)
-          : ((p.roundDone || 0) >= completedRoundIdx || p.finishedMatch);
-        const isMe = p.clientId === CLIENT_ID;
-        const posLabel = idx === 0 ? '👑 #1' : `#${idx + 1}`;
-        return `<div class="p-3 border-2 flex items-center justify-between gap-3 font-display uppercase" style="background:${t.primary};color:${ink};border-color:${t.secondary};">
-          <span class="text-xs sm:text-sm font-bold">${posLabel} · ${p.name}${isMe ? ' (Tú)' : ''} <span class="opacity-80">· ${t.name}</span></span>
-          <span class="flex items-center gap-2">
-            <span class="text-xs font-black tabular-nums px-2 py-0.5 rounded bg-black/20">${p.score || 0} pts</span>
-            <span class="text-xs font-bold px-2 py-0.5 rounded ${done ? 'bg-emerald-500 text-black' : 'bg-amber-300 text-black'}">${done ? '✓ RONDA LISTA' : 'JUGANDO...'}</span>
-          </span>
-        </div>`;
-      }).join('');
-    }
-
-    function checkRoundBarrier(room) {
-      if (!room || waitingForRoundIdx === null) return;
-      const targetRound = waitingForRoundIdx;
-      renderWaitScreen(room, targetRound, false);
-      const allDone = room.players.length > 0 && room.players.every(p => (p.roundDone || 0) >= targetRound || p.finishedMatch);
-      if (allDone) {
-        clearTimeout(waitFallbackTimerRef);
-        waitingForRoundIdx = null;
-        qIndex = targetRound * QUESTIONS_PER_ROUND;
-        const lastPts = turnResults.length ? turnResults[turnResults.length - 1].pts : 0;
-        showMpCurtainForCurrentQuestion(lastPts);
-      }
-    }
-
-    function checkFinalBarrier(room) {
-      if (!room || !waitingForFinalStandings) return;
-      renderWaitScreen(room, 4, true);
-      const allDone = room.players.length > 0 && room.players.every(p => p.finishedMatch || (p.roundDone || 0) >= 4);
-      if (allDone) {
-        clearTimeout(waitFallbackTimerRef);
-        waitingForFinalStandings = false;
-        if (room.hostId === CLIENT_ID) {
-          room.status = 'finished';
-          saveRooms(true, room.code);
-        }
-        showMultiplayerGoalAndStandings(room);
-      }
-    }
-
-    function enterRoundWaitBarrier(completedRoundIdx) {
-      const room = activeRoomCode ? roomsStore[activeRoomCode] : null;
-      if (!room) return;
-      const me = getMyPlayer(room);
-      const myScore = turnResults.reduce((s, r) => s + r.pts, 0);
-      if (me) {
-        me.score = Math.max(me.score || 0, myScore);
-        me.roundDone = Math.max(me.roundDone || 0, completedRoundIdx);
-      }
-      room.players.forEach(p => {
-        if (p.clientId && p.clientId.startsWith('bot_')) {
-          p.roundDone = Math.max(p.roundDone || 0, completedRoundIdx);
-        }
-      });
-      saveRooms(true, room.code);
-
-      waitingForRoundIdx = completedRoundIdx;
-      checkRoundBarrier(room);
-
-      clearTimeout(waitFallbackTimerRef);
-      waitFallbackTimerRef = setTimeout(() => {
-        const cur = roomsStore[activeRoomCode];
-        if (!cur || waitingForRoundIdx !== completedRoundIdx) return;
-        const pending = cur.players.filter(p => (p.roundDone || 0) < completedRoundIdx && !p.finishedMatch);
-        if (pending.length > 0 && !mpSync.useCloud) {
-          pending.forEach(p => { p.roundDone = completedRoundIdx; });
-          saveRooms(true, cur.code);
-          checkRoundBarrier(cur);
-        }
-      }, 45000);
-    }
-
     function finishMatch() {
       clearInterval(timerRef); footballAudio.setDucking(false);
       const total = turnResults.reduce((s, r) => s + r.pts, 0);
-      if (isMultiplayerMatch && activeRoomCode && roomsStore[activeRoomCode]) {
-        const room = roomsStore[activeRoomCode];
-        const me = getMyPlayer(room);
-        if (me) {
-          me.score = Math.max(me.score || 0, total);
-          me.roundDone = 4;
-          me.finishedMatch = true;
-        }
-        room.players.forEach(p => {
-          if (p.clientId && p.clientId.startsWith('bot_')) {
-            p.roundDone = 4;
-            p.finishedMatch = true;
-          }
-        });
-        saveRooms(true, activeRoomCode);
-        waitingForFinalStandings = true;
-        checkFinalBarrier(room);
-
-        clearTimeout(waitFallbackTimerRef);
-        waitFallbackTimerRef = setTimeout(() => {
-          const cur = roomsStore[activeRoomCode];
-          if (!cur || !waitingForFinalStandings) return;
-          waitingForFinalStandings = false;
-          cur.status = 'finished';
-          saveRooms(true, cur.code);
-          showMultiplayerGoalAndStandings(cur);
-        }, 45000);
-        return;
-      }
-
       const rec = dailyHistory[activeCycleKey] || { date: activeCycleKey, score: 0, modes: {} };
       rec.modes[activeModeId] = { score: total, diffId: activeDiffId, results: turnResults.map(r => ({ kicker: r.q.kicker, matched: r.matched, pts: r.pts, note: r.note })) };
       rec.score = Object.values(rec.modes).reduce((s, m) => s + m.score, 0);
@@ -1747,10 +1630,8 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
       try { localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(dailyHistory)); } catch (e) {}
       showSoloSummary(activeModeId, rec.modes[activeModeId]);
     }
-
     function showSoloSummary(modeId, modeRecord) {
-      hideAllViews();
-      document.getElementById('view-summary').classList.remove('hidden');
+      hideAllViews(); document.getElementById('view-summary').classList.remove('hidden');
       document.getElementById('summary-kicker').textContent = `Cromo pegado · ${DIFFICULTIES[modeRecord.diffId || 'media'].label}`;
       document.getElementById('summary-title').textContent = MODES[modeId].name;
       document.getElementById('summary-score').textContent = modeRecord.score;
@@ -1761,43 +1642,14 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
       }).join('');
     }
 
-    function showMultiplayerGoalAndStandings(room) {
-      if (goalShownForMatch && !document.getElementById('mp-final-panel').classList.contains('hidden')) return;
-      goalShownForMatch = true;
-      mpMatchStartedLocally = false;
-      const latestRoom = (activeRoomCode && roomsStore[activeRoomCode]) ? roomsStore[activeRoomCode] : room;
-      const sorted = [...latestRoom.players].sort((a, b) => (b.score || 0) - (a.score || 0));
-      const winner = sorted[0] || { name: 'Campeón', teamId: selectedTeam.id, score: 0 };
-      const winTeam = ALL_TEAMS_FOR_PICK.find(t => t.id === winner.teamId) || DEFAULT_THEME_TEAM;
-      hideAllViews();
-      document.getElementById('page-multijugador').classList.remove('hidden');
-      showMpPanel('mp-goal-panel');
-      document.getElementById('mp-goal-title').textContent = `¡GOLAZO DE ${winner.name.toUpperCase()} POR LA ESCUADRA!`;
-      const jersey = document.getElementById('mp-goal-jersey');
-      jersey.style.background = winTeam.primary; jersey.style.color = bestContrastInk(winTeam.primary); jersey.textContent = '#10';
-      document.getElementById('mp-goal-scorer-name').textContent = `${winner.name} · ${winner.score || 0} pts`;
-      const renderStandings = () => {
-        showMpPanel('mp-final-panel');
-        document.getElementById('mp-standings-list').innerHTML = sorted.map((p, i) => {
-          const t = ALL_TEAMS_FOR_PICK.find(x => x.id === p.teamId) || DEFAULT_THEME_TEAM;
-          const ink = bestContrastInk(t.primary);
-          return `<div class="p-4 border-2 flex items-center justify-between gap-3" style="background:${t.primary};color:${ink};border-color:${t.secondary};"><div class="flex items-center gap-3"><span class="font-display text-2xl font-black">${i === 0 ? '👑' : `#${i + 1}`}</span><div><strong class="font-display text-base uppercase block leading-tight">${p.name}</strong><span class="text-xs opacity-85">${t.name}</span></div></div><span class="font-display text-2xl font-black tabular-nums">${p.score || 0} pts</span></div>`;
-        }).join('');
-      };
-      clearTimeout(goalTimeoutRef); goalTimeoutRef = setTimeout(renderStandings, 3400);
-      document.getElementById('btn-mp-skip-goal').onclick = () => { clearTimeout(goalTimeoutRef); renderStandings(); };
-    }
-
+    // Eventos
     document.querySelectorAll('.album-tab').forEach(btn => btn.addEventListener('click', () => setActiveTab(btn.dataset.tab)));
+    document.getElementById('mp-tab-classic').addEventListener('click', () => { mpModeTab = 'classic'; activeRoomCode = null; populateTeamSelects(); renderMpLobby(); });
+    document.getElementById('mp-tab-hot').addEventListener('click', () => { mpModeTab = 'hot'; activeRoomCode = null; populateTeamSelects(); renderMpLobby(); });
     document.getElementById('btn-curtain-back').addEventListener('click', () => setActiveTab('portada'));
     document.getElementById('btn-curtain-start').addEventListener('click', startSoloMatch);
     document.getElementById('btn-summary-home').addEventListener('click', () => setActiveTab('portada'));
-    document.getElementById('btn-abort-match').addEventListener('click', () => { clearInterval(timerRef); setActiveTab(isMultiplayerMatch ? 'multijugador' : 'portada'); });
-    document.getElementById('btn-mp-wait-abort').addEventListener('click', () => {
-      waitingForRoundIdx = null; waitingForFinalStandings = false;
-      setActiveTab('multijugador');
-    });
-
+    document.getElementById('btn-abort-match').addEventListener('click', () => { clearInterval(timerRef); setActiveTab('portada'); });
     document.getElementById('answer-form').addEventListener('submit', e => {
       e.preventDefault(); if (turnAnswered) return;
       const q = currentQuestions[qIndex], match = findMatch(document.getElementById('answer-input').value, q.answers).exact;
@@ -1805,17 +1657,8 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
       document.getElementById('validation-error').classList.add('hidden'); resolveTurn(match, false);
     });
     document.getElementById('btn-skip').addEventListener('click', () => resolveTurn(null, false));
-
     document.getElementById('btn-next').addEventListener('click', () => {
-      if (qIndex + 1 < currentQuestions.length) {
-        if (isMultiplayerMatch && ((qIndex + 1) % QUESTIONS_PER_ROUND === 0)) {
-          enterRoundWaitBarrier((qIndex + 1) / QUESTIONS_PER_ROUND);
-          return;
-        }
-        qIndex++;
-        if (isMultiplayerMatch) showMpCurtainForCurrentQuestion(turnResults[turnResults.length - 1].pts);
-        else renderQuestion();
-      } else finishMatch();
+      if (qIndex + 1 < currentQuestions.length) { qIndex++; renderQuestion(); } else finishMatch();
     });
 
     document.getElementById('btn-mp-open-create').addEventListener('click', () => { populateTeamSelects(); showMpPanel('mp-create-panel'); });
@@ -1826,11 +1669,16 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
 
     document.getElementById('btn-mp-create-confirm').addEventListener('click', () => {
       pruneExpiredRooms();
+      const isHot = mpModeTab === 'hot';
       const name = (document.getElementById('mp-room-name').value || '').trim() || `Sala de ${getCurrentPlayerName()}`;
       const password = document.getElementById('mp-room-pass').value || '';
-      const teamId = document.getElementById('mp-room-team').value || selectedTeam.id;
+      const teamId = document.getElementById('mp-room-team').value || (isHot ? LALIGA_26_27_TEAMS[0].id : selectedTeam.id);
       let code = ''; do { code = String(Math.floor(10000 + Math.random() * 90000)); } while (roomsStore[code]);
-      const room = { code, name, password, hostId: CLIENT_ID, status: 'lobby', createdAt: Date.now(), expiresAt: Date.now() + 5 * 60 * 1000, countdownStartedAt: null, players: [{ clientId: CLIENT_ID, name: getCurrentPlayerName(), teamId, ready: false, score: 0, roundDone: 0, finishedMatch: false }] };
+      const room = {
+        code, name, password, mode: isHot ? 'hot_potato' : 'classic',
+        hostId: CLIENT_ID, status: 'lobby', createdAt: Date.now(), expiresAt: Date.now() + 5 * 60 * 1000, countdownStartedAt: null,
+        players: [{ clientId: CLIENT_ID, name: getCurrentPlayerName(), teamId, ready: false, score: 0, lives: 3, roundDone: 0, finishedMatch: false }]
+      };
       roomsStore[code] = room; saveRooms(true, code); activeRoomCode = code; renderMpLobby();
     });
 
@@ -1847,19 +1695,22 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
       let existing = room.players.find(p => p.clientId === CLIENT_ID);
       if (!existing) {
         if (room.players.length >= MAX_MP_PLAYERS) { errEl.textContent = 'La sala ya está llena (máximo 5 jugadores).'; errEl.classList.remove('hidden'); return; }
-        room.players.push({ clientId: CLIENT_ID, name: getCurrentPlayerName(), teamId, ready: false, score: 0, roundDone: 0, finishedMatch: false });
+        if (room.mode === 'hot_potato' && room.players.some(p => p.teamId === teamId)) {
+          errEl.textContent = 'Ese equipo ya está elegido en esta sala de Pelota caliente.'; errEl.classList.remove('hidden'); return;
+        }
+        room.players.push({ clientId: CLIENT_ID, name: getCurrentPlayerName(), teamId, ready: false, score: 0, lives: 3, roundDone: 0, finishedMatch: false });
       } else existing.teamId = teamId;
       errEl.classList.add('hidden'); saveRooms(true, code); activeRoomCode = code; renderMpLobby();
     });
 
     document.getElementById('btn-mp-copy-link').addEventListener('click', () => {
-      const inp = document.getElementById('mp-lobby-link'); inp.select();
-      navigator.clipboard?.writeText(inp.value).catch(() => {});
+      const inp = document.getElementById('mp-lobby-link'); inp.select(); navigator.clipboard?.writeText(inp.value).catch(() => {});
     });
     document.getElementById('btn-mp-add-friend').addEventListener('click', () => {
       const room = roomsStore[activeRoomCode]; if (!room || room.players.length >= MAX_MP_PLAYERS) return;
-      const t = LALIGA_26_27_TEAMS[room.players.length % LALIGA_26_27_TEAMS.length];
-      room.players.push({ clientId: 'bot_' + Math.random().toString(36).slice(2, 7), name: `Colega_${room.players.length + 1}`, teamId: t.id, ready: true, score: 0, roundDone: 0, finishedMatch: false });
+      const usedTeams = new Set(room.players.map(p => p.teamId));
+      const freeTeam = (room.mode === 'hot_potato' ? LALIGA_26_27_TEAMS.find(t => !usedTeams.has(t.id)) : null) || LALIGA_26_27_TEAMS[room.players.length % LALIGA_26_27_TEAMS.length];
+      room.players.push({ clientId: 'bot_' + Math.random().toString(36).slice(2, 7), name: `Colega_${room.players.length + 1}`, teamId: freeTeam.id, ready: true, score: 0, lives: 3, roundDone: 0, finishedMatch: false });
       saveRooms(true, room.code); renderMpLobby();
     });
     document.getElementById('btn-mp-ready').addEventListener('click', () => {
@@ -1872,7 +1723,9 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
     document.getElementById('btn-mp-start-match').addEventListener('click', () => {
       const room = roomsStore[activeRoomCode]; if (!room) return;
       if (room.players.length < 2 || !room.players.every(p => p.ready)) return;
-      room.status = 'started'; saveRooms(true, room.code); startMultiplayerMatch(room.code);
+      room.status = 'started'; saveRooms(true, room.code);
+      if (room.mode === 'hot_potato') startHotPotatoMatch(room.code);
+      else startMultiplayerMatch(room.code);
     });
     document.getElementById('btn-mp-leave-room').addEventListener('click', () => {
       const room = roomsStore[activeRoomCode];
@@ -1886,14 +1739,12 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
       activeRoomCode = null; mpMatchStartedLocally = false; showMpPanel('mp-menu');
     });
 
-    document.getElementById('btn-google-signin').addEventListener('click', () => {
-      openUsernameModal({ email: '', name: getCurrentPlayerName() === 'Jugador' ? '' : getCurrentPlayerName() });
-    });
+    // Modales y ajustes
+    document.getElementById('btn-google-signin').addEventListener('click', () => openUsernameModal({ email: '', name: getCurrentPlayerName() === 'Jugador' ? '' : getCurrentPlayerName() }));
     document.getElementById('btn-cancel-username').addEventListener('click', () => { pendingGoogleProfile = null; document.getElementById('modal-username').classList.add('hidden'); });
     document.getElementById('btn-save-username').addEventListener('click', () => {
       const username = (document.getElementById('input-custom-username').value || '').trim() || 'Jugador';
-      saveGoogleUser({ email: (pendingGoogleProfile && pendingGoogleProfile.email) || '', name: username, username });
-      pendingGoogleProfile = null; document.getElementById('modal-username').classList.add('hidden');
+      saveGoogleUser({ email: '', name: username, username }); pendingGoogleProfile = null; document.getElementById('modal-username').classList.add('hidden');
     });
     document.getElementById('btn-google-signout').addEventListener('click', () => saveGoogleUser(null));
     document.getElementById('btn-reset-default-theme').addEventListener('click', () => { applyTeamTheme(DEFAULT_THEME_TEAM); renderTeamsGrid(); });
@@ -1919,33 +1770,11 @@ const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [
     document.getElementById('btn-close-rules').addEventListener('click', () => document.getElementById('modal-rules').classList.add('hidden'));
     document.getElementById('btn-ok-rules').addEventListener('click', () => document.getElementById('modal-rules').classList.add('hidden'));
 
-    (function hydrateRoomFromUrl() {
-      const params = new URLSearchParams(window.location.search);
-      const code = (params.get('room') || '').replace(/\D/g, '').slice(0, 5);
-      const payload = decodeRoomPayload(params.get('roomData') || '');
-      if (payload && payload.code && payload.expiresAt > Date.now()) {
-        roomsStore[payload.code] = { ...payload, status: payload.status || 'lobby', createdAt: payload.createdAt || Date.now(), countdownStartedAt: null };
-        saveRooms(false);
-      }
-      if (code && roomsStore[code] && roomsStore[code].expiresAt > Date.now()) {
-        activeRoomCode = code;
-        document.querySelectorAll('.album-tab').forEach(btn => btn.classList.toggle('is-active', btn.dataset.tab === 'multijugador'));
-        hideAllViews(); document.getElementById('page-multijugador').classList.remove('hidden');
-        populateTeamSelects(); renderMpLobby();
-      }
-    })();
-
     applyTeamTheme(selectedTeam); saveSettings(); renderGoogleUI();
     function updateClocks() {
       const now = new Date();
       document.getElementById('header-date').textContent = now.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       document.getElementById('reset-countdown-clock').textContent = formatDurationHMS(getNextSixAm(now) - now);
-      const newCycle = getCycleKey(now);
-      if (newCycle !== activeCycleKey) {
-        activeCycleKey = newCycle;
-        if (!dailyHistory[activeCycleKey]) dailyHistory[activeCycleKey] = { date: activeCycleKey, score: 0, modes: {} };
-        renderPortada();
-      }
       if (activeRoomCode && roomsStore[activeRoomCode]) {
         const expEl = document.getElementById('mp-lobby-expiry');
         if (expEl) expEl.textContent = formatMMSS(roomsStore[activeRoomCode].expiresAt - Date.now());
