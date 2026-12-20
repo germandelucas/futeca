@@ -1,131 +1,45 @@
 {
-  "cycleKey": "2026-12-19",
+  "cycleKey": "2026-12-20",
   "modes": {
     "cielo": [
       {
         "id": "cielo_1",
-        "kicker": "CIELO-01",
-        "prompt": "Nombra un jugador que haya anotado un hat-trick en la Copa Mundial de la FIFA",
+        "kicker": "ASC-01",
+        "prompt": "Nombra un equipo que haya sido campeón de la Primeira Liga de Portugal",
         "answers": [
           {
-            "c": "Cristiano Ronaldo",
+            "c": "Benfica",
             "a": [
-              "cristiano ronaldo",
-              "cristiano",
-              "cr7"
+              "benfica",
+              "sl benfica"
             ],
-            "pop_pct": 85.5,
-            "note": "Lo hizo ante España en Rusia 2018.",
+            "pop_pct": 50,
+            "note": "El club con más títulos.",
             "pts": 100,
             "tier": "perfect",
             "tierLabel": "Hay que cerrar el estadio"
           },
           {
-            "c": "Harry Kane",
+            "c": "Porto",
             "a": [
-              "harry kane",
-              "kane"
+              "porto",
+              "fc porto"
             ],
-            "pop_pct": 78.2,
-            "note": "Anotó ante Panamá en Rusia 2018.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          },
-          {
-            "c": "Kylian Mbappé",
-            "a": [
-              "kylian mbappe",
-              "mbappe",
-              "mbeppe"
-            ],
-            "pop_pct": 70.1,
-            "note": "Lo logró en la final de Qatar 2022 contra Argentina.",
+            "pop_pct": 35,
+            "note": "Gigante luso.",
             "pts": 80,
             "tier": "excellent",
             "tierLabel": "Pura crema"
           },
           {
-            "c": "Gabriel Batistuta",
+            "c": "Sporting CP",
             "a": [
-              "gabriel batistuta",
-              "batistuta",
-              "batigol"
+              "sporting cp",
+              "sporting",
+              "sporting de portugal"
             ],
-            "pop_pct": 62.4,
-            "note": "Único jugador con dos hat-tricks en mundiales distintos.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Geoff Hurst",
-            "a": [
-              "geoff hurst",
-              "hurst"
-            ],
-            "pop_pct": 55,
-            "note": "Famoso por su triplete en la final de 1966 para Inglaterra.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Gerd Müller",
-            "a": [
-              "gerd muller",
-              "muller"
-            ],
-            "pop_pct": 48.3,
-            "note": "Anotó dos hat-tricks en el Mundial de 1970.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Pelé",
-            "a": [
-              "pele"
-            ],
-            "pop_pct": 42,
-            "note": "Lo hizo ante Francia en las semifinales de 1958.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Gonzalo Higuaín",
-            "a": [
-              "gonzalo higuain",
-              "higuain",
-              "pipita higuain"
-            ],
-            "pop_pct": 35.8,
-            "note": "Anotó tres goles contra Corea del Sur en 2010.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Shaqiri",
-            "a": [
-              "shaqiri",
-              "xherdan shaqiri"
-            ],
-            "pop_pct": 29.5,
-            "note": "Triplete con Suiza ante Honduras en Brasil 2014.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Salern",
-            "a": [
-              "salern",
-              "oleg salenko"
-            ],
-            "pop_pct": 22.1,
-            "note": "Anotó 5 goles en un solo partido en 1994.",
+            "pop_pct": 15,
+            "note": "Otro grande de Lisboa.",
             "pts": 30,
             "tier": "regular",
             "tierLabel": "Toca y vete cacahuete"
@@ -134,375 +48,129 @@
       },
       {
         "id": "cielo_2",
-        "kicker": "CIELO-02",
-        "prompt": "Nombra un estadio que haya sido sede de una final de la Copa Mundial de la FIFA",
+        "kicker": "ASC-02",
+        "prompt": "Nombra un estadio que haya sido sede de una final de la Copa América",
         "answers": [
           {
-            "c": "Maracaná",
+            "c": "Estadio Maracaná",
             "a": [
-              "maracana",
-              "estadio maracana"
+              "estadio maracana",
+              "maracana"
             ],
-            "pop_pct": 89.2,
-            "note": "Sede de las finales de 1950 y 2014 en Río de Janeiro.",
+            "pop_pct": 40,
+            "note": "Templo brasileño.",
             "pts": 100,
             "tier": "perfect",
             "tierLabel": "Hay que cerrar el estadio"
           },
           {
-            "c": "Wembley",
+            "c": "Estadio Monumental de Núñez",
             "a": [
-              "wembley",
-              "estadio de wembley",
-              "wembley stadium"
+              "estadio monumental de nunez",
+              "monumental",
+              "river plate"
             ],
-            "pop_pct": 84.6,
-            "note": "El estadio tradicional de Londres, sede de la final de 1966.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          },
-          {
-            "c": "Estadio Azteca",
-            "a": [
-              "estadio azteca",
-              "azteca",
-              "el azteca"
-            ],
-            "pop_pct": 80.1,
-            "note": "Sede histórica de las finales de 1970 y 1986.",
+            "pop_pct": 30,
+            "note": "Sede clásica en Argentina.",
             "pts": 80,
             "tier": "excellent",
             "tierLabel": "Pura crema"
           },
           {
-            "c": "Lusail",
+            "c": "Hard Rock Stadium",
             "a": [
-              "lusail",
-              "estadio lusail",
-              "lusail stadium"
+              "hard rock stadium",
+              "hard rock",
+              "miami"
             ],
-            "pop_pct": 75.3,
-            "note": "Escenario de la final de Qatar 2022.",
+            "pop_pct": 30,
+            "note": "Sede reciente.",
             "pts": 80,
             "tier": "excellent",
             "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Stade de France",
-            "a": [
-              "stade de france",
-              "stade de france saint denis"
-            ],
-            "pop_pct": 68.4,
-            "note": "Sede de la final del Mundial de Francia 1998.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Olympiastadion Berlín",
-            "a": [
-              "olympiastadion berlin",
-              "olympiastadion",
-              "estadio olimpico de berlin"
-            ],
-            "pop_pct": 61.2,
-            "note": "Sede de la final de Alemania 2006.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Estadio Olímpico de Roma",
-            "a": [
-              "estadio olimpico de roma",
-              "olimpico de roma",
-              "stadio olimpico"
-            ],
-            "pop_pct": 54.7,
-            "note": "Sede de la final del Mundial de Italia 1990.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Santiago Bernabéu",
-            "a": [
-              "santiago bernabeu",
-              "estadio santiago bernabeu",
-              "bernabeu"
-            ],
-            "pop_pct": 49,
-            "note": "Sede de la final de España 1982.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Nissan Stadium",
-            "a": [
-              "nissan stadium",
-              "estadio internacional de yokohama",
-              "yokohama stadium"
-            ],
-            "pop_pct": 39.5,
-            "note": "Sede de la final de Corea-Japón 2002.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Soccer City",
-            "a": [
-              "soccer city",
-              "fnb stadium",
-              "estadio soccer city"
-            ],
-            "pop_pct": 33.1,
-            "note": "Sede de la final de Sudáfrica 2010.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
           }
         ]
       },
       {
         "id": "cielo_3",
-        "kicker": "CIELO-03",
-        "prompt": "Nombra un equipo que haya participado en la Copa Mundial de Clubes de la FIFA",
+        "kicker": "ASC-03",
+        "prompt": "Nombra un ganador del premio Puskás de la FIFA",
         "answers": [
           {
-            "c": "Real Madrid",
+            "c": "Cristiano Ronaldo",
             "a": [
-              "real madrid",
-              "real madrid cf"
+              "cristiano ronaldo",
+              "cr7"
             ],
-            "pop_pct": 95,
-            "note": "El club con más títulos en la historia del torneo.",
+            "pop_pct": 45,
+            "note": "Primer ganador histórico.",
             "pts": 100,
             "tier": "perfect",
             "tierLabel": "Hay que cerrar el estadio"
           },
           {
-            "c": "Barcelona",
+            "c": "Mohamed Salah",
             "a": [
-              "barcelona",
-              "fc barcelona",
-              "barca"
+              "mohamed salah",
+              "salah"
             ],
-            "pop_pct": 88.4,
-            "note": "Multi campeón de este certamen global.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          },
-          {
-            "c": "Boca Juniors",
-            "a": [
-              "boca juniors",
-              "ca boca juniors",
-              "boca"
-            ],
-            "pop_pct": 79.1,
-            "note": "Representante histórico de Conmebol en el torneo.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "River Plate",
-            "a": [
-              "river plate",
-              "ca river plate",
-              "river"
-            ],
-            "pop_pct": 72.3,
-            "note": "Subcampeón y habitual participante sudamericano.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Bayern Múnich",
-            "a": [
-              "bayern munich",
-              "fc bayern"
-            ],
-            "pop_pct": 67.5,
-            "note": "Ganador en sus respectivas apariciones.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Flamengo",
-            "a": [
-              "flamengo",
-              "cr flamengo"
-            ],
-            "pop_pct": 58.2,
-            "note": "Potencia brasileña participante recurrente.",
+            "pop_pct": 30,
+            "note": "Ganador con el Liverpool.",
             "pts": 60,
             "tier": "good",
             "tierLabel": "Messirve"
           },
           {
-            "c": "Corinthians",
+            "c": "Son Heung-min",
             "a": [
-              "corinthians",
-              "sc corinthians"
+              "son heung min",
+              "son"
             ],
-            "pop_pct": 52,
-            "note": "Primer campeón bajo el formato FIFA y ganador en 2012.",
+            "pop_pct": 25,
+            "note": "Golazo de costa a costa.",
             "pts": 60,
             "tier": "good",
             "tierLabel": "Messirve"
-          },
-          {
-            "c": "Al Ahly",
-            "a": [
-              "al ahly",
-              "al ahly sc"
-            ],
-            "pop_pct": 45.6,
-            "note": "El club africano con más presencias en el torneo.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Monterrey",
-            "a": [
-              "monterrey",
-              "cf monterrey",
-              "rayados"
-            ],
-            "pop_pct": 38.9,
-            "note": "Constante representante de la Concacaf.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Auckland City",
-            "a": [
-              "auckland city",
-              "auckland city fc"
-            ],
-            "pop_pct": 30.2,
-            "note": "El equipo de Oceanía con más participaciones.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
           }
         ]
       },
       {
         "id": "cielo_4",
-        "kicker": "CIELO-04",
-        "prompt": "Nombra una selección nacional que haya ganado la Copa América",
+        "kicker": "ASC-04",
+        "prompt": "Nombra un país sudamericano que haya alcanzado una final de Copa del Mundo",
         "answers": [
+          {
+            "c": "Brasil",
+            "a": [
+              "brasil",
+              "brazil"
+            ],
+            "pop_pct": 50,
+            "note": "Pentacampeón mundial.",
+            "pts": 100,
+            "tier": "perfect",
+            "tierLabel": "Hay que cerrar el estadio"
+          },
           {
             "c": "Argentina",
             "a": [
               "argentina",
-              "seleccion argentina",
               "albiceleste"
             ],
-            "pop_pct": 92.1,
-            "note": "Máximo o co-máximo ganador histórico del torneo.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
+            "pop_pct": 35,
+            "note": "Potencia histórica.",
+            "pts": 80,
+            "tier": "excellent",
+            "tierLabel": "Pura crema"
           },
           {
             "c": "Uruguay",
             "a": [
               "uruguay",
-              "seleccion uruguaya",
-              "celeste"
+              "la celeste"
             ],
-            "pop_pct": 87.5,
-            "note": "Histórico gigante sudamericano con múltiples títulos.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          },
-          {
-            "c": "Brasil",
-            "a": [
-              "brasil",
-              "seleccion brasilera",
-              "canarinha"
-            ],
-            "pop_pct": 82,
-            "note": "Pentacampeón mundial y múltiple monarca continental.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Chile",
-            "a": [
-              "chile",
-              "seleccion chilena",
-              "la roja"
-            ],
-            "pop_pct": 68.3,
-            "note": "Bicamisector en las ediciones Bicentenario (2015 y 2016).",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Paraguay",
-            "a": [
-              "paraguay",
-              "seleccion paraguaya",
-              "albirroja"
-            ],
-            "pop_pct": 55.4,
-            "note": "Campeón en 1953 y 1979.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Perú",
-            "a": [
-              "peru",
-              "seleccion peruana",
-              "blanquirroja"
-            ],
-            "pop_pct": 48.9,
-            "note": "Ganador en 1939 y 1975.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Colombia",
-            "a": [
-              "colombia",
-              "seleccion colombiana",
-              "cafeteros"
-            ],
-            "pop_pct": 42.1,
-            "note": "Campeón invicto en la edición de 2001.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Bolivia",
-            "a": [
-              "bolivia",
-              "seleccion boliviana",
-              "la verde"
-            ],
-            "pop_pct": 31,
-            "note": "Sorpresivo campeón en el torneo que organizó en 1963.",
+            "pop_pct": 15,
+            "note": "Primer campeón.",
             "pts": 30,
             "tier": "regular",
             "tierLabel": "Toca y vete cacahuete"
@@ -511,129 +179,42 @@
       },
       {
         "id": "cielo_5",
-        "kicker": "CIELO-05",
-        "prompt": "Nombra un director técnico que haya ganado la Copa Libertadores",
+        "kicker": "ASC-05",
+        "prompt": "Nombra un club que haya ganado la Eredivisie de Países Bajos",
         "answers": [
           {
-            "c": "Carlos Bianchi",
+            "c": "Ajax",
             "a": [
-              "carlos bianchi",
-              "el virrey bianchi",
-              "bianchi"
+              "ajax",
+              "ajax amsterdam",
+              "afc ajax"
             ],
-            "pop_pct": 88,
-            "note": "Histórico multicampeón con Vélez Sarsfield y Boca Juniors.",
+            "pop_pct": 50,
+            "note": "El más laureado.",
             "pts": 100,
             "tier": "perfect",
             "tierLabel": "Hay que cerrar el estadio"
           },
           {
-            "c": "Marcelo Gallardo",
+            "c": "PSV Eindhoven",
             "a": [
-              "marcelo gallardo",
-              "muneco gallardo",
-              "gallardo"
+              "psv eindhoven",
+              "psv"
             ],
-            "pop_pct": 81.5,
-            "note": "Ganador con River Plate en 2015 y 2018.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          },
-          {
-            "c": "Abel Ferreira",
-            "a": [
-              "abel ferreira",
-              "abel ferreira tecnico"
-            ],
-            "pop_pct": 74.2,
-            "note": "Bicampeón consecutivo con Palmeiras.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Luiz Felipe Scolari",
-            "a": [
-              "luiz felipe scolari",
-              "felipao scolari",
-              "scolari"
-            ],
-            "pop_pct": 66.8,
-            "note": "Campeón con Grêmio y Palmeiras.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Jorge Jesus",
-            "a": [
-              "jorge jesus",
-              "mister jorge jesus"
-            ],
-            "pop_pct": 59.4,
-            "note": "Campeón inolvidable con Flamengo en 2019.",
+            "pop_pct": 30,
+            "note": "Gigante de Eindhoven.",
             "pts": 60,
             "tier": "good",
             "tierLabel": "Messirve"
           },
           {
-            "c": "Renato Portaluppi",
+            "c": "Feyenoord",
             "a": [
-              "renato portaluppi",
-              "renato gaucho"
+              "feyenoord",
+              "feyenoord rotterdam"
             ],
-            "pop_pct": 52.1,
-            "note": "Campeón como jugador y técnico con Grêmio.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Tite",
-            "a": [
-              "tite",
-              "adenor leonardo bacchi"
-            ],
-            "pop_pct": 45,
-            "note": "Ganador con Corinthians en 2012.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Alejandro Sabella",
-            "a": [
-              "alejandro sabella",
-              "pachorra sabella",
-              "sabella"
-            ],
-            "pop_pct": 39.3,
-            "note": "Campeón con Estudiantes de La Plata en 2009.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Juan Carlos Lorenzo",
-            "a": [
-              "juan carlos lorenzo",
-              "toto lorenzo"
-            ],
-            "pop_pct": 31.2,
-            "note": "Histórico estratega de Boca Juniors.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Osvaldo Zubeldía",
-            "a": [
-              "osvaldo zubeldia",
-              "zubeldia"
-            ],
-            "pop_pct": 26.5,
-            "note": "Tri Franja con Estudiantes de La Plata.",
+            "pop_pct": 20,
+            "note": "Orgullo de Róterdam.",
             "pts": 30,
             "tier": "regular",
             "tierLabel": "Toca y vete cacahuete"
@@ -642,397 +223,131 @@
       },
       {
         "id": "cielo_6",
-        "kicker": "CIELO-06",
-        "prompt": "Nombra una selección nacional que haya ganado la Copa Africana de Naciones",
+        "kicker": "ASC-06",
+        "prompt": "Nombra un director técnico que haya ganado la Copa Libertadores",
         "answers": [
           {
-            "c": "Egipto",
+            "c": "Marcelo Gallardo",
             "a": [
-              "egipto",
-              "seleccion egipcia",
-              "los faraones"
+              "marcelo gallardo",
+              "gallardo",
+              "muneco gallardo"
             ],
-            "pop_pct": 91,
-            "note": "El país más ganador en la historia de la competición.",
+            "pop_pct": 40,
+            "note": "Histórico con River.",
             "pts": 100,
             "tier": "perfect",
             "tierLabel": "Hay que cerrar el estadio"
           },
           {
-            "c": "Camerún",
+            "c": "Abel Ferreira",
             "a": [
-              "camerun",
-              "seleccion camerunesa",
-              "leones indomables"
+              "abel ferreira",
+              "abel"
             ],
-            "pop_pct": 85.3,
-            "note": "Múltiple campeón continental africano.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          },
-          {
-            "c": "Ghana",
-            "a": [
-              "ghana",
-              "seleccion ghanesa",
-              "estrellas negras"
-            ],
-            "pop_pct": 78.9,
-            "note": "Potencia histórica con varios títulos.",
+            "pop_pct": 35,
+            "note": "Bicampeón con Palmeiras.",
             "pts": 80,
             "tier": "excellent",
             "tierLabel": "Pura crema"
           },
           {
-            "c": "Nigeria",
+            "c": "Carlos Bianchi",
             "a": [
-              "nigeria",
-              "seleccion nigeriana",
-              "super aguilas"
+              "carlos bianchi",
+              "bianchi"
             ],
-            "pop_pct": 72.1,
-            "note": "Tradicional ganador del torneo africano.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Costa de Marfil",
-            "a": [
-              "costa de marfil",
-              "seleccion marfilena",
-              "los elefantes"
-            ],
-            "pop_pct": 65,
-            "note": "Campeones en múltiples ocasiones, incluyendo recientemente.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Argelia",
-            "a": [
-              "argelia",
-              "seleccion argelina",
-              "los zorros del desierto"
-            ],
-            "pop_pct": 58.4,
-            "note": "Campeones en 1990 y 2019.",
+            "pop_pct": 25,
+            "note": "Rey de Copas.",
             "pts": 60,
             "tier": "good",
             "tierLabel": "Messirve"
-          },
-          {
-            "c": "Senegal",
-            "a": [
-              "senegal",
-              "seleccion senegalesa",
-              "los leones de la teranga"
-            ],
-            "pop_pct": 51.2,
-            "note": "Campeones de la edición reciente.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Marruecos",
-            "a": [
-              "marruecos",
-              "seleccion marroqui",
-              "leones del atlas"
-            ],
-            "pop_pct": 43.8,
-            "note": "Campeón en la edición de 1976.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Túnez",
-            "a": [
-              "tunez",
-              "seleccion tunecina",
-              "las aguilas de cartago"
-            ],
-            "pop_pct": 36.5,
-            "note": "Ganadores en casa en la edición de 2004.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Zambia",
-            "a": [
-              "zambia",
-              "seleccion zambiana",
-              "chipolopolo"
-            ],
-            "pop_pct": 28.1,
-            "note": "Emotivo campeón en la edición 2012.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
           }
         ]
       },
       {
         "id": "cielo_7",
-        "kicker": "CIELO-07",
-        "prompt": "Nombra un club de la Major League Soccer (MLS)",
+        "kicker": "ASC-07",
+        "prompt": "Nombra una selección nacional que haya ganado la Copa Oro de la Concacaf",
         "answers": [
           {
-            "c": "Inter Miami",
+            "c": "México",
             "a": [
-              "inter miami",
-              "inter miami cf"
+              "mexico",
+              "tri"
             ],
-            "pop_pct": 94.5,
-            "note": "Popular club tras la llegada de figuras mundiales.",
+            "pop_pct": 55,
+            "note": "Máximo ganador.",
             "pts": 100,
             "tier": "perfect",
             "tierLabel": "Hay que cerrar el estadio"
           },
           {
-            "c": "LA Galaxy",
+            "c": "Estados Unidos",
             "a": [
-              "la galaxy",
-              "los angeles galaxy",
-              "galaxy"
+              "estados unidos",
+              "usa",
+              "eeuu"
             ],
-            "pop_pct": 89,
-            "note": "Uno de los equipos más laureados de la liga estadounidense.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          },
-          {
-            "c": "Los Angeles FC",
-            "a": [
-              "los angeles fc",
-              "lafc"
-            ],
-            "pop_pct": 81.2,
-            "note": "Protagonista moderno del derbi angelino.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "New York City FC",
-            "a": [
-              "new york city fc",
-              "nycfc",
-              "new york city"
-            ],
-            "pop_pct": 74,
-            "note": "Franquicia neoyorquina asociada al City Football Group.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Seattle Sounders",
-            "a": [
-              "seattle sounders",
-              "seattle sounders fc"
-            ],
-            "pop_pct": 67.8,
-            "note": "Histórico campeón de la MLS Cup y Concacaf.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Atlanta United",
-            "a": [
-              "atlanta united",
-              "atlanta united fc"
-            ],
-            "pop_pct": 60.1,
-            "note": "Conocido por sus masivas asistencias de público.",
+            "pop_pct": 35,
+            "note": "Potencia norteamericana.",
             "pts": 60,
             "tier": "good",
             "tierLabel": "Messirve"
           },
           {
-            "c": "New York Red Bulls",
+            "c": "Canadá",
             "a": [
-              "new york red bulls",
-              "ny red bulls",
-              "red bulls"
+              "canada"
             ],
-            "pop_pct": 53.4,
-            "note": "Histórico equipo de la conferencia este.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Toronto FC",
-            "a": [
-              "toronto fc",
-              "toronto"
-            ],
-            "pop_pct": 46.9,
-            "note": "Primer equipo canadiense en ganar la MLS Cup.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Columbus Crew",
-            "a": [
-              "columbus crew",
-              "columbus"
-            ],
-            "pop_pct": 39.2,
-            "note": "Fundador de la liga y múltiples veces campeón.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Portland Timbers",
-            "a": [
-              "portland timbers",
-              "timbers"
-            ],
-            "pop_pct": 32.5,
-            "note": "Famosos por su apasionada fanaticada y la motosierra.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
+            "pop_pct": 10,
+            "note": "Campeón histórico.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
           }
         ]
       }
     ],
     "abismo": [
       {
-        "id": "abismo_1",
-        "kicker": "ABISMO-01",
-        "prompt": "Nombra una selección nacional afiliada a la OFC (Oceanía)",
+        "id": "abis_1",
+        "kicker": "ABS-01",
+        "prompt": "Nombra un equipo que haya ganado la liga de Bélgica (Jupiler Pro League)",
         "answers": [
           {
-            "c": "Nueva Zelanda",
+            "c": "Brujas",
             "a": [
-              "nueva zelanda",
-              "all whites",
-              "seleccion neozelandesa"
+              "brujas",
+              "club brugge"
             ],
-            "pop_pct": 45,
-            "note": "La potencia dominante de Oceanía.",
+            "pop_pct": 40,
+            "note": "Dominador frecuente.",
             "pts": 10,
             "tier": "weak",
             "tierLabel": "Borra la cuenta"
           },
           {
-            "c": "Fiyi",
+            "c": "Anderlecht",
             "a": [
-              "fiyi",
-              "fiji",
-              "seleccion de fiyi"
+              "anderlecht",
+              "rsc anderlecht"
             ],
-            "pop_pct": 15.2,
-            "note": "Habitual animador del Pacífico.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
+            "pop_pct": 45,
+            "note": "El más ganador histórico.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
           },
           {
-            "c": "Nueva Caledonia",
+            "c": "Union Saint-Gilloise",
             "a": [
-              "nueva caledonia",
-              "seleccion de nueva caledonia"
+              "union saint gilloise",
+              "usg",
+              "union sg"
             ],
-            "pop_pct": 8.1,
-            "note": "Subcampeón insular histórico.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Tahití",
-            "a": [
-              "tahiti",
-              "seleccion de tahiti"
-            ],
-            "pop_pct": 6.5,
-            "note": "Famoso por su participación en Copa Confederaciones.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Islas Salomón",
-            "a": [
-              "islas salomon",
-              "solomon islands"
-            ],
-            "pop_pct": 4.2,
-            "note": "Selección melanesia competitiva.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Vanuatu",
-            "a": [
-              "vanuatu",
-              "seleccion de vanuatu"
-            ],
-            "pop_pct": 3,
-            "note": "Miembro activo de la OFC.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Papúa Nueva Guinea",
-            "a": [
-              "papua nueva guinea",
-              "png",
-              "papua new guinea"
-            ],
-            "pop_pct": 2.1,
-            "note": "Organizador y participante de torneos OFC.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Samoa",
-            "a": [
-              "samoa",
-              "seleccion de samoa"
-            ],
-            "pop_pct": 1.4,
-            "note": "Federación de fútbol de las islas polinesias.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Tonga",
-            "a": [
-              "tonga",
-              "seleccion de tonga"
-            ],
-            "pop_pct": 0.9,
-            "note": "Pequeña isla del Pacífico.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Islas Cook",
-            "a": [
-              "islas cook",
-              "cook islands"
-            ],
-            "pop_pct": 0.5,
-            "note": "Selección insular oceánica.",
+            "pop_pct": 15,
+            "note": "Sorpresa reciente.",
             "pts": 100,
             "tier": "perfect",
             "tierLabel": "Hay que cerrar el estadio"
@@ -1040,19 +355,149 @@
         ]
       },
       {
-        "id": "abismo_2",
-        "kicker": "ABISMO-02",
-        "prompt": "Nombra un club que haya ganado la Copa de Campeones de la Concacaf (formato clásico o Copa de Campeones)",
+        "id": "abis_2",
+        "kicker": "ABS-02",
+        "prompt": "Nombra un club que haya ganado la liga de Turquía (Süper Lig)",
+        "answers": [
+          {
+            "c": "Galatasaray",
+            "a": [
+              "galatasaray",
+              "galatasaray sk"
+            ],
+            "pop_pct": 40,
+            "note": "Gigante de Estambul.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
+          },
+          {
+            "c": "Fenerbahçe",
+            "a": [
+              "fenerbahce"
+            ],
+            "pop_pct": 35,
+            "note": "Clásico rival.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
+          },
+          {
+            "c": "Bursaspor",
+            "a": [
+              "bursaspor",
+              "bursa"
+            ],
+            "pop_pct": 25,
+            "note": "Campeón cenicienta.",
+            "pts": 100,
+            "tier": "perfect",
+            "tierLabel": "Hay que cerrar el estadio"
+          }
+        ]
+      },
+      {
+        "id": "abis_3",
+        "kicker": "ABS-03",
+        "prompt": "Nombra un ganador del premio Golden Boy",
+        "answers": [
+          {
+            "c": "Erling Haaland",
+            "a": [
+              "erling haaland",
+              "haaland"
+            ],
+            "pop_pct": 50,
+            "note": "Ganador noruego.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
+          },
+          {
+            "c": "Pedri",
+            "a": [
+              "pedri",
+              "pedro gonzalez"
+            ],
+            "pop_pct": 30,
+            "note": "Joya culé.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
+          },
+          {
+            "c": "Anderson",
+            "a": [
+              "anderson",
+              "anderson oliveira"
+            ],
+            "pop_pct": 20,
+            "note": "Ex Manchester United.",
+            "pts": 100,
+            "tier": "perfect",
+            "tierLabel": "Hay que cerrar el estadio"
+          }
+        ]
+      },
+      {
+        "id": "abis_4",
+        "kicker": "ABS-04",
+        "prompt": "Nombra un estadio donde se hayan jugado partidos de la Copa del Mundo 2014",
+        "answers": [
+          {
+            "c": "Estadio Maracaná",
+            "a": [
+              "estadio maracana",
+              "maracana"
+            ],
+            "pop_pct": 50,
+            "note": "Sede de la final.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
+          },
+          {
+            "c": "Arena Corinthians",
+            "a": [
+              "arena corinthians",
+              "itaquerao",
+              "corinthians arena"
+            ],
+            "pop_pct": 30,
+            "note": "Partido inaugural.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
+          },
+          {
+            "c": "Arena da Baixada",
+            "a": [
+              "arena da baixada",
+              "baixada",
+              "curitiba"
+            ],
+            "pop_pct": 20,
+            "note": "Sede en Curitiba.",
+            "pts": 100,
+            "tier": "perfect",
+            "tierLabel": "Hay que cerrar el estadio"
+          }
+        ]
+      },
+      {
+        "id": "abis_5",
+        "kicker": "ABS-05",
+        "prompt": "Nombra un equipo que haya ganado la Copa de Campeones de la Concacaf (Concachampions)",
         "answers": [
           {
             "c": "América",
             "a": [
               "america",
               "club america",
-              "las aguilas del america"
+              "aguilas"
             ],
-            "pop_pct": 40,
-            "note": "Máximo ganador de la Concachampions.",
+            "pop_pct": 50,
+            "note": "Máximo ganador.",
             "pts": 10,
             "tier": "weak",
             "tierLabel": "Borra la cuenta"
@@ -1061,113 +506,22 @@
             "c": "Cruz Azul",
             "a": [
               "cruz azul",
-              "cd cruz azul",
               "la maquina"
             ],
-            "pop_pct": 25.1,
-            "note": "Histórico dominador mexicano del torneo.",
+            "pop_pct": 30,
+            "note": "Histórico mexicano.",
             "pts": 10,
             "tier": "weak",
             "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "Pachuca",
-            "a": [
-              "pachuca",
-              "cf pachuca",
-              "tuzos"
-            ],
-            "pop_pct": 18.3,
-            "note": "Múltiple campeón regional y mundialista.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "Monterrey",
-            "a": [
-              "monterrey",
-              "rayados de monterrey"
-            ],
-            "pop_pct": 12,
-            "note": "Campeón en múltiples ediciones recientes.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Pumas UNAM",
-            "a": [
-              "pumas unam",
-              "pumas",
-              "universidad nacional"
-            ],
-            "pop_pct": 8.4,
-            "note": "Ganador histórico en la región.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Saprissa",
-            "a": [
-              "saprissa",
-              "deportivo saprissa",
-              "saprissa de costa rica"
-            ],
-            "pop_pct": 5.2,
-            "note": "El gigante centroamericano que supo ganar el título.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Olimpia",
-            "a": [
-              "olimpia",
-              "cd olimpia",
-              "olimpia de honduras"
-            ],
-            "pop_pct": 3.8,
-            "note": "Orgullo hondureño con títulos de Concacaf.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
           },
           {
             "c": "Alajuelense",
             "a": [
               "alajuelense",
-              "ld alajuelense",
               "liga deportiva alajuelense"
             ],
-            "pop_pct": 2.5,
-            "note": "Histórico club costarricense campeón.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Defence Force",
-            "a": [
-              "defence force",
-              "defence force fc"
-            ],
-            "pop_pct": 1.2,
-            "note": "Club de Trinidad y Tobago que conquistó la Concacaf.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Atlante",
-            "a": [
-              "atlante",
-              "cf atlante",
-              "potros de hierro"
-            ],
-            "pop_pct": 0.8,
-            "note": "Campeón de la Concacaf en el siglo XXI.",
+            "pop_pct": 20,
+            "note": "Orgullo tico.",
             "pts": 100,
             "tier": "perfect",
             "tierLabel": "Hay que cerrar el estadio"
@@ -1175,522 +529,9 @@
         ]
       },
       {
-        "id": "abismo_3",
-        "kicker": "ABISMO-03",
-        "prompt": "Nombra un club que haya sido campeón de la Primeira Liga de Portugal (fuera de los Tres Grandes: Benfica, Porto, Sporting)",
-        "answers": [
-          {
-            "c": "Belenenses",
-            "a": [
-              "belenenses",
-              "cf os belenenses",
-              "belenenses sad"
-            ],
-            "pop_pct": 35,
-            "note": "Uno de los pocos equipos en romper la hegemonía.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "Boavista",
-            "a": [
-              "boavista",
-              "boavista fc"
-            ],
-            "pop_pct": 28.5,
-            "note": "Campeón histórico en la temporada 2000-01.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "Sporting de Braga",
-            "a": [
-              "sporting de braga",
-              "sc braga",
-              "braga"
-            ],
-            "pop_pct": 15,
-            "note": "Subcampeón y animador constante (mención en palmarés alternativos o copa).",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Vitória de Guimarães",
-            "a": [
-              "vitoria de guimaraes",
-              "vitoria guimaraes"
-            ],
-            "pop_pct": 9.2,
-            "note": "Histórico animador del fútbol luso.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Marítimo",
-            "a": [
-              "maritimo",
-              "cs maritimo"
-            ],
-            "pop_pct": 5.1,
-            "note": "Clásico representante de Madeira.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Rio Ave",
-            "a": [
-              "rio ave",
-              "rio ave fc"
-            ],
-            "pop_pct": 3.2,
-            "note": "Tradicional club de Vila do Conde.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Paços de Ferreira",
-            "a": [
-              "pacos de ferreira"
-            ],
-            "pop_pct": 2.1,
-            "note": "Famoso por clasificaciones europeas históricas.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Famalicao",
-            "a": [
-              "famalicao",
-              "fc famalicao"
-            ],
-            "pop_pct": 1.1,
-            "note": "Club del norte de Portugal.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Gil Vicente",
-            "a": [
-              "gil vicente",
-              "gil vicente fc"
-            ],
-            "pop_pct": 0.6,
-            "note": "Representante de Barcelos.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Estoril",
-            "a": [
-              "estoril",
-              "gd estoril praia"
-            ],
-            "pop_pct": 0.3,
-            "note": "Club de la costa de Estoril.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          }
-        ]
-      },
-      {
-        "id": "abismo_4",
-        "kicker": "ABISMO-04",
-        "prompt": "Nombra un club que haya ganado la Eredivisie de Países Bajos (fuera de Ajax, Feyenoord y PSV)",
-        "answers": [
-          {
-            "c": "AZ Alkmaar",
-            "a": [
-              "az alkmaar",
-              "az",
-              "alkmaar"
-            ],
-            "pop_pct": 38,
-            "note": "Campeón de los Países Bajos en 1981 y 2009.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "FC Twente",
-            "a": [
-              "fc twente",
-              "twente"
-            ],
-            "pop_pct": 30.1,
-            "note": "Campeón de la Eredivisie en la temporada 2009-10.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "FC Utrecht",
-            "a": [
-              "fc utrecht",
-              "utrecht"
-            ],
-            "pop_pct": 14.5,
-            "note": "Tradicional animador de la primera división neerlandesa.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Vitesse",
-            "a": [
-              "vitesse",
-              "sbv vitesse",
-              "vitesse arnhem"
-            ],
-            "pop_pct": 8,
-            "note": "Histórico club de Arnhem.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "ADO Den Haag",
-            "a": [
-              "ado den haag",
-              "den haag"
-            ],
-            "pop_pct": 4.1,
-            "note": "Club tradicional de La Haya.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Heerenveen",
-            "a": [
-              "heerenveen",
-              "sc heerenveen"
-            ],
-            "pop_pct": 2.5,
-            "note": "Famoso por su estadio y afición norteña.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "NEC Nijmegen",
-            "a": [
-              "nec nijmegen",
-              "nec"
-            ],
-            "pop_pct": 1.2,
-            "note": "Club de Nimega.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Sparta Rotterdam",
-            "a": [
-              "sparta rotterdam",
-              "sparta"
-            ],
-            "pop_pct": 0.8,
-            "note": "El club profesional más antiguo de Róterdam.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Willem II",
-            "a": [
-              "willem ii",
-              "willem ii tilburg"
-            ],
-            "pop_pct": 0.5,
-            "note": "Antiguo campeón de liga en los inicios del fútbol neerlandés.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "PEC Zwolle",
-            "a": [
-              "pec zwolle",
-              "zwolle"
-            ],
-            "pop_pct": 0.3,
-            "note": "Ganador de la Copa KNVB.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          }
-        ]
-      },
-      {
-        "id": "abismo_5",
-        "kicker": "ABISMO-05",
-        "prompt": "Nombra un club que haya ganado la Copa de Campeones de la CAF (Champions League africana)",
-        "answers": [
-          {
-            "c": "Zamalek",
-            "a": [
-              "zamalek",
-              "zamalek sc"
-            ],
-            "pop_pct": 32,
-            "note": "Gigante cairota multicampeón de África.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "Raja Casablanca",
-            "a": [
-              "raja casablanca",
-              "raja ca"
-            ],
-            "pop_pct": 24.1,
-            "note": "Popular club marroquí con múltiples títulos continentales.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "ES Tunis",
-            "a": [
-              "es tunis",
-              "esperance de tunis",
-              "esperance sportive de tunis"
-            ],
-            "pop_pct": 18,
-            "note": "Potencia tunecina en la máxima competición.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Mazembe",
-            "a": [
-              "mazembe",
-              "tp mazembe"
-            ],
-            "pop_pct": 12.5,
-            "note": "Legendario club de la República Democrática del Congo.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Wydad Casablanca",
-            "a": [
-              "wydad casablanca",
-              "wydad ac"
-            ],
-            "pop_pct": 8,
-            "note": "Otro gigante de Casablanca con títulos coperos.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "JS Kabylie",
-            "a": [
-              "js kabylie",
-              "jeunesse sportive de kabylie"
-            ],
-            "pop_pct": 3.1,
-            "note": "Histórico dominador argelino en África.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Enyimba",
-            "a": [
-              "enyimba",
-              "enyimba international fc"
-            ],
-            "pop_pct": 1.5,
-            "note": "Orgullo nigeriano bicampeón de la CAF.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Orlando Pirates",
-            "a": [
-              "orlando pirates",
-              "orlando pirates fc"
-            ],
-            "pop_pct": 0.5,
-            "note": "Primer club sudafricano en ganar el título continental.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "AS Vita Club",
-            "a": [
-              "as vita club",
-              "as vita"
-            ],
-            "pop_pct": 0.2,
-            "note": "Tradicional equipo congoleño.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "ASEC Mimosas",
-            "a": [
-              "asec mimosas",
-              "asec"
-            ],
-            "pop_pct": 0.1,
-            "note": "Famosa cantera y campeón marfileño.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          }
-        ]
-      },
-      {
-        "id": "abismo_6",
-        "kicker": "ABISMO-06",
-        "prompt": "Nombra un club que haya ganado la Copa AFC (Asia)",
-        "answers": [
-          {
-            "c": "Al-Kuwait",
-            "a": [
-              "al kuwait",
-              "kuwait sc"
-            ],
-            "pop_pct": 35,
-            "note": "Uno de los máximos ganadores del torneo asiático de segundo orden.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "Al-Quwa Al-Jawiya",
-            "a": [
-              "al quwa al jawiya",
-              "air force club"
-            ],
-            "pop_pct": 25.2,
-            "note": "Histórico club iraquí tricampeón de la competición.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "Al-Ahed",
-            "a": [
-              "al ahed",
-              "ahed fc"
-            ],
-            "pop_pct": 16.1,
-            "note": "Representante del Líbano campeón de la Copa AFC.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "Al-Muharraq",
-            "a": [
-              "al muharraq",
-              "muharraq club"
-            ],
-            "pop_pct": 10,
-            "note": "Club bareiní con éxitos continentales.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "FC Nasaf",
-            "a": [
-              "fc nasaf",
-              "nasaf qarshi"
-            ],
-            "pop_pct": 6.4,
-            "note": "Equipo uzbeko campeón del torneo.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Johor Darul Ta'zim",
-            "a": [
-              "johor darul ta zim",
-              "jdt",
-              "johor darul takzim"
-            ],
-            "pop_pct": 4.1,
-            "note": "El dominador absoluto de Malasia y campeón AFC.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Al-Faisaly",
-            "a": [
-              "al faisaly",
-              "al faisaly sc jordania"
-            ],
-            "pop_pct": 2,
-            "note": "Histórico club jordano con títulos coperos.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Shabab Al-Ahli",
-            "a": [
-              "shabab al ahli",
-              "al ahli dubai"
-            ],
-            "pop_pct": 0.8,
-            "note": "Club emiratí protagonista en Asia.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Central Coast Mariners",
-            "a": [
-              "central coast mariners",
-              "cc mariners"
-            ],
-            "pop_pct": 0.3,
-            "note": "Representante australiano campeón.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Al-Jaish",
-            "a": [
-              "al jaish",
-              "al jaish sc siria"
-            ],
-            "pop_pct": 0.1,
-            "note": "Club sirio ganador del certamen.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          }
-        ]
-      },
-      {
-        "id": "abismo_7",
-        "kicker": "ABISMO-07",
-        "prompt": "Nombra un club que haya ganado la Copa de Escocia (Scottish Cup)",
+        "id": "abis_6",
+        "kicker": "ABS-06",
+        "prompt": "Nombra un club que haya ganado la liga de Escocia sin ser Celtic ni Rangers",
         "answers": [
           {
             "c": "Aberdeen",
@@ -1698,118 +539,75 @@
               "aberdeen",
               "aberdeen fc"
             ],
-            "pop_pct": 30,
-            "note": "Uno de los pocos equipos fuera de la 'Old Firm' en ganarla asiduamente.",
+            "pop_pct": 45,
+            "note": "Bajo el mando de Ferguson.",
             "pts": 10,
             "tier": "weak",
             "tierLabel": "Borra la cuenta"
           },
           {
-            "c": "Hibernian",
+            "c": "Hearts",
             "a": [
-              "hibernian",
-              "hibs",
-              "hibernian fc"
-            ],
-            "pop_pct": 22.1,
-            "note": "Histórico club de Edimburgo.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "Heart of Midlothian",
-            "a": [
-              "heart of midlothian",
               "hearts",
-              "heart of midlothian fc"
+              "heart of midlothian"
             ],
-            "pop_pct": 18,
-            "note": "Tradicional rival de los Hibs en Edimburgo.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
+            "pop_pct": 35,
+            "note": "Clásico de Edimburgo.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
           },
           {
             "c": "Dundee United",
             "a": [
               "dundee united",
-              "dundee united fc"
+              "dundee utd"
             ],
-            "pop_pct": 12.5,
-            "note": "Protagonista clásico del fútbol escocés.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
+            "pop_pct": 20,
+            "note": "Histórico escocés.",
+            "pts": 100,
+            "tier": "perfect",
+            "tierLabel": "Hay que cerrar el estadio"
+          }
+        ]
+      },
+      {
+        "id": "abis_7",
+        "kicker": "ABS-07",
+        "prompt": "Nombra un futbolista que haya sido máximo goleador en una edición de la Copa América",
+        "answers": [
+          {
+            "c": "Eduardo Vargas",
+            "a": [
+              "eduardo vargas",
+              "vargas"
+            ],
+            "pop_pct": 40,
+            "note": "Goleador chileno.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
           },
           {
-            "c": "St Johnstone",
+            "c": "Paolo Guerrero",
             "a": [
-              "st johnstone",
-              "st johnstone fc"
+              "paolo guerrero",
+              "guerrero"
             ],
-            "pop_pct": 8.1,
-            "note": "Campeón sorpresivo en épocas recientes.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
+            "pop_pct": 35,
+            "note": "Delantero peruano.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
           },
           {
-            "c": "St Mirren",
+            "c": "Zizinho",
             "a": [
-              "st mirren",
-              "st mirren fc"
+              "zizinho",
+              "thomaz soares da silva"
             ],
-            "pop_pct": 4.5,
-            "note": "Club con historia en el palmarés copero.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "Kilmarnock",
-            "a": [
-              "kilmarnock",
-              "kilmarnock fc"
-            ],
-            "pop_pct": 2.8,
-            "note": "Ganador histórico de la copa.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Motherwell",
-            "a": [
-              "motherwell",
-              "motherwell fc"
-            ],
-            "pop_pct": 1.2,
-            "note": "Tradicional equipo de la primera división escocesa.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Inverness Caledonian Thistle",
-            "a": [
-              "inverness caledonian thistle",
-              "inverness ct"
-            ],
-            "pop_pct": 0.5,
-            "note": "Sorprendió ganando el título en la década pasada.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "Falkirk",
-            "a": [
-              "falkirk",
-              "falkirk fc"
-            ],
-            "pop_pct": 0.3,
-            "note": "Antiguo campeón de la copa escocesa.",
+            "pop_pct": 25,
+            "note": "Leyenda brasileña antigua.",
             "pts": 100,
             "tier": "perfect",
             "tierLabel": "Hay que cerrar el estadio"
@@ -1819,696 +617,44 @@
     ],
     "pasado": [
       {
-        "id": "pasado_1",
-        "kicker": "PASADO-01",
-        "prompt": "Nombra un año en el que se haya disputado una Copa Mundial de la FIFA",
+        "id": "pas_1",
+        "kicker": "PAS-01",
+        "prompt": "Nombra un club que haya ganado la Copa Libertadores en el siglo XX",
         "answers": [
           {
-            "c": "2022",
+            "c": "Independiente",
             "a": [
-              "2022",
-              "mundial 2022",
-              "qatar 2022"
+              "independiente",
+              "ca independiente"
             ],
-            "pop_pct": 95,
-            "year": 2022,
-            "note": "El torneo en el que Argentina se consagró en Qatar.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2018",
-            "a": [
-              "2018",
-              "mundial 2018",
-              "rusia 2018"
-            ],
-            "pop_pct": 88.2,
-            "year": 2018,
-            "note": "Edición celebrada en Rusia y ganada por Francia.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2014",
-            "a": [
-              "2014",
-              "mundial 2014",
-              "brasil 2014"
-            ],
-            "pop_pct": 82.1,
-            "year": 2014,
-            "note": "Alemania alzó la copa en el Maracaná.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2010",
-            "a": [
-              "2010",
-              "mundial 2010",
-              "sudafrica 2010"
-            ],
-            "pop_pct": 76.5,
-            "year": 2010,
-            "note": "España se coronó por primera vez en Sudáfrica.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2006",
-            "a": [
-              "2006",
-              "mundial 2006",
-              "alemania 2006"
-            ],
-            "pop_pct": 70,
-            "year": 2006,
-            "note": "Italia venció a Francia por penales.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2002",
-            "a": [
-              "2002",
-              "mundial 2002",
-              "corea japon 2002"
-            ],
-            "pop_pct": 63.4,
-            "year": 2002,
-            "note": "Brasil logró su pentacampeonato.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "1998",
-            "a": [
-              "1998",
-              "mundial 1998",
-              "francia 1998"
-            ],
-            "pop_pct": 57.1,
-            "year": 1998,
-            "note": "Francia goleó a Brasil en la final.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "1994",
-            "a": [
-              "1994",
-              "mundial 1994",
-              "estados unidos 1994"
-            ],
-            "pop_pct": 50.8,
-            "year": 1994,
-            "note": "Definido por penales entre Brasil e Italia.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "1990",
-            "a": [
-              "1990",
-              "mundial 1990",
-              "italia 1990"
-            ],
-            "pop_pct": 44.2,
-            "year": 1990,
-            "note": "Alemania Occidental campeón con gol de Andreas Brehme.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "1986",
-            "a": [
-              "1986",
-              "mundial 1986",
-              "mexico 1986"
-            ],
-            "pop_pct": 38,
-            "year": 1986,
-            "note": "La consagración estelar de Diego Maradona.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          }
-        ]
-      },
-      {
-        "id": "pasado_2",
-        "kicker": "PASADO-02",
-        "prompt": "Nombra un año en el que se haya disputado la final de la Copa Libertadores",
-        "answers": [
-          {
-            "c": "2023",
-            "a": [
-              "2023",
-              "libertadores 2023"
-            ],
-            "pop_pct": 90,
-            "year": 2023,
-            "note": "Fluminense campeón en el Maracaná.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2021",
-            "a": [
-              "2021",
-              "libertadores 2021"
-            ],
-            "pop_pct": 82.1,
-            "year": 2021,
-            "note": "Palmeiras se impuso ante Flamengo en Montevideo.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2019",
-            "a": [
-              "2019",
-              "libertadores 2019"
-            ],
-            "pop_pct": 75.4,
-            "year": 2019,
-            "note": "Remontada agónica de Flamengo con goles de Gabigol.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2018",
-            "a": [
-              "2018",
-              "libertadores 2018",
-              "river boca 2018"
-            ],
-            "pop_pct": 69.2,
-            "year": 2018,
-            "note": "La histórica superfinal jugada en Madrid.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2017",
-            "a": [
-              "2017",
-              "libertadores 2017"
-            ],
-            "pop_pct": 61,
-            "year": 2017,
-            "note": "Grêmio levantó el trofeo en Lanús.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2015",
-            "a": [
-              "2015",
-              "libertadores 2015"
-            ],
-            "pop_pct": 54.3,
-            "year": 2015,
-            "note": "River Plate campeón bajo la lluvia en Buenos Aires.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2013",
-            "a": [
-              "2013",
-              "libertadores 2013"
-            ],
-            "pop_pct": 47.8,
-            "year": 2013,
-            "note": "Atlético Mineiro con Ronaldinho campeón.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2011",
-            "a": [
-              "2011",
-              "libertadores 2011"
-            ],
-            "pop_pct": 40.2,
-            "year": 2011,
-            "note": "Santos de Neymar se consagró ante Peñarol.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2009",
-            "a": [
-              "2009",
-              "libertadores 2009"
-            ],
-            "pop_pct": 34.5,
-            "year": 2009,
-            "note": "Estudiantes de La Plata con Verón y Sabella.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2007",
-            "a": [
-              "2007",
-              "libertadores 2007"
-            ],
-            "pop_pct": 28.1,
-            "year": 2007,
-            "note": "El show de Juan Román Riquelme con Boca Juniors.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          }
-        ]
-      },
-      {
-        "id": "pasado_3",
-        "kicker": "PASADO-03",
-        "prompt": "Nombra un año en el que se haya disputado un torneo de la Copa América",
-        "answers": [
-          {
-            "c": "2024",
-            "a": [
-              "2024",
-              "copa america 2024"
-            ],
-            "pop_pct": 92,
-            "year": 2024,
-            "note": "Edición celebrada en Estados Unidos.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2021",
-            "a": [
-              "2021",
-              "copa america 2021"
-            ],
-            "pop_pct": 85,
-            "year": 2021,
-            "note": "Argentina campeón en el Maracaná sin público.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2019",
-            "a": [
-              "2019",
-              "copa america 2019"
-            ],
-            "pop_pct": 78.4,
-            "year": 2019,
-            "note": "Brasil se coronó anfitrión en su tierra.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2016",
-            "a": [
-              "2016",
-              "copa america centenario"
-            ],
-            "pop_pct": 71.2,
-            "year": 2016,
-            "note": "Edición especial Centenario en Estados Unidos.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2015",
-            "a": [
-              "2015",
-              "copa america 2015"
-            ],
-            "pop_pct": 64.1,
-            "year": 2015,
-            "note": "Chile primer título histórico ante Argentina.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2011",
-            "a": [
-              "2011",
-              "copa america 2011"
-            ],
-            "pop_pct": 57,
-            "year": 2011,
-            "note": "Uruguay campeón en territorio argentino.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2007",
-            "a": [
-              "2007",
-              "copa america 2007"
-            ],
-            "pop_pct": 49.3,
-            "year": 2007,
-            "note": "Brasil venció a Argentina en la final de Venezuela.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2004",
-            "a": [
-              "2004",
-              "copa america 2004"
-            ],
-            "pop_pct": 42.5,
-            "year": 2004,
-            "note": "Brasil se impuso agónicamente en Perú.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2001",
-            "a": [
-              "2001",
-              "copa america 2001"
-            ],
-            "pop_pct": 36.1,
-            "year": 2001,
-            "note": "Colombia campeón invicto como local.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          },
-          {
-            "c": "1999",
-            "a": [
-              "1999",
-              "copa america 1999"
-            ],
-            "pop_pct": 29.8,
-            "year": 1999,
-            "note": "El esplendor de Rivaldo y Ronaldo en Paraguay.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          }
-        ]
-      },
-      {
-        "id": "pasado_4",
-        "kicker": "PASADO-04",
-        "prompt": "Nombra un año en el que se haya disputado un torneo de la Eurocopa",
-        "answers": [
-          {
-            "c": "2024",
-            "a": [
-              "2024",
-              "euro 2024"
-            ],
-            "pop_pct": 94,
-            "year": 2024,
-            "note": "España campeón en Alemania.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2020",
-            "a": [
-              "2020",
-              "euro 2020",
-              "eurocopa 2020"
-            ],
-            "pop_pct": 87.5,
-            "year": 2020,
-            "note": "Disputada en 2021 por pandemia, ganó Italia.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2016",
-            "a": [
-              "2016",
-              "euro 2016"
-            ],
-            "pop_pct": 80.2,
-            "year": 2016,
-            "note": "Portugal campeón sorpresivo en París.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2012",
-            "a": [
-              "2012",
-              "euro 2012"
-            ],
-            "pop_pct": 73.1,
-            "year": 2012,
-            "note": "España completó su histórico triplete mundial.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2008",
-            "a": [
-              "2008",
-              "euro 2008"
-            ],
-            "pop_pct": 65.9,
-            "year": 2008,
-            "note": "El inicio de la era dorada de España con Luis Aragonés.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2004",
-            "a": [
-              "2004",
-              "euro 2004"
-            ],
-            "pop_pct": 59,
-            "year": 2004,
-            "note": "Grecia dio una de las mayores sorpresas de la historia.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2000",
-            "a": [
-              "2000",
-              "euro 2000"
-            ],
-            "pop_pct": 52.3,
-            "year": 2000,
-            "note": "Francia campeón con gol de oro de Trezeguet.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "1996",
-            "a": [
-              "1996",
-              "euro 1996"
-            ],
-            "pop_pct": 45.1,
-            "year": 1996,
-            "note": "Alemania campeón con gol de oro de Bierhoff.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "1992",
-            "a": [
-              "1992",
-              "euro 1992"
-            ],
-            "pop_pct": 38.4,
-            "year": 1992,
-            "note": "Dinamarca campeón habiendo entrado por la ventana.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "1988",
-            "a": [
-              "1988",
-              "euro 1988"
-            ],
-            "pop_pct": 31,
-            "year": 1988,
-            "note": "Países Bajos campeón con la volea mítica de Van Basten.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          }
-        ]
-      },
-      {
-        "id": "pasado_5",
-        "kicker": "PASADO-05",
-        "prompt": "Nombra un año en el que un club sudamericano haya ganado la Copa Intercontinental",
-        "answers": [
-          {
-            "c": "2003",
-            "a": [
-              "2003",
-              "intercontinental 2003"
-            ],
-            "pop_pct": 89,
-            "year": 2003,
-            "note": "Boca Juniors venció al Milan por penales.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2000",
-            "a": [
-              "2000",
-              "intercontinental 2000"
-            ],
-            "pop_pct": 81.2,
-            "year": 2000,
-            "note": "Boca Juniors derrotó al Real Madrid con doblete de Palermo.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "1994",
-            "a": [
-              "1994",
-              "intercontinental 1994"
-            ],
-            "pop_pct": 74,
-            "year": 1994,
-            "note": "Vélez Sarsfield superó al Milan en Tokio.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "1993",
-            "a": [
-              "1993",
-              "intercontinental 1993"
-            ],
-            "pop_pct": 66.5,
-            "year": 1993,
-            "note": "São Paulo le ganó al AC Milan.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "1992",
-            "a": [
-              "1992",
-              "intercontinental 1992"
-            ],
-            "pop_pct": 59.1,
-            "year": 1992,
-            "note": "São Paulo venció al Barcelona de Cruyff.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "1988",
-            "a": [
-              "1988",
-              "intercontinental 1988"
-            ],
-            "pop_pct": 52,
-            "year": 1988,
-            "note": "Nacional de Montevideo campeón ante el PSV.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "1986",
-            "a": [
-              "1986",
-              "intercontinental 1986"
-            ],
-            "pop_pct": 45.2,
-            "year": 1986,
-            "note": "River Plate derrotó al Steaua de Bucarest.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "1984",
-            "a": [
-              "1984",
-              "intercontinental 1984"
-            ],
-            "pop_pct": 38.3,
+            "pop_pct": 40,
             "year": 1984,
-            "note": "Independiente venció al Liverpool en Japón.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
+            "note": "Rey de Copas.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
           },
           {
-            "c": "1983",
+            "c": "Peñarol",
             "a": [
-              "1983",
-              "intercontinental 1983"
+              "penarol",
+              "ca penarol"
             ],
-            "pop_pct": 31,
-            "year": 1983,
-            "note": "Grêmio se consagró ante el Hamburgo.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
+            "pop_pct": 35,
+            "year": 1982,
+            "note": "Histórico uruguayo.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
           },
           {
-            "c": "1980",
+            "c": "Peñarol 1960",
             "a": [
-              "1980",
-              "intercontinental 1980"
+              "penarol 1960"
             ],
-            "pop_pct": 24.5,
-            "year": 1980,
-            "note": "Nacional de Montevideo campeón ante el Nottingham Forest.",
+            "pop_pct": 25,
+            "year": 1960,
+            "note": "Primer campeón.",
             "pts": 100,
             "tier": "perfect",
             "tierLabel": "Hay que cerrar el estadio"
@@ -2516,1247 +662,603 @@
         ]
       },
       {
-        "id": "pasado_6",
-        "kicker": "PASADO-06",
-        "prompt": "Nombra un año en el que se haya disputado un Mundial de Clubes de la FIFA en formato tradicional",
+        "id": "pas_2",
+        "kicker": "PAS-02",
+        "prompt": "Nombra un país que haya debutado como campeón mundial de fútbol",
         "answers": [
           {
-            "c": "2023",
+            "c": "Uruguay",
             "a": [
-              "2023",
-              "mundial de clubes 2023"
+              "uruguay",
+              "uruguay 1930"
             ],
-            "pop_pct": 91,
-            "year": 2023,
-            "note": "Manchester City campeón en Arabia Saudita.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2022",
-            "a": [
-              "2022",
-              "mundial de clubes 2022"
-            ],
-            "pop_pct": 84,
-            "year": 2022,
-            "note": "Real Madrid campeón en Marruecos.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2021",
-            "a": [
-              "2021",
-              "mundial de clubes 2021"
-            ],
-            "pop_pct": 77.1,
-            "year": 2021,
-            "note": "Chelsea campeón en Emiratos Árabes Unidos (jugado a inicios de 2022).",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2020",
-            "a": [
-              "2020",
-              "mundial de clubes 2020"
-            ],
-            "pop_pct": 70.2,
-            "year": 2020,
-            "note": "Bayern Múnich campeón en Qatar (jugado a inicios de 2021).",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2019",
-            "a": [
-              "2019",
-              "mundial de clubes 2019"
-            ],
-            "pop_pct": 63.5,
-            "year": 2019,
-            "note": "Liverpool campeón en Qatar.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2018",
-            "a": [
-              "2018",
-              "mundial de clubes 2018"
-            ],
-            "pop_pct": 56.4,
-            "year": 2018,
-            "note": "Real Madrid campeón en Emiratos Árabes.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2017",
-            "a": [
-              "2017",
-              "mundial de clubes 2017"
-            ],
-            "pop_pct": 49.1,
-            "year": 2017,
-            "note": "Real Madrid campeón con gol de Cristiano Ronaldo.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2016",
-            "a": [
-              "2016",
-              "mundial de clubes 2016"
-            ],
-            "pop_pct": 42,
-            "year": 2016,
-            "note": "Real Madrid sufrió ante el Kashima Antlers.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2015",
-            "a": [
-              "2015",
-              "mundial de clubes 2015"
-            ],
-            "pop_pct": 35.2,
-            "year": 2015,
-            "note": "Barcelona campeón con triplete ofensivo MSN.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2014",
-            "a": [
-              "2014",
-              "mundial de clubes 2014"
-            ],
-            "pop_pct": 28.5,
-            "year": 2014,
-            "note": "Real Madrid campeón en territorio marroquí.",
+            "pop_pct": 50,
+            "year": 1930,
+            "note": "Primer mundial.",
             "pts": 100,
             "tier": "perfect",
             "tierLabel": "Hay que cerrar el estadio"
+          },
+          {
+            "c": "Italia",
+            "a": [
+              "italia",
+              "italia 1934"
+            ],
+            "pop_pct": 30,
+            "year": 1934,
+            "note": "Segundo mundial.",
+            "pts": 80,
+            "tier": "excellent",
+            "tierLabel": "Pura crema"
+          },
+          {
+            "c": "Inglaterra",
+            "a": [
+              "inglaterra",
+              "inglaterra 1966"
+            ],
+            "pop_pct": 20,
+            "year": 1966,
+            "note": "En casa.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
           }
         ]
       },
       {
-        "id": "pasado_7",
-        "kicker": "PASADO-07",
-        "prompt": "Nombra un año en el que se haya disputado la Copa Africana de Naciones (CAN)",
+        "id": "pas_3",
+        "kicker": "PAS-03",
+        "prompt": "Nombra un estadio histórico donde se haya jugado la final de un Mundial antiguo",
         "answers": [
           {
-            "c": "2023",
+            "c": "Estadio Centenario",
             "a": [
-              "2023",
-              "can 2023",
-              "copa africana 2023"
+              "estadio centenario",
+              "centenario de montevideo"
             ],
-            "pop_pct": 88,
-            "year": 2023,
-            "note": "Torneo jugado a inicios de 2024 en Costa de Marfil.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2021",
-            "a": [
-              "2021",
-              "can 2021"
-            ],
-            "pop_pct": 81,
-            "year": 2021,
-            "note": "Jugado a inicios de 2022 en Camerún, ganó Senegal.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2019",
-            "a": [
-              "2019",
-              "can 2019"
-            ],
-            "pop_pct": 74.2,
-            "year": 2019,
-            "note": "Argelia campeón en Egipto.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2017",
-            "a": [
-              "2017",
-              "can 2017"
-            ],
-            "pop_pct": 67.5,
-            "year": 2017,
-            "note": "Camerún campeón en Gabón.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2015",
-            "a": [
-              "2015",
-              "can 2015"
-            ],
-            "pop_pct": 60.1,
-            "year": 2015,
-            "note": "Costa de Marfil campeón por penales en Guinea Ecuatorial.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2013",
-            "a": [
-              "2013",
-              "can 2013"
-            ],
-            "pop_pct": 53,
-            "year": 2013,
-            "note": "Nigeria campeón en Sudáfrica.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2012",
-            "a": [
-              "2012",
-              "can 2012"
-            ],
-            "pop_pct": 46.2,
-            "year": 2012,
-            "note": "Zambia alzó el título en Gabón y Guinea Ecuatorial.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2010",
-            "a": [
-              "2010",
-              "can 2010"
-            ],
-            "pop_pct": 39.4,
-            "year": 2010,
-            "note": "Egipto completó su histórico tricampeonato consecutivo.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2008",
-            "a": [
-              "2008",
-              "can 2008"
-            ],
-            "pop_pct": 32.1,
-            "year": 2008,
-            "note": "Egipto campeón en Ghana.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2006",
-            "a": [
-              "2006",
-              "can 2006"
-            ],
-            "pop_pct": 25.5,
-            "year": 2006,
-            "note": "Egipto campeón como local.",
+            "pop_pct": 50,
+            "year": 1930,
+            "note": "Mundial 1930.",
             "pts": 100,
             "tier": "perfect",
             "tierLabel": "Hay que cerrar el estadio"
+          },
+          {
+            "c": "Stadio Nazionale PNF",
+            "a": [
+              "stadio nazionale pnf",
+              "estadio nacional de pnf"
+            ],
+            "pop_pct": 30,
+            "year": 1934,
+            "note": "Mundial 1934.",
+            "pts": 60,
+            "tier": "good",
+            "tierLabel": "Messirve"
+          },
+          {
+            "c": "Stade Olympique de Colombes",
+            "a": [
+              "stade olympique de colombes",
+              "colombes"
+            ],
+            "pop_pct": 20,
+            "year": 1938,
+            "note": "Mundial 1938.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
+          }
+        ]
+      },
+      {
+        "id": "pas_4",
+        "kicker": "PAS-04",
+        "prompt": "Nombra un club sudamericano que haya ganado la Copa Intercontinental en la década de 1960",
+        "answers": [
+          {
+            "c": "Santos",
+            "a": [
+              "santos",
+              "santos fc"
+            ],
+            "pop_pct": 40,
+            "year": 1962,
+            "note": "La era de Pelé.",
+            "pts": 80,
+            "tier": "excellent",
+            "tierLabel": "Pura crema"
+          },
+          {
+            "c": "Peñarol",
+            "a": [
+              "penarol",
+              "ca penarol"
+            ],
+            "pop_pct": 35,
+            "year": 1961,
+            "note": "Época dorada.",
+            "pts": 100,
+            "tier": "perfect",
+            "tierLabel": "Hay que cerrar el estadio"
+          },
+          {
+            "c": "Estudiantes de La Plata",
+            "a": [
+              "estudiantes de la plata",
+              "estudiantes"
+            ],
+            "pop_pct": 25,
+            "year": 1968,
+            "note": "Mítica garra.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
+          }
+        ]
+      },
+      {
+        "id": "pas_5",
+        "kicker": "PAS-05",
+        "prompt": "Nombra una selección que haya ganado la Copa América antes de 1940",
+        "answers": [
+          {
+            "c": "Uruguay",
+            "a": [
+              "uruguay",
+              "la celeste"
+            ],
+            "pop_pct": 40,
+            "year": 1916,
+            "note": "Dominador inicial.",
+            "pts": 100,
+            "tier": "perfect",
+            "tierLabel": "Hay que cerrar el estadio"
+          },
+          {
+            "c": "Argentina",
+            "a": [
+              "argentina",
+              "albiceleste"
+            ],
+            "pop_pct": 35,
+            "year": 1921,
+            "note": "Poderío temprano.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
+          },
+          {
+            "c": "Brasil",
+            "a": [
+              "brasil",
+              "canarinha"
+            ],
+            "pop_pct": 25,
+            "year": 1919,
+            "note": "Primer título.",
+            "pts": 30,
+            "tier": "regular",
+            "tierLabel": "Toca y vete cacahuete"
+          }
+        ]
+      },
+      {
+        "id": "pas_6",
+        "kicker": "PAS-06",
+        "prompt": "Nombra un equipo que haya ganado la Recopa Sudamericana en el siglo XX",
+        "answers": [
+          {
+            "c": "Olimpia",
+            "a": [
+              "olimpia",
+              "club olimpia"
+            ],
+            "pop_pct": 40,
+            "year": 1990,
+            "note": "Orgullo paraguayo.",
+            "pts": 100,
+            "tier": "perfect",
+            "tierLabel": "Hay que cerrar el estadio"
+          },
+          {
+            "c": "Colo-Colo",
+            "a": [
+              "colo colo"
+            ],
+            "pop_pct": 35,
+            "year": 1992,
+            "note": "Éxito albo.",
+            "pts": 80,
+            "tier": "excellent",
+            "tierLabel": "Pura crema"
+          },
+          {
+            "c": "Cruzeiro",
+            "a": [
+              "cruzeiro",
+              "cruzeiro ec"
+            ],
+            "pop_pct": 25,
+            "year": 1998,
+            "note": "Furia brasileña.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
+          }
+        ]
+      },
+      {
+        "id": "pas_7",
+        "kicker": "PAS-07",
+        "prompt": "Nombra un club europeo que haya ganado la Copa de Ferias",
+        "answers": [
+          {
+            "c": "Barcelona",
+            "a": [
+              "barcelona",
+              "fc barcelona"
+            ],
+            "pop_pct": 40,
+            "year": 1958,
+            "note": "Primer campeón.",
+            "pts": 100,
+            "tier": "perfect",
+            "tierLabel": "Hay que cerrar el estadio"
+          },
+          {
+            "c": "Leeds United",
+            "a": [
+              "leeds united",
+              "leeds"
+            ],
+            "pop_pct": 35,
+            "year": 1971,
+            "note": "Último campeón.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
+          },
+          {
+            "c": "Valencia",
+            "a": [
+              "valencia",
+              "valencia cf"
+            ],
+            "pop_pct": 25,
+            "year": 1962,
+            "note": "Éxito che.",
+            "pts": 60,
+            "tier": "good",
+            "tierLabel": "Messirve"
           }
         ]
       }
     ],
     "futuro": [
       {
-        "id": "futuro_1",
-        "kicker": "FUTURO-01",
-        "prompt": "Nombra un año en el que se disputará un torneo de la Copa Mundial de la FIFA en el futuro",
+        "id": "fut_1",
+        "kicker": "FUT-01",
+        "prompt": "Nombra un club que haya ganado la Copa Libertadores más recientemente",
         "answers": [
           {
-            "c": "2026",
+            "c": "Fluminense",
             "a": [
-              "2026",
-              "mundial 2026",
-              "usa mexico canada 2026"
+              "fluminense",
+              "flu"
             ],
-            "pop_pct": 98,
-            "year": 2026,
-            "note": "El primer mundial con 48 selecciones en Norteamérica.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2030",
-            "a": [
-              "2030",
-              "mundial 2030",
-              "centenario 2030"
-            ],
-            "pop_pct": 90.1,
-            "year": 2030,
-            "note": "Mundial conmemorativo en Sudamérica, España, Portugal y Marruecos.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2034",
-            "a": [
-              "2034",
-              "mundial 2034",
-              "arabia saudita 2034"
-            ],
-            "pop_pct": 82.5,
-            "year": 2034,
-            "note": "Torneo previsto en Arabia Saudita.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2038",
-            "a": [
-              "2038",
-              "mundial 2038"
-            ],
-            "pop_pct": 65,
-            "year": 2038,
-            "note": "Próxima edición mundialista estimada en el ciclo posterior.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2042",
-            "a": [
-              "2042",
-              "mundial 2042"
-            ],
-            "pop_pct": 51.2,
-            "year": 2042,
-            "note": "Proyección a largo plazo del calendario FIFA.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2046",
-            "a": [
-              "2046",
-              "mundial 2046"
-            ],
-            "pop_pct": 38.4,
-            "year": 2046,
-            "note": "Futura sede aún por definir en décadas venideras.",
+            "pop_pct": 45,
+            "year": 2023,
+            "note": "Campeón reciente.",
             "pts": 60,
             "tier": "good",
             "tierLabel": "Messirve"
           },
           {
-            "c": "2050",
+            "c": "Botafogo",
             "a": [
-              "2050",
-              "mundial 2050"
+              "botafogo",
+              "fogao"
             ],
-            "pop_pct": 26,
-            "year": 2050,
-            "note": "Hito lejano en la planificación del fútbol mundial.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2054",
-            "a": [
-              "2054",
-              "mundial 2054"
-            ],
-            "pop_pct": 18.2,
-            "year": 2054,
-            "note": "Proyección estimada para mediados de siglo.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2058",
-            "a": [
-              "2058",
-              "mundial 2058"
-            ],
-            "pop_pct": 11.5,
-            "year": 2058,
-            "note": "Planeación de ciclos mundialistas futuros.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2062",
-            "a": [
-              "2062",
-              "mundial 2062"
-            ],
-            "pop_pct": 6.1,
-            "year": 2062,
-            "note": "Lejana perspectiva en el calendario internacional.",
+            "pop_pct": 35,
+            "year": 2024,
+            "note": "Título reciente.",
             "pts": 100,
             "tier": "perfect",
             "tierLabel": "Hay que cerrar el estadio"
-          }
-        ]
-      },
-      {
-        "id": "futuro_2",
-        "kicker": "FUTURO-02",
-        "prompt": "Nombra un año en el que se disputará un torneo de la Eurocopa masculina",
-        "answers": [
-          {
-            "c": "2028",
-            "a": [
-              "2028",
-              "euro 2028",
-              "eurocopa 2028"
-            ],
-            "pop_pct": 95,
-            "year": 2028,
-            "note": "Edición prevista a celebrarse en Reino Unido e Irlanda.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
           },
           {
-            "c": "2032",
+            "c": "Flamengo",
             "a": [
-              "2032",
-              "euro 2032",
-              "eurocopa 2032"
-            ],
-            "pop_pct": 88.2,
-            "year": 2032,
-            "note": "Torneo programado en Italia y Turquía.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2036",
-            "a": [
-              "2036",
-              "euro 2036"
-            ],
-            "pop_pct": 72,
-            "year": 2036,
-            "note": "Futura Eurocopa en el calendario de la UEFA.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2040",
-            "a": [
-              "2040",
-              "euro 2040"
-            ],
-            "pop_pct": 58.1,
-            "year": 2040,
-            "note": "Proyección a largo plazo de selecciones europeas.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2044",
-            "a": [
-              "2044",
-              "euro 2044"
-            ],
-            "pop_pct": 44.5,
-            "year": 2044,
-            "note": "Calendario futuro de la UEFA.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2048",
-            "a": [
-              "2048",
-              "euro 2048"
-            ],
-            "pop_pct": 32,
-            "year": 2048,
-            "note": "Estimación a mitad de siglo.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2052",
-            "a": [
-              "2052",
-              "euro 2052"
-            ],
-            "pop_pct": 21.3,
-            "year": 2052,
-            "note": "Proyección lejana en el fútbol europeo.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2056",
-            "a": [
-              "2056",
-              "euro 2056"
-            ],
-            "pop_pct": 14,
-            "year": 2056,
-            "note": "Planificación futura del torneo continental.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2060",
-            "a": [
-              "2060",
-              "euro 2060"
-            ],
-            "pop_pct": 8.5,
-            "year": 2060,
-            "note": "Lejana cita de selecciones europeas.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2064",
-            "a": [
-              "2064",
-              "euro 2064"
-            ],
-            "pop_pct": 4,
-            "year": 2064,
-            "note": "Horizonte muy lejano para la UEFA.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          }
-        ]
-      },
-      {
-        "id": "futuro_3",
-        "kicker": "FUTURO-03",
-        "prompt": "Nombra un año en el que se disputará un torneo de la Copa América",
-        "answers": [
-          {
-            "c": "2028",
-            "a": [
-              "2028",
-              "copa america 2028"
-            ],
-            "pop_pct": 92,
-            "year": 2028,
-            "note": "Siguiente edición prevista del torneo sudamericano.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2032",
-            "a": [
-              "2032",
-              "copa america 2032"
-            ],
-            "pop_pct": 84.1,
-            "year": 2032,
-            "note": "Proyección del calendario de Conmebol.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2036",
-            "a": [
-              "2036",
-              "copa america 2036"
-            ],
-            "pop_pct": 69.5,
-            "year": 2036,
-            "note": "Ciclo futuro del torneo continental de selecciones.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2040",
-            "a": [
-              "2040",
-              "copa america 2040"
-            ],
-            "pop_pct": 55,
-            "year": 2040,
-            "note": "Planificación a largo plazo en Sudamérica.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2044",
-            "a": [
-              "2044",
-              "copa america 2044"
-            ],
-            "pop_pct": 41.2,
-            "year": 2044,
-            "note": "Estimación futura del torneo.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2048",
-            "a": [
-              "2048",
-              "copa america 2048"
-            ],
-            "pop_pct": 29.8,
-            "year": 2048,
-            "note": "Perspectiva lejana para la Conmebol.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2052",
-            "a": [
-              "2052",
-              "copa america 2052"
-            ],
-            "pop_pct": 19.5,
-            "year": 2052,
-            "note": "Calendario proyectado a mitad de siglo.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2056",
-            "a": [
-              "2056",
-              "copa america 2056"
-            ],
-            "pop_pct": 12,
-            "year": 2056,
-            "note": "Futuro lejano del fútbol sudamericano.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2060",
-            "a": [
-              "2060",
-              "copa america 2060"
-            ],
-            "pop_pct": 7.1,
-            "year": 2060,
-            "note": "Horizonte temporal distante.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2064",
-            "a": [
-              "2064",
-              "copa america 2064"
-            ],
-            "pop_pct": 3.5,
-            "year": 2064,
-            "note": "Lejana proyección de Conmebol.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
-          }
-        ]
-      },
-      {
-        "id": "futuro_4",
-        "kicker": "FUTURO-04",
-        "prompt": "Nombra un año en el que se disputará un torneo de la Copa Mundial de Clubes de la FIFA (formato expandido)",
-        "answers": [
-          {
-            "c": "2025",
-            "a": [
-              "2025",
-              "mundial de clubes 2025"
-            ],
-            "pop_pct": 96,
-            "year": 2025,
-            "note": "El histórico primer mundial de clubes con 32 equipos en Estados Unidos.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2029",
-            "a": [
-              "2029",
-              "mundial de clubes 2029"
-            ],
-            "pop_pct": 85,
-            "year": 2029,
-            "note": "Segunda edición prevista del formato mundial de clubes de 32 equipos.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2033",
-            "a": [
-              "2033",
-              "mundial de clubes 2033"
-            ],
-            "pop_pct": 71.2,
-            "year": 2033,
-            "note": "Proyección futura del torneo global de clubes.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2037",
-            "a": [
-              "2037",
-              "mundial de clubes 2037"
-            ],
-            "pop_pct": 56.4,
-            "year": 2037,
-            "note": "Ciclo estimado a mediano plazo.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2041",
-            "a": [
-              "2041",
-              "mundial de clubes 2041"
-            ],
-            "pop_pct": 42.1,
-            "year": 2041,
-            "note": "Planificación de la FIFA para el torneo de clubes.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2045",
-            "a": [
-              "2045",
-              "mundial de clubes 2045"
-            ],
-            "pop_pct": 30.5,
-            "year": 2045,
-            "note": "Estimación a largo plazo.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2049",
-            "a": [
-              "2049",
-              "mundial de clubes 2049"
+              "flamengo",
+              "fla"
             ],
             "pop_pct": 20,
-            "year": 2049,
-            "note": "Proyección cercana a la mitad del siglo XXI.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2053",
-            "a": [
-              "2053",
-              "mundial de clubes 2053"
-            ],
-            "pop_pct": 12.4,
-            "year": 2053,
-            "note": "Calendario futuro del fútbol de clubes mundial.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2057",
-            "a": [
-              "2057",
-              "mundial de clubes 2057"
-            ],
-            "pop_pct": 7,
-            "year": 2057,
-            "note": "Horizonte lejano para la FIFA.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2061",
-            "a": [
-              "2061",
-              "mundial de clubes 2061"
-            ],
-            "pop_pct": 3.2,
-            "year": 2061,
-            "note": "Muy lejana proyección del torneo.",
-            "pts": 100,
-            "tier": "perfect",
-            "tierLabel": "Hay que cerrar el estadio"
+            "year": 2022,
+            "note": "Poderío brasileño.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
           }
         ]
       },
       {
-        "id": "futuro_5",
-        "kicker": "FUTURO-05",
-        "prompt": "Nombra un año en el que se disputará un torneo de la Copa Africana de Naciones (CAN)",
+        "id": "fut_2",
+        "kicker": "FUT-02",
+        "prompt": "Nombra una selección campeona en una edición reciente de la Copa América",
         "answers": [
           {
-            "c": "2027",
+            "c": "Argentina",
             "a": [
-              "2027",
-              "can 2027",
-              "copa africana 2027"
+              "argentina",
+              "albiceleste"
             ],
-            "pop_pct": 90,
-            "year": 2027,
-            "note": "Edición futura de la máxima competencia africana.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2029",
-            "a": [
-              "2029",
-              "can 2029"
-            ],
-            "pop_pct": 82.1,
-            "year": 2029,
-            "note": "Proyección del calendario de la CAF.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2031",
-            "a": [
-              "2031",
-              "can 2031"
-            ],
-            "pop_pct": 68.4,
-            "year": 2031,
-            "note": "Ciclo estimado de selecciones en África.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2033",
-            "a": [
-              "2033",
-              "can 2033"
-            ],
-            "pop_pct": 54,
-            "year": 2033,
-            "note": "Planificación futura de la CAF.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2035",
-            "a": [
-              "2035",
-              "can 2035"
-            ],
-            "pop_pct": 41.2,
-            "year": 2035,
-            "note": "Estimación a largo plazo del torneo africano.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2037",
-            "a": [
-              "2037",
-              "can 2037"
-            ],
-            "pop_pct": 29.5,
-            "year": 2037,
-            "note": "Proyección lejana en el continente africano.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2039",
-            "a": [
-              "2039",
-              "can 2039"
-            ],
-            "pop_pct": 19.8,
-            "year": 2039,
-            "note": "Calendario proyectado hacia el año 2040.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2041",
-            "a": [
-              "2041",
-              "can 2041"
-            ],
-            "pop_pct": 12.1,
-            "year": 2041,
-            "note": "Futuro distante para el fútbol africano.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2043",
-            "a": [
-              "2043",
-              "can 2043"
-            ],
-            "pop_pct": 7,
-            "year": 2043,
-            "note": "Horizonte temporal lejano.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2045",
-            "a": [
-              "2045",
-              "can 2045"
-            ],
-            "pop_pct": 3,
-            "year": 2045,
-            "note": "Muy lejana proyección de la CAF.",
+            "pop_pct": 50,
+            "year": 2024,
+            "note": "Bicampeón reciente.",
             "pts": 100,
             "tier": "perfect",
             "tierLabel": "Hay que cerrar el estadio"
+          },
+          {
+            "c": "Brasil",
+            "a": [
+              "brasil",
+              "canarinha"
+            ],
+            "pop_pct": 30,
+            "year": 2019,
+            "note": "Campeón en casa.",
+            "pts": 30,
+            "tier": "regular",
+            "tierLabel": "Toca y vete cacahuete"
+          },
+          {
+            "c": "Chile",
+            "a": [
+              "chile",
+              "la roja"
+            ],
+            "pop_pct": 20,
+            "year": 2016,
+            "note": "Bicampeón histórico.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
           }
         ]
       },
       {
-        "id": "futuro_6",
-        "kicker": "FUTURO-06",
-        "prompt": "Nombra un año en el que se disputarán los Juegos Olímpicos de Verano con torneo de fútbol masculino",
+        "id": "fut_3",
+        "kicker": "FUT-03",
+        "prompt": "Nombra al club ganador de una edición reciente del Mundial de Clubes de la FIFA",
         "answers": [
           {
-            "c": "2028",
+            "c": "Manchester City",
             "a": [
-              "2028",
-              "juegos olimpicos 2028",
-              "los angeles 2028"
+              "manchester city",
+              "man city",
+              "city"
             ],
-            "pop_pct": 94,
-            "year": 2028,
-            "note": "Los Ángeles albergará los próximos Juegos Olímpicos.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2032",
-            "a": [
-              "2032",
-              "juegos olimpicos 2032",
-              "brisbane 2032"
-            ],
-            "pop_pct": 86.5,
-            "year": 2032,
-            "note": "Brisbane, Australia será sede olímpica.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2036",
-            "a": [
-              "2036",
-              "juegos olimpicos 2036"
-            ],
-            "pop_pct": 71,
-            "year": 2036,
-            "note": "Sede olímpica futura por definir formalmente.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2040",
-            "a": [
-              "2040",
-              "juegos olimpicos 2040"
-            ],
-            "pop_pct": 56.2,
-            "year": 2040,
-            "note": "Proyección a largo plazo del olimpismo.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2044",
-            "a": [
-              "2044",
-              "juegos olimpicos 2044"
-            ],
-            "pop_pct": 42,
-            "year": 2044,
-            "note": "Calendario futuro del Comité Olímpico Internacional.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2048",
-            "a": [
-              "2048",
-              "juegos olimpicos 2048"
-            ],
-            "pop_pct": 30.1,
-            "year": 2048,
-            "note": "Estimación lejana para los JJOO.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2052",
-            "a": [
-              "2052",
-              "juegos olimpicos 2052"
-            ],
-            "pop_pct": 20.4,
-            "year": 2052,
-            "note": "Proyección a mitad de siglo del torneo de fútbol olímpico.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2056",
-            "a": [
-              "2056",
-              "juegos olimpicos 2056"
-            ],
-            "pop_pct": 12.5,
-            "year": 2056,
-            "note": "Futuro distante del deporte olímpico.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2060",
-            "a": [
-              "2060",
-              "juegos olimpicos 2060"
-            ],
-            "pop_pct": 7,
-            "year": 2060,
-            "note": "Horizonte temporal muy lejano.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2064",
-            "a": [
-              "2064",
-              "juegos olimpicos 2064"
-            ],
-            "pop_pct": 3.1,
-            "year": 2064,
-            "note": "Lejana proyección olímpica.",
+            "pop_pct": 45,
+            "year": 2023,
+            "note": "Éxito citizen.",
             "pts": 100,
             "tier": "perfect",
             "tierLabel": "Hay que cerrar el estadio"
+          },
+          {
+            "c": "Chelsea",
+            "a": [
+              "chelsea",
+              "blues"
+            ],
+            "pop_pct": 35,
+            "year": 2021,
+            "note": "Título mundial.",
+            "pts": 30,
+            "tier": "regular",
+            "tierLabel": "Toca y vete cacahuete"
+          },
+          {
+            "c": "Bayern Múnich",
+            "a": [
+              "bayern munich"
+            ],
+            "pop_pct": 20,
+            "year": 2020,
+            "note": "Triunfo bávaro.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
           }
         ]
       },
       {
-        "id": "futuro_7",
-        "kicker": "FUTURO-07",
-        "prompt": "Nombra un año en el que se disputará un torneo de la Copa Asiática de la AFC",
+        "id": "fut_4",
+        "kicker": "FUT-04",
+        "prompt": "Nombra un ganador reciente del premio The Best de la FIFA al mejor jugador",
         "answers": [
           {
-            "c": "2027",
+            "c": "Lionel Messi",
             "a": [
-              "2027",
-              "copa asiatica 2027",
-              "afc asian cup 2027"
+              "lionel messi",
+              "leo messi"
             ],
-            "pop_pct": 91,
-            "year": 2027,
-            "note": "Siguiente edición de la Copa Asiática en Arabia Saudita.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2031",
-            "a": [
-              "2031",
-              "copa asiatica 2031"
-            ],
-            "pop_pct": 83,
-            "year": 2031,
-            "note": "Proyección del calendario de la Confederación Asiática.",
-            "pts": 10,
-            "tier": "weak",
-            "tierLabel": "Borra la cuenta"
-          },
-          {
-            "c": "2035",
-            "a": [
-              "2035",
-              "copa asiatica 2035"
-            ],
-            "pop_pct": 69.2,
-            "year": 2035,
-            "note": "Ciclo estimado de selecciones en Asia.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2039",
-            "a": [
-              "2039",
-              "copa asiatica 2039"
-            ],
-            "pop_pct": 54.5,
-            "year": 2039,
-            "note": "Planificación futura de la AFC.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2043",
-            "a": [
-              "2043",
-              "copa asiatica 2043"
-            ],
-            "pop_pct": 41,
-            "year": 2043,
-            "note": "Estimación a largo plazo del torneo asiático.",
-            "pts": 30,
-            "tier": "regular",
-            "tierLabel": "Toca y vete cacahuete"
-          },
-          {
-            "c": "2047",
-            "a": [
-              "2047",
-              "copa asiatica 2047"
-            ],
-            "pop_pct": 29.1,
-            "year": 2047,
-            "note": "Proyección lejana en el continente asiático.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2051",
-            "a": [
-              "2051",
-              "copa asiatica 2051"
-            ],
-            "pop_pct": 19.5,
-            "year": 2051,
-            "note": "Calendario proyectado hacia la segunda mitad de siglo.",
-            "pts": 60,
-            "tier": "good",
-            "tierLabel": "Messirve"
-          },
-          {
-            "c": "2055",
-            "a": [
-              "2055",
-              "copa asiatica 2055"
-            ],
-            "pop_pct": 12,
-            "year": 2055,
-            "note": "Futuro distante para el fútbol en Asia.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2059",
-            "a": [
-              "2059",
-              "copa asiatica 2059"
-            ],
-            "pop_pct": 6.8,
-            "year": 2059,
-            "note": "Horizonte temporal muy lejano de la AFC.",
-            "pts": 80,
-            "tier": "excellent",
-            "tierLabel": "Pura crema"
-          },
-          {
-            "c": "2063",
-            "a": [
-              "2063",
-              "copa asiatica 2063"
-            ],
-            "pop_pct": 3,
-            "year": 2063,
-            "note": "Muy lejana proyección de la Confederación Asiática.",
+            "pop_pct": 50,
+            "year": 2023,
+            "note": "Galardón reciente.",
             "pts": 100,
             "tier": "perfect",
             "tierLabel": "Hay que cerrar el estadio"
+          },
+          {
+            "c": "Robert Lewandowski",
+            "a": [
+              "robert lewandowski",
+              "lewandowski"
+            ],
+            "pop_pct": 30,
+            "year": 2021,
+            "note": "Goleador polaco.",
+            "pts": 60,
+            "tier": "good",
+            "tierLabel": "Messirve"
+          },
+          {
+            "c": "Luka Modrić",
+            "a": [
+              "luka modric",
+              "modric"
+            ],
+            "pop_pct": 20,
+            "year": 2018,
+            "note": "Mediocampista croata.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
+          }
+        ]
+      },
+      {
+        "id": "fut_5",
+        "kicker": "FUT-05",
+        "prompt": "Nombra un país anfitrión reciente o próximo de una Copa del Mundo de la FIFA",
+        "answers": [
+          {
+            "c": "Estados Unidos",
+            "a": [
+              "estados unidos",
+              "usa",
+              "eeuu",
+              "canada y mexico"
+            ],
+            "pop_pct": 45,
+            "year": 2026,
+            "note": "Mundial conjunto.",
+            "pts": 100,
+            "tier": "perfect",
+            "tierLabel": "Hay que cerrar el estadio"
+          },
+          {
+            "c": "Catar",
+            "a": [
+              "catar",
+              "qatar"
+            ],
+            "pop_pct": 35,
+            "year": 2022,
+            "note": "Mundial invernal.",
+            "pts": 60,
+            "tier": "good",
+            "tierLabel": "Messirve"
+          },
+          {
+            "c": "Rusia",
+            "a": [
+              "rusia",
+              "russia"
+            ],
+            "pop_pct": 20,
+            "year": 2018,
+            "note": "Mundial europeo.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
+          }
+        ]
+      },
+      {
+        "id": "fut_6",
+        "kicker": "FUT-06",
+        "prompt": "Nombra un club ganador de la Recopa Sudamericana en años recientes",
+        "answers": [
+          {
+            "c": "Independiente del Valle",
+            "a": [
+              "independiente del valle",
+              "idv"
+            ],
+            "pop_pct": 45,
+            "year": 2023,
+            "note": "Éxito ecuatoriano.",
+            "pts": 100,
+            "tier": "perfect",
+            "tierLabel": "Hay que cerrar el estadio"
+          },
+          {
+            "c": "Palmeiras",
+            "a": [
+              "palmeiras",
+              "verdrao"
+            ],
+            "pop_pct": 35,
+            "year": 2022,
+            "note": "Triunfo brasileño.",
+            "pts": 60,
+            "tier": "good",
+            "tierLabel": "Messirve"
+          },
+          {
+            "c": "Defensa y Justicia",
+            "a": [
+              "defensa y justicia",
+              "defensa"
+            ],
+            "pop_pct": 20,
+            "year": 2021,
+            "note": "Hazaña argentina.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
+          }
+        ]
+      },
+      {
+        "id": "fut_7",
+        "kicker": "FUT-07",
+        "prompt": "Nombra un ganador reciente de la Copa Africana de Naciones (CAN)",
+        "answers": [
+          {
+            "c": "Costa de Marfil",
+            "a": [
+              "costa de marfil",
+              "ivory coast"
+            ],
+            "pop_pct": 45,
+            "year": 2023,
+            "note": "Campeón anfitrión.",
+            "pts": 100,
+            "tier": "perfect",
+            "tierLabel": "Hay que cerrar el estadio"
+          },
+          {
+            "c": "Senegal",
+            "a": [
+              "senegal",
+              "los leones de la teranga"
+            ],
+            "pop_pct": 35,
+            "year": 2021,
+            "note": "Histórico título.",
+            "pts": 60,
+            "tier": "good",
+            "tierLabel": "Messirve"
+          },
+          {
+            "c": "Argelia",
+            "a": [
+              "argelia",
+              "los zorros del desierto"
+            ],
+            "pop_pct": 20,
+            "year": 2019,
+            "note": "Triunfo norteafricano.",
+            "pts": 10,
+            "tier": "weak",
+            "tierLabel": "Borra la cuenta"
           }
         ]
       }
