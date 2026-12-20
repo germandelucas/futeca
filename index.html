@@ -799,168 +799,1161 @@
       0:   { phrase: 'Sin puntos',                cls: 'tier-0',   resCls: 'res-border-0',   pickCls: '' }
     };
 /*__FUTECA_DAILY_START__*/
-    const MODE_QUESTION_BANKS = {
-      cielo: [
-        { id: 'asc_01', kicker: 'ASC-01 · Campeones Champions League', prompt: 'Nombra un club que haya ganado la Champions League.', answers: buildClosedAnswers([
-          { c: 'Real Madrid', pts: 100, a: ['madrid'] }, { c: 'Barcelona', pts: 100, a: ['fc barcelona', 'barca'] }, { c: 'Milan', pts: 100, a: ['ac milan'] },
-          { c: 'Liverpool', pts: 100 }, { c: 'Bayern Múnich', pts: 100, a: ['bayern', 'bayern munich'] }, { c: 'Manchester United', pts: 80, a: ['united', 'manchester utd'] },
-          { c: 'Juventus', pts: 80, a: ['juve'] }, { c: 'Chelsea', pts: 80 }, { c: 'Inter de Milán', pts: 80, a: ['inter', 'inter milan'] }, { c: 'Ajax', pts: 80 },
-          { c: 'Porto', pts: 60, a: ['fc porto', 'oporto'] }, { c: 'Borussia Dortmund', pts: 60, a: ['dortmund', 'bvb'] }, { c: 'Manchester City', pts: 60, a: ['city'] },
-          { c: 'PSG', pts: 60, a: ['paris saint germain', 'paris saint-germain'] }, { c: 'Benfica', pts: 30 }, { c: 'Celtic', pts: 30 }, { c: 'Nottingham Forest', pts: 30 },
-          { c: 'Aston Villa', pts: 30 }, { c: 'Hamburgo', pts: 30 }, { c: 'Feyenoord', pts: 10 }, { c: 'Estrella Roja', pts: 10 }, { c: 'Steaua Bucarest', pts: 10 }, { c: 'Olympique de Marsella', pts: 10 }
-        ]) },
-        { id: 'asc_02', kicker: 'ASC-02 · Campeones Liga española', prompt: 'Nombra un club que haya ganado la Liga española.', answers: buildClosedAnswers([
-          { c: 'Real Madrid', pts: 100, a: ['madrid'] }, { c: 'Barcelona', pts: 100, a: ['fc barcelona', 'barca'] }, { c: 'Atlético de Madrid', pts: 80, a: ['atletico', 'atleti'] },
-          { c: 'Athletic Club', pts: 80, a: ['athletic'] }, { c: 'Valencia', pts: 60 }, { c: 'Real Sociedad', pts: 60 }, { c: 'Deportivo de La Coruña', pts: 30 },
-          { c: 'Sevilla', pts: 30 }, { c: 'Real Betis', pts: 10 }
-        ]) },
-        { id: 'asc_03', kicker: 'ASC-03 · Campeones Premier League', prompt: 'Nombra un club que haya ganado la Premier League.', answers: buildClosedAnswers([
-          { c: 'Manchester United', pts: 100, a: ['united', 'manchester utd'] }, { c: 'Liverpool', pts: 100 }, { c: 'Manchester City', pts: 80, a: ['city'] },
-          { c: 'Chelsea', pts: 60 }, { c: 'Arsenal', pts: 60 }, { c: 'Leicester City', pts: 30 }, { c: 'Blackburn Rovers', pts: 10 }
-        ]) },
-        { id: 'asc_04', kicker: 'ASC-04 · Campeones del Mundial', prompt: 'Nombra una selección que haya ganado el Mundial.', answers: buildClosedAnswers([
-          { c: 'Brasil', pts: 100 }, { c: 'Argentina', pts: 100 }, { c: 'Alemania', pts: 80 }, { c: 'Italia', pts: 80 },
-          { c: 'Francia', pts: 60 }, { c: 'España', pts: 30, a: ['espana'] }, { c: 'Uruguay', pts: 30 }, { c: 'Inglaterra', pts: 10 }
-        ]) },
-        { id: 'asc_05', kicker: 'ASC-05 · Ganadores del Balón de Oro', prompt: 'Nombra un jugador que haya ganado el Balón de Oro.', answers: buildClosedAnswers([
-          { c: 'Lionel Messi', pts: 100, a: ['messi', 'leo messi'] }, { c: 'Cristiano Ronaldo', pts: 100, a: ['cristiano', 'cr7'] }, { c: 'Ronaldo Nazário', pts: 100, a: ['ronaldo', 'r9'] },
-          { c: 'Zinedine Zidane', pts: 100, a: ['zidane'] }, { c: 'Luka Modrić', pts: 80, a: ['modric'] }, { c: 'Karim Benzema', pts: 80, a: ['benzema'] }, { c: 'Rodri', pts: 80 }, { c: 'Kaká', pts: 60, a: ['kaka'] }
-        ]) }
-      ],
-      abismo: [
-        { id: 'abi_01', kicker: 'ABI-01 · Clubes andaluces en Primera', prompt: 'Nombra un club andaluz que haya jugado en Primera División.', answers: buildClosedAnswers([
-          { c: 'Xerez', pts: 100 }, { c: 'Córdoba', pts: 100, a: ['cordoba'] }, { c: 'Recreativo de Huelva', pts: 80, a: ['recreativo'] },
-          { c: 'Almería', pts: 80, a: ['almeria'] }, { c: 'Granada', pts: 60 }, { c: 'Cádiz', pts: 60, a: ['cadiz'] },
-          { c: 'Málaga', pts: 30, a: ['malaga'] }, { c: 'Real Betis', pts: 30 }, { c: 'Sevilla', pts: 10 }
-        ]) },
-        { id: 'abi_02', kicker: 'ABI-02 · Liga siglo XXI', prompt: 'Nombra un club que haya ganado la Liga española en el siglo XXI.', answers: buildClosedAnswers([
-          { c: 'Deportivo de La Coruña', pts: 100, a: ['deportivo'] }, { c: 'Valencia', pts: 80 }, { c: 'Atlético de Madrid', pts: 60, a: ['atleti'] },
-          { c: 'Barcelona', pts: 30, a: ['barca'] }, { c: 'Real Madrid', pts: 10, a: ['madrid'] }
-        ]) },
-        { id: 'abi_03', kicker: 'ABI-03 · Champions siglo XXI', prompt: 'Nombra un club que haya ganado la Champions League en el siglo XXI.', answers: buildClosedAnswers([
-          { c: 'Porto', pts: 100 }, { c: 'Inter de Milán', pts: 100, a: ['inter'] }, { c: 'Chelsea', pts: 100 }, { c: 'Milan', pts: 80 },
-          { c: 'Manchester City', pts: 80, a: ['city'] }, { c: 'Manchester United', pts: 60 }, { c: 'Liverpool', pts: 60 },
-          { c: 'Bayern Múnich', pts: 30, a: ['bayern'] }, { c: 'PSG', pts: 30 }, { c: 'Barcelona', pts: 10 }, { c: 'Real Madrid', pts: 10 }
-        ]) },
-        { id: 'abi_04', kicker: 'ABI-04 · FA Cup siglo XXI', prompt: 'Nombra un club que haya ganado la FA Cup en el siglo XXI.', answers: buildClosedAnswers([
-          { c: 'Wigan Athletic', pts: 100, a: ['wigan'] }, { c: 'Portsmouth', pts: 100 }, { c: 'Crystal Palace', pts: 80 },
-          { c: 'Leicester City', pts: 80 }, { c: 'Manchester City', pts: 60 }, { c: 'Liverpool', pts: 60 }, { c: 'Chelsea', pts: 30 }, { c: 'Arsenal', pts: 30 }, { c: 'Manchester United', pts: 10 }
-        ]) }
-      ],
-      pasado: [
-        { id: 'ley_01', kicker: 'LEY-01 · Copa Libertadores', prompt: 'Nombra un club que haya ganado la Copa Libertadores.', answers: buildClosedAnswers([
-          { c: 'Peñarol', year: 1960, pts: 100, a: ['penarol'] }, { c: 'Santos', year: 1962, pts: 100 }, { c: 'Independiente', year: 1964, pts: 100 },
-          { c: 'Boca Juniors', year: 1977, pts: 80, a: ['boca'] }, { c: 'River Plate', year: 1986, pts: 60, a: ['river'] }, { c: 'Palmeiras', year: 1999, pts: 30 }, { c: 'Botafogo', year: 2024, pts: 10 }
-        ]) },
-        { id: 'ley_02', kicker: 'LEY-02 · Organizadores de Mundial', prompt: 'Nombra un país que haya organizado un Mundial de fútbol.', answers: buildClosedAnswers([
-          { c: 'Uruguay', year: 1930, pts: 100 }, { c: 'Italia', year: 1934, pts: 100 }, { c: 'Brasil', year: 1950, pts: 100 },
-          { c: 'Alemania', year: 1974, pts: 60 }, { c: 'España', year: 1982, pts: 30, a: ['espana'] }, { c: 'Catar', year: 2022, pts: 10, a: ['qatar'] }
-        ]) },
-        { id: 'ley_03', kicker: 'LEY-03 · Copa Intercontinental', prompt: 'Nombra un club que haya ganado la Copa Intercontinental.', answers: buildClosedAnswers([
-          { c: 'Real Madrid', year: 1960, pts: 100, a: ['madrid'] }, { c: 'Peñarol', year: 1961, pts: 100 }, { c: 'Inter de Milán', year: 1964, pts: 80 },
-          { c: 'Boca Juniors', year: 1977, pts: 60 }, { c: 'Juventus', year: 1985, pts: 30 }, { c: 'Manchester United', year: 1999, pts: 10 }
-        ]) },
-        { id: 'ley_04', kicker: 'LEY-04 · Trofeo Kopa', prompt: 'Nombra un jugador que haya ganado el Trofeo Kopa.', answers: buildClosedAnswers([
-          { c: 'Kylian Mbappé', year: 2018, pts: 100, a: ['mbappe'] }, { c: 'Matthijs de Ligt', year: 2019, pts: 100 }, { c: 'Pedri', year: 2021, pts: 80 },
-          { c: 'Gavi', year: 2022, pts: 60 }, { c: 'Jude Bellingham', year: 2023, pts: 30 }, { c: 'Lamine Yamal', year: 2024, pts: 10 }
-        ]) }
-      ],
-      futuro: [
-        { id: 'pro_01', kicker: 'PRO-01 · Conference League', prompt: 'Nombra un club que haya ganado la Conference League.', answers: buildClosedAnswers([
-          { c: 'Chelsea', year: 2025, pts: 100 }, { c: 'Olympiacos', year: 2024, pts: 80 }, { c: 'West Ham', year: 2023, pts: 60 }, { c: 'Roma', year: 2022, pts: 30 }
-        ]) },
-        { id: 'pro_02', kicker: 'PRO-02 · Trofeo Kopa', prompt: 'Nombra un jugador que haya ganado el Trofeo Kopa.', answers: buildClosedAnswers([
-          { c: 'Lamine Yamal', year: 2024, pts: 100, a: ['lamine'] }, { c: 'Jude Bellingham', year: 2023, pts: 100, a: ['bellingham'] }, { c: 'Gavi', year: 2022, pts: 80 },
-          { c: 'Pedri', year: 2021, pts: 60 }, { c: 'Matthijs de Ligt', year: 2019, pts: 30 }, { c: 'Kylian Mbappé', year: 2018, pts: 10 }
-        ]) },
-        { id: 'pro_03', kicker: 'PRO-03 · Nations League', prompt: 'Nombra una selección que haya ganado la Nations League.', answers: buildClosedAnswers([
-          { c: 'España', year: 2023, pts: 100, a: ['espana'] }, { c: 'Francia', year: 2021, pts: 80 }, { c: 'Portugal', year: 2019, pts: 60 }
-        ]) },
-        { id: 'pro_04', kicker: 'PRO-04 · Bota de Oro europea', prompt: 'Nombra un jugador que haya ganado la Bota de Oro europea desde 2010.', answers: buildClosedAnswers([
-          { c: 'Harry Kane', year: 2024, pts: 100, a: ['kane'] }, { c: 'Erling Haaland', year: 2023, pts: 100, a: ['haaland'] }, { c: 'Robert Lewandowski', year: 2021, pts: 80 },
-          { c: 'Luis Suárez', year: 2016, pts: 60 }, { c: 'Cristiano Ronaldo', year: 2011, pts: 30 }, { c: 'Lionel Messi', year: 2010, pts: 10 }
-        ]) }
-      ]
-    };
-
-    const EXTRA_MODE_QUESTION_BANKS = {
-      cielo: [
-        { id: 'asc_06', kicker: 'ASC-06 · Campeones Bundesliga', prompt: 'Nombra un club que haya ganado la Bundesliga.', answers: buildClosedAnswers([
-          { c: 'Bayern Múnich', pts: 100, a: ['bayern', 'bayern munich'] }, { c: 'Borussia Dortmund', pts: 100, a: ['dortmund', 'bvb'] },
-          { c: 'Borussia Mönchengladbach', pts: 100, a: ['gladbach', 'borussia monchengladbach'] }, { c: 'Werder Bremen', pts: 80 },
-          { c: 'Hamburgo', pts: 80 }, { c: 'Stuttgart', pts: 80 }, { c: 'Colonia', pts: 60 }, { c: 'Bayer Leverkusen', pts: 60, a: ['leverkusen'] },
-          { c: 'Wolfsburgo', pts: 30 }, { c: 'Kaiserslautern', pts: 30 }, { c: 'Núremberg', pts: 30, a: ['nuremberg'] },
-          { c: '1860 Múnich', pts: 10, a: ['1860 munich'] }, { c: 'Eintracht Braunschweig', pts: 10 }
-        ]) },
-        { id: 'asc_07', kicker: 'ASC-07 · Campeones Serie A', prompt: 'Nombra un club que haya ganado la Serie A.', answers: buildClosedAnswers([
-          { c: 'Juventus', pts: 100, a: ['juve'] }, { c: 'Inter de Milán', pts: 100, a: ['inter', 'inter milan'] },
-          { c: 'Milan', pts: 100, a: ['ac milan'] }, { c: 'Napoli', pts: 100, a: ['napoles'] }, { c: 'Roma', pts: 80 },
-          { c: 'Lazio', pts: 80 }, { c: 'Torino', pts: 80 }, { c: 'Bologna', pts: 60 }, { c: 'Fiorentina', pts: 60 },
-          { c: 'Sampdoria', pts: 60 }, { c: 'Cagliari', pts: 30 }, { c: 'Hellas Verona', pts: 30, a: ['verona'] },
-          { c: 'Genoa', pts: 30 }, { c: 'Pro Vercelli', pts: 10 }, { c: 'Casale', pts: 10 }, { c: 'Novese', pts: 10 }
-        ]) },
-        { id: 'asc_08', kicker: 'ASC-08 · FA Cup siglo XXI', prompt: 'Nombra un club que haya ganado la FA Cup en el siglo XXI.', answers: buildClosedAnswers([
-          { c: 'Manchester United', pts: 100, a: ['united', 'manchester utd'] }, { c: 'Arsenal', pts: 100 }, { c: 'Chelsea', pts: 80 },
-          { c: 'Liverpool', pts: 80 }, { c: 'Manchester City', pts: 60, a: ['city'] }, { c: 'Leicester City', pts: 60, a: ['leicester'] },
-          { c: 'Crystal Palace', pts: 30 }, { c: 'Portsmouth', pts: 30 }, { c: 'Wigan Athletic', pts: 10, a: ['wigan'] }
-        ]) },
-        { id: 'asc_09', kicker: 'ASC-09 · Copa del Rey siglo XXI', prompt: 'Nombra un club que haya ganado la Copa del Rey en el siglo XXI.', answers: buildClosedAnswers([
-          { c: 'Barcelona', pts: 100, a: ['fc barcelona', 'barca'] }, { c: 'Real Madrid', pts: 100, a: ['madrid'] },
-          { c: 'Atlético de Madrid', pts: 100, a: ['atletico', 'atleti'] }, { c: 'Sevilla', pts: 80 }, { c: 'Valencia', pts: 80 },
-          { c: 'Real Betis', pts: 60, a: ['betis'] }, { c: 'Athletic Club', pts: 60, a: ['athletic'] }, { c: 'Zaragoza', pts: 60 },
-          { c: 'Espanyol', pts: 30 }, { c: 'Real Sociedad', pts: 30 }, { c: 'Deportivo de La Coruña', pts: 10, a: ['deportivo'] }, { c: 'Mallorca', pts: 10 }
-        ]) },
-        { id: 'asc_10', kicker: 'ASC-10 · Champions y Europa League', prompt: 'Nombra un club que haya ganado la Champions League y también la Europa League.', answers: buildClosedAnswers([
-          { c: 'Real Madrid', pts: 100, a: ['madrid'] }, { c: 'Liverpool', pts: 100 }, { c: 'Bayern Múnich', pts: 100, a: ['bayern'] },
-          { c: 'Manchester United', pts: 80, a: ['united'] }, { c: 'Chelsea', pts: 80 }, { c: 'Juventus', pts: 60 }, { c: 'Ajax', pts: 60 },
-          { c: 'Inter de Milán', pts: 30, a: ['inter'] }, { c: 'Porto', pts: 30 }, { c: 'PSV Eindhoven', pts: 10, a: ['psv'] }, { c: 'Feyenoord', pts: 10 }
-        ]) }
-      ],
-      abismo: [
-        { id: 'abi_05', kicker: 'ABI-05 · Serie A siglo XXI', prompt: 'Nombra un club que haya ganado la Serie A en el siglo XXI.', answers: buildClosedAnswers([
-          { c: 'Lazio', pts: 100 }, { c: 'Roma', pts: 100 }, { c: 'Napoli', pts: 80, a: ['napoles'] }, { c: 'Milan', pts: 60 },
-          { c: 'Inter de Milán', pts: 30, a: ['inter'] }, { c: 'Juventus', pts: 10, a: ['juve'] }
-        ]) },
-        { id: 'abi_06', kicker: 'ABI-06 · Europa League siglo XXI', prompt: 'Nombra un club que haya ganado la Europa League en el siglo XXI.', answers: buildClosedAnswers([
-          { c: 'CSKA Moscú', pts: 100, a: ['cska moscu'] }, { c: 'Zenit', pts: 100 }, { c: 'Shakhtar Donetsk', pts: 100, a: ['shakhtar'] },
-          { c: 'Feyenoord', pts: 80 }, { c: 'Atalanta', pts: 80 }, { c: 'Eintracht Frankfurt', pts: 80, a: ['frankfurt'] },
-          { c: 'Villarreal', pts: 60 }, { c: 'Tottenham', pts: 60 }, { c: 'Valencia', pts: 60 }, { c: 'Porto', pts: 30 },
-          { c: 'Manchester United', pts: 30 }, { c: 'Chelsea', pts: 30 }, { c: 'Atlético de Madrid', pts: 10, a: ['atleti'] },
-          { c: 'Liverpool', pts: 10 }, { c: 'Sevilla', pts: 10 }
-        ]) }
-      ],
-      pasado: [
-        { id: 'ley_05', kicker: 'LEY-05 · Recopa de Europa', prompt: 'Nombra un club que haya ganado la Recopa de Europa.', answers: buildClosedAnswers([
-          { c: 'Fiorentina', year: 1961, pts: 100 }, { c: 'Atlético de Madrid', year: 1962, pts: 100, a: ['atleti'] }, { c: 'Tottenham', year: 1963, pts: 100 },
-          { c: 'Sporting de Portugal', year: 1964, pts: 100, a: ['sporting cp'] }, { c: 'West Ham', year: 1965, pts: 100 }, { c: 'Borussia Dortmund', year: 1966, pts: 100 },
-          { c: 'Bayern Múnich', year: 1967, pts: 100 }, { c: 'Milan', year: 1968, pts: 80 }, { c: 'Chelsea', year: 1971, pts: 80 },
-          { c: 'Dinamo de Kiev', year: 1975, pts: 60 }, { c: 'Barcelona', year: 1979, pts: 60 }, { c: 'Ajax', year: 1987, pts: 30 },
-          { c: 'Manchester United', year: 1991, pts: 30 }, { c: 'Arsenal', year: 1994, pts: 10 }, { c: 'Lazio', year: 1999, pts: 10 }
-        ]) }
-      ],
-      futuro: [
-        { id: 'pro_05', kicker: 'PRO-05 · Supercopa de Europa siglo XXI', prompt: 'Nombra un club que haya ganado la Supercopa de Europa en el siglo XXI.', answers: buildClosedAnswers([
-          { c: 'Manchester City', year: 2023, pts: 100 }, { c: 'Chelsea', year: 2021, pts: 100 }, { c: 'Bayern Múnich', year: 2013, pts: 100 },
-          { c: 'Atlético de Madrid', year: 2010, pts: 80 }, { c: 'Barcelona', year: 2009, pts: 80 }, { c: 'Sevilla', year: 2006, pts: 60 },
-          { c: 'Milan', year: 2003, pts: 30 }, { c: 'Real Madrid', year: 2002, pts: 30 }, { c: 'Liverpool', year: 2001, pts: 10 }
-        ]) }
-      ]
-    };
-
-    Object.keys(EXTRA_MODE_QUESTION_BANKS).forEach((modeId) => {
-      const baseList = MODE_QUESTION_BANKS[modeId] || [];
-      const existingById = new Map(baseList.map(q => [q.id, q]));
-      EXTRA_MODE_QUESTION_BANKS[modeId].forEach((extraQ) => {
-        const cur = existingById.get(extraQ.id);
-        if (!cur) {
-          baseList.push(extraQ);
-          existingById.set(extraQ.id, extraQ);
-        } else if (extraQ.answers && extraQ.answers.length > (cur.answers || []).length) {
-          cur.answers = extraQ.answers;
+const MODE_QUESTION_BANKS = {
+  "cielo": [
+    {
+      "id": "cielo_1",
+      "kicker": "CEN-01",
+      "prompt": "Nombra un jugador que haya anotado un gol en una final de la Copa Mundial de la FIFA",
+      "answers": [
+        {
+          "c": "Lionel Messi",
+          "a": [
+            "lionel messi",
+            "messi"
+          ],
+          "pop_pct": 35.5,
+          "note": "Marcó en Catar 2022",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        },
+        {
+          "c": "Pelé",
+          "a": [
+            "pele"
+          ],
+          "pop_pct": 25,
+          "note": "Anotó en múltiples finales",
+          "pts": 80,
+          "tier": "excellent",
+          "tierLabel": "Pura crema"
+        },
+        {
+          "c": "Kylian Mbappé",
+          "a": [
+            "kylian mbappe",
+            "mbappe"
+          ],
+          "pop_pct": 20.2,
+          "note": "Triplete en la final de 2022",
+          "pts": 60,
+          "tier": "good",
+          "tierLabel": "Messirve"
+        },
+        {
+          "c": "Zinedine Zidane",
+          "a": [
+            "zinedine zidane",
+            "zidane"
+          ],
+          "pop_pct": 19.3,
+          "note": "Goles en la final de 1998",
+          "pts": 60,
+          "tier": "good",
+          "tierLabel": "Messirve"
         }
-      });
-      MODE_QUESTION_BANKS[modeId] = baseList;
-    });
+      ]
+    },
+    {
+      "id": "cielo_2",
+      "kicker": "CEN-02",
+      "prompt": "Nombra un estadio que haya sido sede de una final de la Copa Mundial de la FIFA",
+      "answers": [
+        {
+          "c": "Estadio Maracaná",
+          "a": [
+            "estadio maracana",
+            "maracana",
+            "maracana de rio"
+          ],
+          "pop_pct": 45,
+          "note": "Sede en 1950 y 2014",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        },
+        {
+          "c": "Estadio Azteca",
+          "a": [
+            "estadio azteca",
+            "azteca",
+            "coloso de santa ursula"
+          ],
+          "pop_pct": 30.5,
+          "note": "Sede en 1970 y 1986",
+          "pts": 60,
+          "tier": "good",
+          "tierLabel": "Messirve"
+        },
+        {
+          "c": "Estadio de Wembley",
+          "a": [
+            "estadio de wembley",
+            "wembley"
+          ],
+          "pop_pct": 24.5,
+          "note": "Sede en 1966",
+          "pts": 60,
+          "tier": "good",
+          "tierLabel": "Messirve"
+        }
+      ]
+    },
+    {
+      "id": "cielo_3",
+      "kicker": "CEN-03",
+      "prompt": "Nombra un club que haya ganado la Copa Sudamericana",
+      "answers": [
+        {
+          "c": "Boca Juniors",
+          "a": [
+            "boca juniors",
+            "boca"
+          ],
+          "pop_pct": 38,
+          "note": "Campeón en 2004 y 2005",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        },
+        {
+          "c": "Independiente",
+          "a": [
+            "independiente",
+            "rojo de avellaneda"
+          ],
+          "pop_pct": 28.5,
+          "note": "Campeón en 2010 y 2017",
+          "pts": 80,
+          "tier": "excellent",
+          "tierLabel": "Pura crema"
+        },
+        {
+          "c": "River Plate",
+          "a": [
+            "river plate",
+            "river"
+          ],
+          "pop_pct": 21,
+          "note": "Campeón en 2014",
+          "pts": 60,
+          "tier": "good",
+          "tierLabel": "Messirve"
+        },
+        {
+          "c": "Liga de Quito",
+          "a": [
+            "liga de quito",
+            "ldu",
+            "liga universitaria de quito"
+          ],
+          "pop_pct": 12.5,
+          "note": "Campeón en 2009 y 2023",
+          "pts": 30,
+          "tier": "regular",
+          "tierLabel": "Toca y vete cacahuete"
+        }
+      ]
+    },
+    {
+      "id": "cielo_4",
+      "kicker": "CEN-04",
+      "prompt": "Nombra un país que haya participado en al menos cinco ediciones de la Copa Mundial de la FIFA",
+      "answers": [
+        {
+          "c": "Brasil",
+          "a": [
+            "brasil"
+          ],
+          "pop_pct": 40,
+          "note": "Presente en todas las ediciones",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        },
+        {
+          "c": "Alemania",
+          "a": [
+            "alemania",
+            "alemania federal",
+            "germany"
+          ],
+          "pop_pct": 30,
+          "note": "Potencia histórica",
+          "pts": 80,
+          "tier": "excellent",
+          "tierLabel": "Pura crema"
+        },
+        {
+          "c": "Argentina",
+          "a": [
+            "argentina"
+          ],
+          "pop_pct": 18,
+          "note": "Múltiples participaciones",
+          "pts": 60,
+          "tier": "good",
+          "tierLabel": "Messirve"
+        },
+        {
+          "c": "México",
+          "a": [
+            "mexico"
+          ],
+          "pop_pct": 12,
+          "note": "Asiduo mundialista",
+          "pts": 30,
+          "tier": "regular",
+          "tierLabel": "Toca y vete cacahuete"
+        }
+      ]
+    },
+    {
+      "id": "cielo_5",
+      "kicker": "CEN-05",
+      "prompt": "Nombra un club que haya sido campeón de la Copa de Francia",
+      "answers": [
+        {
+          "c": "Paris Saint-Germain",
+          "a": [
+            "paris saint germain",
+            "psg"
+          ],
+          "pop_pct": 55,
+          "note": "Máximo ganador histórico",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        },
+        {
+          "c": "Olympique de Marsella",
+          "a": [
+            "olympique de marsella",
+            "marsella",
+            "om"
+          ],
+          "pop_pct": 25,
+          "note": "Histórico campeón",
+          "pts": 60,
+          "tier": "good",
+          "tierLabel": "Messirve"
+        },
+        {
+          "c": "Saint-Étienne",
+          "a": [
+            "saint etienne"
+          ],
+          "pop_pct": 20,
+          "note": "Tradicional ganador",
+          "pts": 30,
+          "tier": "regular",
+          "tierLabel": "Toca y vete cacahuete"
+        }
+      ]
+    },
+    {
+      "id": "cielo_6",
+      "kicker": "CEN-06",
+      "prompt": "Nombra un director técnico que haya ganado la Copa Mundial de la FIFA",
+      "answers": [
+        {
+          "c": "Didier Deschamps",
+          "a": [
+            "didier deschamps",
+            "deschamps"
+          ],
+          "pop_pct": 40,
+          "note": "Campeón con Francia en 2018",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        },
+        {
+          "c": "Vicente del Bosque",
+          "a": [
+            "vicente del bosque",
+            "del bosque"
+          ],
+          "pop_pct": 30,
+          "note": "Campeón con España en 2010",
+          "pts": 80,
+          "tier": "excellent",
+          "tierLabel": "Pura crema"
+        },
+        {
+          "c": "Luiz Felipe Scolari",
+          "a": [
+            "luiz felipe scolari",
+            "scolari",
+            "felipao"
+          ],
+          "pop_pct": 18,
+          "note": "Campeón con Brasil en 2002",
+          "pts": 60,
+          "tier": "good",
+          "tierLabel": "Messirve"
+        },
+        {
+          "c": "Joachim Löw",
+          "a": [
+            "joachim low",
+            "low"
+          ],
+          "pop_pct": 12,
+          "note": "Campeón con Alemania en 2014",
+          "pts": 30,
+          "tier": "regular",
+          "tierLabel": "Toca y vete cacahuete"
+        }
+      ]
+    },
+    {
+      "id": "cielo_7",
+      "kicker": "CEN-07",
+      "prompt": "Nombra un club que juegue en la Major League Soccer (MLS)",
+      "answers": [
+        {
+          "c": "Inter Miami",
+          "a": [
+            "inter miami",
+            "inter de miami"
+          ],
+          "pop_pct": 45,
+          "note": "Popularidad global reciente",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        },
+        {
+          "c": "LA Galaxy",
+          "a": [
+            "la galaxy",
+            "galaxy"
+          ],
+          "pop_pct": 30,
+          "note": "Histórico de Los Ángeles",
+          "pts": 60,
+          "tier": "good",
+          "tierLabel": "Messirve"
+        },
+        {
+          "c": "New York City FC",
+          "a": [
+            "new york city fc",
+            "nycfc"
+          ],
+          "pop_pct": 25,
+          "note": "Franquicia neoyorquina",
+          "pts": 60,
+          "tier": "good",
+          "tierLabel": "Messirve"
+        }
+      ]
+    }
+  ],
+  "abismo": [
+    {
+      "id": "abismo_1",
+      "kicker": "ABI-01",
+      "prompt": "Nombra un club que haya sido campeón de la liga de fútbol de Noruega (Eliteserien)",
+      "answers": [
+        {
+          "c": "Rosenborg BK",
+          "a": [
+            "rosenborg bk",
+            "rosenborg"
+          ],
+          "pop_pct": 65,
+          "note": "Dominador histórico",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "FK Bodø/Glimt",
+          "a": [
+            "fk bod glimt",
+            "bodo glimt"
+          ],
+          "pop_pct": 25,
+          "note": "Campeón moderno",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "Molde FK",
+          "a": [
+            "molde fk",
+            "molde"
+          ],
+          "pop_pct": 10,
+          "note": "Protagonista frecuente",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    },
+    {
+      "id": "abismo_2",
+      "kicker": "ABI-02",
+      "prompt": "Nombra un jugador que haya anotado un gol para la selección de Nueva Zelanda en un Mundial",
+      "answers": [
+        {
+          "c": "Shane Smeltz",
+          "a": [
+            "shane smeltz",
+            "smeltz"
+          ],
+          "pop_pct": 70,
+          "note": "Gol ante Italia en 2010",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "Winston Reid",
+          "a": [
+            "winston reid",
+            "reid"
+          ],
+          "pop_pct": 30,
+          "note": "Gol agónico en 2010",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    },
+    {
+      "id": "abismo_3",
+      "kicker": "ABI-03",
+      "prompt": "Nombra un club de la liga de Chipre que haya participado en la fase de grupos de la UEFA Champions League",
+      "answers": [
+        {
+          "c": "APOEL Nicosia",
+          "a": [
+            "apoel nicosia",
+            "apoel"
+          ],
+          "pop_pct": 80,
+          "note": "Cuartofinalista histórico",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "Anorthosis Famagusta",
+          "a": [
+            "anorthosis famagusta",
+            "anorthosis"
+          ],
+          "pop_pct": 15,
+          "note": "Fase de grupos",
+          "pts": 30,
+          "tier": "regular",
+          "tierLabel": "Toca y vete cacahuete"
+        },
+        {
+          "c": "Omonia Nicosia",
+          "a": [
+            "omonia nicosia",
+            "omonia"
+          ],
+          "pop_pct": 5,
+          "note": "Club tradicional chipriota",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    },
+    {
+      "id": "abismo_4",
+      "kicker": "ABI-04",
+      "prompt": "Nombra un club campeón de la liga de fútbol de Finlandia (Veikkausliiga)",
+      "answers": [
+        {
+          "c": "HJK Helsinki",
+          "a": [
+            "hjk helsinki",
+            "hjk"
+          ],
+          "pop_pct": 75,
+          "note": "El más laureado de Finlandia",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "FC Haka",
+          "a": [
+            "fc haka",
+            "haka"
+          ],
+          "pop_pct": 15,
+          "note": "Histórico campeón",
+          "pts": 30,
+          "tier": "regular",
+          "tierLabel": "Toca y vete cacahuete"
+        },
+        {
+          "c": "KuPS",
+          "a": [
+            "kups",
+            "kuopion palloseura"
+          ],
+          "pop_pct": 10,
+          "note": "Campeón en años recientes",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    },
+    {
+      "id": "abismo_5",
+      "kicker": "ABI-05",
+      "prompt": "Nombra un futbolista que haya sido internacional con la selección de Haití",
+      "answers": [
+        {
+          "c": "Frantzdy Pierrot",
+          "a": [
+            "frantzdy pierrot",
+            "pierrot"
+          ],
+          "pop_pct": 60,
+          "note": "Delantero destacado en Europa",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "Duckens Nazon",
+          "a": [
+            "duckens nazon",
+            "nazon"
+          ],
+          "pop_pct": 40,
+          "note": "Goleador histórico reciente",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    },
+    {
+      "id": "abismo_6",
+      "kicker": "ABI-06",
+      "prompt": "Nombra un club campeón de la liga de fútbol de Uzbekistán",
+      "answers": [
+        {
+          "c": "Pakhtakor Tashkent",
+          "a": [
+            "pakhtakor tashkent",
+            "pakhtakor"
+          ],
+          "pop_pct": 85,
+          "note": "Dominador histórico uzbeko",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "Bunyodkor",
+          "a": [
+            "bunyodkor",
+            "fc bunyodkor"
+          ],
+          "pop_pct": 15,
+          "note": "Con pasado de estrellas mundiales",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    },
+    {
+      "id": "abismo_7",
+      "kicker": "ABI-07",
+      "prompt": "Nombra un estadio que haya sido sede de partidos de la Copa Mundial de Clubes de la FIFA en África",
+      "answers": [
+        {
+          "c": "Estadio Moulay Abdellah",
+          "a": [
+            "estadio moulay abdellah",
+            "rabat",
+            "moulay abdellah"
+          ],
+          "pop_pct": 60,
+          "note": "Sede en Marruecos",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "Estadio de Marrakech",
+          "a": [
+            "estadio de marrakech",
+            "marrakech"
+          ],
+          "pop_pct": 40,
+          "note": "Sede mundialista de clubes",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    }
+  ],
+  "pasado": [
+    {
+      "id": "pasado_1",
+      "kicker": "PAS-01",
+      "prompt": "Nombra una edición (año) de la Copa América disputada en la década de 1980",
+      "answers": [
+        {
+          "c": "Copa América 1983",
+          "a": [
+            "copa america 1983",
+            "1983"
+          ],
+          "pop_pct": 50,
+          "year": 1983,
+          "note": "Sin sede fija, ganó Uruguay",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        },
+        {
+          "c": "Copa América 1989",
+          "a": [
+            "copa america 1989",
+            "1989"
+          ],
+          "pop_pct": 50,
+          "year": 1989,
+          "note": "Disputada en Brasil",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        }
+      ]
+    },
+    {
+      "id": "pasado_2",
+      "kicker": "PAS-02",
+      "prompt": "Nombra el año en que se fundó un club histórico de Sudamérica",
+      "answers": [
+        {
+          "c": "Fundación de Nacional de Uruguay",
+          "a": [
+            "fundacion de nacional de uruguay",
+            "1899"
+          ],
+          "pop_pct": 60,
+          "year": 1899,
+          "note": "Fundado en el siglo XIX",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "Fundación de Peñarol",
+          "a": [
+            "fundacion de penarol",
+            "1891"
+          ],
+          "pop_pct": 40,
+          "year": 1891,
+          "note": "Siglo XIX",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    },
+    {
+      "id": "pasado_3",
+      "kicker": "PAS-03",
+      "prompt": "Nombra un año de la década de 1970 en que se jugó la Copa Intercontinental",
+      "answers": [
+        {
+          "c": "Copa Intercontinental 1971",
+          "a": [
+            "copa intercontinental 1971",
+            "1971"
+          ],
+          "pop_pct": 40,
+          "year": 1971,
+          "note": "Ganada por Nacional",
+          "pts": 60,
+          "tier": "good",
+          "tierLabel": "Messirve"
+        },
+        {
+          "c": "Copa Intercontinental 1973",
+          "a": [
+            "copa intercontinental 1973",
+            "1973"
+          ],
+          "pop_pct": 35,
+          "year": 1973,
+          "note": "Ganada por Independiente",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "Copa Intercontinental 1970",
+          "a": [
+            "copa intercontinental 1970",
+            "1970"
+          ],
+          "pop_pct": 25,
+          "year": 1970,
+          "note": "Ganada por Feyenoord",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    },
+    {
+      "id": "pasado_4",
+      "kicker": "PAS-04",
+      "prompt": "Nombra un año en el que se disputó un Campeonato Sudamericano de Selecciones (hoy Copa América) antes de 1950",
+      "answers": [
+        {
+          "c": "Torneo de 1949",
+          "a": [
+            "torneo de 1949",
+            "1949"
+          ],
+          "pop_pct": 45,
+          "year": 1949,
+          "note": "Sede Brasil",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "Torneo de 1945",
+          "a": [
+            "torneo de 1945",
+            "1945"
+          ],
+          "pop_pct": 30,
+          "year": 1945,
+          "note": "Sede Chile",
+          "pts": 30,
+          "tier": "regular",
+          "tierLabel": "Toca y vete cacahuete"
+        },
+        {
+          "c": "Torneo de 1937",
+          "a": [
+            "torneo de 1937",
+            "1937"
+          ],
+          "pop_pct": 25,
+          "year": 1937,
+          "note": "Sede Argentina",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    },
+    {
+      "id": "pasado_5",
+      "kicker": "PAS-05",
+      "prompt": "Nombra un año de la década de 1990 en que se disputó la Copa Libertadores",
+      "answers": [
+        {
+          "c": "Libertadores 1991",
+          "a": [
+            "libertadores 1991",
+            "1991"
+          ],
+          "pop_pct": 40,
+          "year": 1991,
+          "note": "Ganada por Colo-Colo",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        },
+        {
+          "c": "Libertadores 1995",
+          "a": [
+            "libertadores 1995",
+            "1995"
+          ],
+          "pop_pct": 35,
+          "year": 1995,
+          "note": "Ganada por Grêmio",
+          "pts": 30,
+          "tier": "regular",
+          "tierLabel": "Toca y vete cacahuete"
+        },
+        {
+          "c": "Libertadores 1996",
+          "a": [
+            "libertadores 1996",
+            "1996"
+          ],
+          "pop_pct": 25,
+          "year": 1996,
+          "note": "Ganada por River Plate",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        }
+      ]
+    },
+    {
+      "id": "pasado_6",
+      "kicker": "PAS-06",
+      "prompt": "Nombra un año en que se celebró una Copa del Mundo de la FIFA en el siglo XX",
+      "answers": [
+        {
+          "c": "Mundial 1982",
+          "a": [
+            "mundial 1982",
+            "1982"
+          ],
+          "pop_pct": 50,
+          "year": 1982,
+          "note": "España 1982",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "Mundial 1974",
+          "a": [
+            "mundial 1974",
+            "1974"
+          ],
+          "pop_pct": 30,
+          "year": 1974,
+          "note": "Alemania 1974",
+          "pts": 30,
+          "tier": "regular",
+          "tierLabel": "Toca y vete cacahuete"
+        },
+        {
+          "c": "Mundial 1958",
+          "a": [
+            "mundial 1958",
+            "1958"
+          ],
+          "pop_pct": 20,
+          "year": 1958,
+          "note": "Suecia 1958",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    },
+    {
+      "id": "pasado_7",
+      "kicker": "PAS-07",
+      "prompt": "Nombra un año anterior a 1960 en que se jugó la Copa América",
+      "answers": [
+        {
+          "c": "Copa América 1957",
+          "a": [
+            "copa america 1957",
+            "1957"
+          ],
+          "pop_pct": 50,
+          "year": 1957,
+          "note": "Perú 1957",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "Copa América 1953",
+          "a": [
+            "copa america 1953",
+            "1953"
+          ],
+          "pop_pct": 35,
+          "year": 1953,
+          "note": "Perú 1953",
+          "pts": 30,
+          "tier": "regular",
+          "tierLabel": "Toca y vete cacahuete"
+        },
+        {
+          "c": "Copa América 1939",
+          "a": [
+            "copa america 1939",
+            "1939"
+          ],
+          "pop_pct": 15,
+          "year": 1939,
+          "note": "Perú 1939",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    }
+  ],
+  "futuro": [
+    {
+      "id": "futuro_1",
+      "kicker": "FUT-01",
+      "prompt": "Nombra un año reciente o futuro en el que se dispute un torneo de la Copa América",
+      "answers": [
+        {
+          "c": "Copa América 2024",
+          "a": [
+            "copa america 2024",
+            "2024"
+          ],
+          "pop_pct": 60,
+          "year": 2024,
+          "note": "Edición en Estados Unidos",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "Copa América 2028",
+          "a": [
+            "copa america 2028",
+            "2028"
+          ],
+          "pop_pct": 40,
+          "year": 2028,
+          "note": "Próxima edición del torneo",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    },
+    {
+      "id": "futuro_2",
+      "kicker": "FUT-02",
+      "prompt": "Nombra un año de la década de 2030 en que se jugarán partidos de la Copa Mundial de la FIFA",
+      "answers": [
+        {
+          "c": "Mundial 2030",
+          "a": [
+            "mundial 2030",
+            "2030"
+          ],
+          "pop_pct": 70,
+          "year": 2030,
+          "note": "Edición centenaria",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "Mundial 2034",
+          "a": [
+            "mundial 2034",
+            "2034"
+          ],
+          "pop_pct": 30,
+          "year": 2034,
+          "note": "Copa del Mundo en Asia/Oceanía",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    },
+    {
+      "id": "futuro_3",
+      "kicker": "FUT-03",
+      "prompt": "Nombra un año reciente o próximo en el que se dispute la final de la UEFA Champions League",
+      "answers": [
+        {
+          "c": "Final 2024",
+          "a": [
+            "final 2024",
+            "2024"
+          ],
+          "pop_pct": 55,
+          "year": 2024,
+          "note": "Wembley",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "Final 2025",
+          "a": [
+            "final 2025",
+            "2025"
+          ],
+          "pop_pct": 25,
+          "year": 2025,
+          "note": "Múnich",
+          "pts": 60,
+          "tier": "good",
+          "tierLabel": "Messirve"
+        },
+        {
+          "c": "Final 2026",
+          "a": [
+            "final 2026",
+            "2026"
+          ],
+          "pop_pct": 20,
+          "year": 2026,
+          "note": "Budapest",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    },
+    {
+      "id": "futuro_4",
+      "kicker": "FUT-04",
+      "prompt": "Nombra un año en el que se celebre la Copa Mundial Femenina de la FIFA en el futuro",
+      "answers": [
+        {
+          "c": "Mundial Femenino 2027",
+          "a": [
+            "mundial femenino 2027",
+            "2027"
+          ],
+          "pop_pct": 65,
+          "year": 2027,
+          "note": "Próxima gran cita",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "Mundial Femenino 2031",
+          "a": [
+            "mundial femenino 2031",
+            "2031"
+          ],
+          "pop_pct": 35,
+          "year": 2031,
+          "note": "Edición futura",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    },
+    {
+      "id": "futuro_5",
+      "kicker": "FUT-05",
+      "prompt": "Nombra un año en el que se dispute la Eurocopa masculina en la década de 2020",
+      "answers": [
+        {
+          "c": "Eurocopa 2024",
+          "a": [
+            "eurocopa 2024",
+            "2024"
+          ],
+          "pop_pct": 70,
+          "year": 2024,
+          "note": "Alemania 2024",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        },
+        {
+          "c": "Eurocopa 2021",
+          "a": [
+            "eurocopa 2021",
+            "2021"
+          ],
+          "pop_pct": 30,
+          "year": 2021,
+          "note": "Euro 2020 pospuesta",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        }
+      ]
+    },
+    {
+      "id": "futuro_6",
+      "kicker": "FUT-06",
+      "prompt": "Nombra un año reciente en el que se disputó la Copa Mundial de Clubes de la FIFA en formato tradicional",
+      "answers": [
+        {
+          "c": "Mundial de Clubes 2023",
+          "a": [
+            "mundial de clubes 2023",
+            "2023"
+          ],
+          "pop_pct": 60,
+          "year": 2023,
+          "note": "Última edición en Arabia Saudita",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        },
+        {
+          "c": "Mundial de Clubes 2022",
+          "a": [
+            "mundial de clubes 2022",
+            "2022"
+          ],
+          "pop_pct": 40,
+          "year": 2022,
+          "note": "Disputada a principios de 2023",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        }
+      ]
+    },
+    {
+      "id": "futuro_7",
+      "kicker": "FUT-07",
+      "prompt": "Nombra un año en el que se dispute el torneo de fútbol de los Juegos Olímpicos de verano",
+      "answers": [
+        {
+          "c": "Juegos Olímpicos 2024",
+          "a": [
+            "juegos olimpicos 2024",
+            "2024"
+          ],
+          "pop_pct": 65,
+          "year": 2024,
+          "note": "París 2024",
+          "pts": 10,
+          "tier": "weak",
+          "tierLabel": "Borra la cuenta"
+        },
+        {
+          "c": "Juegos Olímpicos 2028",
+          "a": [
+            "juegos olimpicos 2028",
+            "2028"
+          ],
+          "pop_pct": 35,
+          "year": 2028,
+          "note": "Los Ángeles 2028",
+          "pts": 100,
+          "tier": "perfect",
+          "tierLabel": "Hay que cerrar el estadio"
+        }
+      ]
+    }
+  ]
+};
+const EXTRA_MODE_QUESTION_BANKS = { cielo: [], abismo: [], pasado: [], futuro: [] };
 /*__FUTECA_DAILY_END__*/
   function normalizeQuestionBank(bankObj) {
   const modeIds = ['cielo', 'abismo', 'pasado', 'futuro'];
