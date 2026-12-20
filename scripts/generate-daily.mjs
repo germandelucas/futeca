@@ -5,7 +5,7 @@ const cycleKey = process.env.CYCLE_KEY || new Date().toISOString().slice(0, 10);
 
 const COUNTS = { cielo: 7, abismo: 7, pasado: 7, futuro: 7 };
 const MIN_ANSWERS_PER_Q = 1;
-const MAX_ANSWERS_PER_Q =50;
+const MAX_ANSWERS_PER_Q =30;
 
 const TIER_BY_PTS = {
   100: { id: 'perfect', label: 'Hay que cerrar el estadio' },
